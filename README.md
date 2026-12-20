@@ -32,7 +32,23 @@ A backup has format `kana-fieldwork`, backup version 1, game version 3 and econo
 
 ### First visit
 
-Start the notebook and run three five-second surveys to hire the first manager. Use **Ledger** for the separate 30-minute replay. **Visit summary** shows due words, with optional new names and a shortcut to resume a round. New names offered in a scheduled round count toward the existing daily limit. The three free practice modes leave KP and scheduling unchanged. **Trade max** becomes available after opening the Fossil Lab and affording at least one analysis.
+Start the notebook and run three five-second surveys to hire the first manager. Use **Ledger** for the separate 30-minute replay. The Study badge counts due reviews. Tap the Station’s study row for new names, reviews or a paused round. New names offered in a scheduled round count toward the existing daily limit. The three free practice modes leave KP and scheduling unchanged. **Trade max** becomes available after opening the Fossil Lab and affording at least one analysis.
+
+### Reading a generator
+
+The badge shows units owned. Tap an idle green bar for a manual survey. Its amount is fixed on launch. Buying more units while it runs affects the next survey. A manager starts a continuous income stream. The green bar shows how much one cycle would produce at the current rate, including milestone, Garden, mastery, grant and active Focus effects. The countdown uses game time since the hire, modulo cycle duration. A floating number marks each visible completion. It never credits RP. A rate change during a cycle can make that full-cycle quote differ from actual earnings for the mixed interval. Background settlement still uses the existing offline rules.
+
+The thinner blue bar shows units owned, the next target, the multiplier applied at that target and its one-time PD award. A possible later experiment would turn milestones into shorter cycles. It would need a separate balance review and timing tests. For now all durations, multipliers, costs and awards are unchanged.
+
+Hire times are a device preference per save and region. They survive closing and reopening on that device. A version-3 backup has no individual hire dates. On a fresh device or for older rows we use game time zero, with the saved final-manager time where available. This only affects bar position. Save validation and backups are unchanged.
+
+### Visits and study
+
+After a minute away, tap the five-second welcome message to expand it, or turn it off in Settings. Dismissing a Debrief chip only hides that receipt. Find the offer under **Study → Offers** until it expires. The palette follows the system theme.
+
+Scheduled reviews favor directions without a clean win and avoid repeating the last layout. Image-only prompts require stage 3. Seven layouts mix English, kana, typing and original illustrated field marks. The course has 150 attributed origin notes. Expand **Name origin** in a preview or after an answer. **Dex → Word bank** gathers parts from names you have seen. **Study → Practice → Word parts** is unscored in both directions. See [attribution and reuse](ATTRIBUTION.md).
+
+No character sprites are bundled. The optional **data/illustrations.json** maps item IDs to art and front image URLs for artwork you supply and can use. The PWA caches these on demand. A failed image shows a kana initial in the list or the original mark where revealing kana would give away the answer.
 
 ## Publishing
 
@@ -57,7 +73,10 @@ For the optional browser and static checks, install the development dependencies
 npm install
 npm run typecheck
 node test/browser.mjs
+node test/visual.mjs ../kotoba-captures
 ```
+
+The visual test uses a disposable browser profile, a seeded quiz session, a fixed clock and synthetic saves. It checks phone and desktop layouts in both themes, minimum target sizes, toast behavior while typing, manual and managed cycles, and exports screenshots and session.json. The cycle tests compare summed visible RP labels with the actual per-row wallet delta over eight cycles, allowing half a thousandth of an RP per label.
 
 The importer rebuilds **data/course.json** from **data/species.json** and the ordered hint manifest. The `--sync` flag replaces the matching course in the config after validation. To refresh from the PokeAPI species endpoint, use `node src/import.ts --live --refresh --out candidate.json` with network access. Review upstream differences before syncing. Fixture rebuilds remain independent of the live network.
 
@@ -79,3 +98,5 @@ The importer rebuilds **data/course.json** from **data/species.json** and the or
 | reports/compare.json | Additional historical sensitivity and grant experiments |
 | test/core.test.ts, test/update.test.ts | Economy, study, import, save, ledger and simulation acceptance cases |
 | test/browser.mjs | Chrome checks for offline startup, return, copy and restore, Lab, responsive widths and standalone play |
+| test/cycles.test.ts | Per-row wallet reconciliation, launch snapshot and phase across reload |
+| test/presentation.test.ts, test/visual.mjs | Review variants, practice, aliases, origins, screenshots and UI checks |

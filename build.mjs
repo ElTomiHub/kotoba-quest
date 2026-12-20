@@ -8,7 +8,16 @@ function emit(f,s){write('docs/'+f,s);files.push(f)}
 for(const f of ['index.html','style.css','scene.svg','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','apple.png']){
   copy('web/'+f,'docs/'+f);files.push(f)
 }
-const names=['engine','ledger','kana','progression','study','save','app'];
+// The two landscapes share geometry so the banner does not jump on theme changes.
+const sky=Array.from({length:42},(_,i)=>'<circle fill="#fff3c8" opacity="'+(.55+(i%4)*.1)+'" r="'+(1+i%3*.65)+'" cx="'+(38+i*191%840)+'" cy="'+(10+i*71%100)+'"/>').join('');
+const night=read('web/scene.svg','utf8')
+  .replace('#9cdedb','#152d48').replace('#ffefbc','#36617a').replace('#ffe0a1','#437479')
+  .replace(/<circle cx="488".+/,sky+'<circle cx="479" cy="74" r="60" fill="#c6eafe" opacity=".09"/><path d="M480 32a40 40 0 1 0 38 55a37 37 0 0 1-38-55" fill="#fff5d1"/>')
+  .replace('fill="#fff6d8" opacity=".82"','fill="#b0cbdc" opacity=".14"')
+  .replace('<path fill="#94c9b6"','<g style="filter:brightness(.55) hue-rotate(38deg)"><path fill="#94c9b6"')
+  .replace('</svg>','</g><g fill="#ffdc86"><rect x="563" y="199" width="22" height="22"/><rect x="643" y="199" width="22" height="22"/></g></svg>');
+emit('night.svg',night);
+const names=['engine','cycles','ledger','kana','progression','study','presentation','marks','save','app'];
 const modules=[];
 for(const name of names){
   const file='src/'+name+'.ts';
@@ -35,6 +44,6 @@ const url=f=>'data:image/svg+xml;base64,'+read('web/'+f).toString('base64');
 const page=read('web/index.html','utf8').replace(/<link rel="(manifest|apple-touch-icon)"[^>]+>/g,'')
   .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('web/style.css','utf8')+'</style>')
   .replace('<script type="module" src="app.js"></script>',()=>'<script type="module">'+inline+'</script>')
-  .replaceAll('scene.svg',url('scene.svg')).replaceAll('icon.svg',url('icon.svg'));
+  .replaceAll('night.svg','data:image/svg+xml;base64,'+Buffer.from(night).toString('base64')).replaceAll('scene.svg',url('scene.svg')).replaceAll('icon.svg',url('icon.svg'));
 write('Kotoba-Quest-v0.3.1.html',page);
 console.log('Built '+files.length+' PWA resources and portable HTML');

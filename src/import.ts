@@ -4,7 +4,8 @@ import {fileURLToPath} from 'node:url';
 import {reading,ascii,norm} from './kana.ts';
 import {validate} from './validate.ts';
 type Species={id:number,names:{name:string,language:{name:string}}[]};
-type Manifest={id:string,label:string,rotation:string[],species:{id:number,hint:string}[]};
+type Origin={note:string,parts:{jp:string,reading:string,en:string}[],source:string};
+type Manifest={id:string,label:string,rotation:string[],species:{id:number,hint:string,origin?:Origin}[]};
 const read=(f:string)=>JSON.parse(readFileSync(f,'utf8'));
 function atomic(f:string,data:unknown){
   mkdirSync(dirname(f),{recursive:true});
@@ -28,11 +29,11 @@ export function build(m:Manifest,raw:Species[]){
   if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(m.id)||!m.label.trim()||
     !m.rotation.length||new Set(m.rotation).size!==m.rotation.length||
     m.rotation.some(x=>!['kanaToName','nameToKana','kanaToRomaji'].includes(x)))throw Error('Bad course header');
-  const items=m.species.map(({id,hint})=>{
+  const items=m.species.map(({id,hint,origin})=>{
     if(!Number.isSafeInteger(id)||id<1||!hint.trim())throw Error('Bad manifest row');
     const found=raw.filter(r=>r.id===id);
     if(found.length!==1)throw Error('Missing/duplicate record '+id);
-    return {...select(id,found[0]),hint};
+    return {...select(id,found[0]),hint,origin:origin??{note:"",parts:[],source:""}};
   });
   for(const key of ['id','meaning','kana'] as const){
     if(items.length<4||new Set(items.map(i=>norm(i[key]))).size!==items.length)

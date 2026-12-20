@@ -6,8 +6,8 @@
   "scope": "./",
   "description": "A pocket field station and Japanese reading journal.",
   "display": "standalone",
-  "background_color": "#f8f7ef",
-  "theme_color": "#123e37",
+  "background_color": "#F7F2E6",
+  "theme_color": "#1E7F63",
   "icons": [
     {
       "src": "icon-192.png",

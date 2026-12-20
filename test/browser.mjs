@@ -43,9 +43,9 @@ try{
   await p.evaluate(async()=>{await navigator.serviceWorker.ready});
   await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await fit();await click('summary');
-  assert.match(await p.locator('.dialog').innerText(),/All caught up/);
-  assert.match(await p.locator('.dialog').innerText(),/0 WORDS DUE/i);
-  await click('close');await click('ledger');await click('last');
+  assert.equal(await p.locator('.dialog').count(),0);assert.match(await p.locator('.content').innerText(),/All caught up/);
+  assert.match(await p.locator('.content').innerText(),/0 WORDS DUE/i);
+  await click('tab-0');await click('ledger');await click('last');
   assert.ok((await p.locator('.dialog').innerText()).includes('10,050,509'));
   await click('close');assert.equal((await snap()).s.raw.int,'10000000000000');
   await click('start');
@@ -62,16 +62,26 @@ try{
   await click('continue');
   for(let j=0;j<2;j++){await correct();await click('continue')}
   assert.equal((await snap()).s.kp.int,'4');
+  await click('panel-practice');
   for(const j of [0,1,2]){
     await click('practice-'+j);await correct();await click('leave');
     assert.equal((await snap()).s.kp.int,'4');await fit();
   }
-  await p.goto('about:blank');await jump(28800);await p.goto(base);await p.waitForSelector('.dialog');
+  await p.goto('about:blank');await jump(28800);await p.goto(base);await p.waitForSelector('.arrival');
   const a=(await snap()).s;
-  assert.match(await p.locator('.dialog').innerText(),/3 words due/);
+  assert.equal(await p.locator('[role=dialog]').count(),0);
+  assert.match(await p.innerText('.arrival'),/Welcome back/);
+  assert.equal(await p.innerText('#due'),'3');
+  await click('tab-1');assert.ok(await el('begin').isVisible());
+  assert.match(await p.locator('.content').innerText(),/3 words due/);
+  await click('arrival');assert.match(await p.innerText('.trip'),/3 words due/);
+  await click('dismissWelcome');await click('dismiss');assert.equal(await el('viewOffer').count(),0);
+  await click('tab-0');await p.reload();await p.waitForSelector('main');
+  assert.equal(await el('viewOffer').count(),0);assert.equal(await el('arrival').count(),0);
+  await click('tab-1');await click('panel-offers');
   assert.equal(a.raw.int,'10275000000000000');
   assert.equal(a.receipt.amount.int,'4485000000000000');
-  await p.locator('.dialog [data-act="debrief"]').click();
+  await click('debrief');
   const after=await snap();assert.equal(after.s.kp.int,'0');assert.equal(after.s.raw.int,'14760000000000000');
   await p.reload();await p.waitForSelector('main');
   assert.equal((await snap()).s.raw.int,after.s.raw.int);assert.equal(await el('debrief').count(),0);
@@ -80,7 +90,7 @@ try{
     for(let i=0;i<4;i++){await click('tab-'+i);await fit()}
   }
   await click('tab-1');await click('begin');await correct();await click('continue');
-  assert.equal((await snap()).n.pending.questions[0].mode,'nameToKana');
+  assert.ok((await snap()).n.pending.questions[0].variant);
   await click('backup');await click('copy');
   const saved=await p.evaluate(()=>window.testClipboard);
   const obj=JSON.parse(saved);assert.equal(obj.backupVersion,1);
@@ -100,8 +110,8 @@ try{
     await Promise.all([p.waitForEvent('load'),click('restore')]);await p.waitForSelector('main');
   }
   await restore(saved);assert.deepEqual((await snap()).n,obj.game.n);
-  await click('summary');await click('review');
-  assert.equal(await el('answer-0').count(),1);
+  await click('summary');
+  assert.equal(await p.locator('[data-act="answer-0"],#reading').count(),1);
   const lab=fresh(clock);lab.s=ledger(config());lab.s.gain(10000000000n*UNIT);
   lab.s.buy(0,50);lab.s.open('lab');const offer=lab.s.maxTrade;
   await p.setViewportSize({width:320,height:780});
@@ -114,7 +124,7 @@ try{
   await p.reload();await p.waitForSelector('main');assert.equal((await snap()).s.analyses,18);
   await ctx.setOffline(false);
   await p.goto(pathToFileURL('Kotoba-Quest-v0.3.1.html').href);
-  await click('start');await click('tab-1');await click('practice-2');await correct();
+  await click('start');await click('tab-1');await click('panel-practice');await click('practice-2');await correct();
   assert.deepEqual(errs,[]);
   console.log('Chrome OK · ledger, manual to hire, 3 modes, resume, offline shell, 8h, Debrief, summary, clipboard stub + denial, invalid version, offline restore, Lab cancel + confirm, 4 widths, standalone');
 } finally {await b.close();server.close()}

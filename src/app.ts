@@ -1,13 +1,20 @@
 import {B,UNIT,sites,type Site,config,requireOk} from './engine.ts';
 import {KEY,unpack,elapse,commit,fresh,updateMastery,exportSave,inspectSave,restoreSave,type Game} from './save.ts';
 import {rows as expected,ledger} from './ledger.ts';
-import {begin,submit,advance,items,visit,type Mode} from './study.ts';
+import {answer,submit,advance,items,visit,type Mode} from './study.ts';
+import {openRound,layout,drill,bank} from './presentation.ts';
+import {cycle,cycleLabel,hireTimes,rowRate} from './cycles.ts';
+import {mark} from './marks.ts';
+import {type Item} from './study.ts';
 import {labels} from './progression.ts';
 const rows:typeof expected=[];
 ledger(config(),'plain',true,rows);
 const $=(id:string)=>document.getElementById(id)!;
 const paths:Record<string,string>={
  save:'M5 3h11l4 4v14H4V3h1M8 3v6h8V3M8 21v-8h8v8',
+ info:'M21 12a9 9 0 11-18 0 9 9 0 0118 0M12 11v5M12 8v.4',
+ settings:'M4 7h9m4 0h3M4 17h3m4 0h9M17 7a2 2 0 11-4 0 2 2 0 014 0M11 17a2 2 0 11-4 0 2 2 0 014 0',
+ edit:'M4 17L17 4l3 3-13 13H4ZM14 7l3 3',
  station:'M3 20h18M5 20V10l7-6 7 6v10M2 12l10-9 10 9M10 20v-6h4v6',
  study:'M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14',
  dex:'M4 5a2 2 0 012-2h14v18H6a2 2 0 01-2-2zM8 3v18M11 15c6 0 6-4 6-7-4 0-7 2-6 7z',
@@ -43,7 +50,7 @@ const tabs=['Station','Study','Dex','Atlas'],modes:Mode[]=['kanaToName','nameToK
 const modeLabels=['Kana → English','English → Kana','Kana → Romaji'];
 let tab=0,qty=1,overlay='',ledgerIndex=0,tipTimer=0,blocked='',selected='',savedAt=0,bg=document.hidden;
 let g:Game;
-try{const raw=localStorage.getItem(KEY);g=raw?unpack(raw):fresh();elapse(g,Date.now(),true);updateMastery(g);commit(g,localStorage)}
+try{const raw=localStorage.getItem(KEY);g=raw?unpack(raw):fresh();elapse(g,Date.now(),true);updateMastery(g)}
 catch(e){blocked='Could not open the local save. '+String(e);g=fresh()}
 const s=g.s,c=s.cfg,n=g.n,region=c.regions[s.meta.region],vocab=items(c,s.meta.region);
 const word=(id:string)=>n.words.find(w=>w.course===c.quiz.activeCourse&&w.item===id);
@@ -51,15 +58,150 @@ const now=()=>Math.floor(g.stamp/1000);
 const tip=(msg:string)=>{$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(tipTimer);tipTimer=window.setTimeout(()=>$('toast').classList.remove('show'),3100)};
 function save(){
   if(blocked)return;
-  try{commit(g,localStorage);s.events.length=0;savedAt=g.stamp}
+  try{commit(g,localStorage);const times=JSON.stringify(hires);if(pref(hireKey)!==times)pref(hireKey,times);s.events.length=0;savedAt=g.stamp}
   catch(e){blocked='Saving paused. '+String(e);render()}
 }
+const prefKey='kotoba.quest.ui.';
+function pref(key:string,val?:string){
+  try{if(val!==undefined)localStorage.setItem(prefKey+key,val);return localStorage.getItem(prefKey+key)??''}catch{return ''}
+}
+const hireKey='hires.'+g.created+'.'+s.meta.region,hires=hireTimes(s,pref(hireKey));
+const byId=(id:string)=>vocab.find(i=>i.id===id)!;
+const summary=()=>visit(c,n,now(),s.meta.region);
+const dueText=(count:number)=>count+(count===1?' word due':' words due');
+const timer=(sec:number)=>Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+let welcome:Game['recent'],expanded=false,welcomeTimer=0,quiet=pref('welcome')==='off';
+let panel='review',collection='dex',part:ReturnType<typeof drill>,lastVariant=pref('last');
+let help=false;
+const safeText=(t:string)=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const closeBtn=(a:string,name:string)=>btn(a,icon('close')+'<span class="sr">'+name+'</span>',false,'plain');
+function showReturn(){
+  const back=g.recent;delete g.recent;
+  if(!back||quiet||back.duration<60000)return;
+  welcome=back;expanded=false;clearTimeout(welcomeTimer);
+  welcomeTimer=window.setTimeout(()=>{if(!expanded){welcome=undefined;$('homecoming')?.replaceChildren()}},5000);
+}
+function arrival(){
+  if(!welcome)return '';
+  const w=welcome;
+  return '<section class="arrival">'+btn('arrival',icon('leaf')+'Welcome back · +'+fmt(w.rp/UNIT)+' RP'+icon('next'),false,'arrivalMain')+
+    (expanded?'<div class="trip"><p>'+delay(w.duration/1000)+' away · +'+fmt(w.pd)+' PD · '+dueText(summary().due)+'</p>'+closeBtn('dismissWelcome','Dismiss welcome')+'</div>':'')+'</section>';
+}
+const hasOffer=()=>s.receipt&&s.now<s.receipt.expires?s.receipt:undefined;
+const receiptKey=()=>g.created+'-'+s.receipt?.id;
+function debrief(){
+  const o=hasOffer();
+  if(!o||pref('dismiss.'+receiptKey())||tab===1&&panel==='offers')return '';
+  const remaining=Math.ceil((o.expires-s.now)/1000);
+  return '<div class="floatOffer">'+btn('viewOffer','<span class="ring" style="--left:'+remaining/c.bonuses.debrief.offerSec+'turn"></span>'+
+    'Debrief +'+short(o.amount/UNIT)+' RP · '+o.costKP+' KP · <time>'+timer(remaining)+'</time>',false,'chipAction')+
+    closeBtn('dismiss','Dismiss Debrief chip')+'</div>';
+}
+function clockText(){
+  const survey=s.survey,period=s.pdIn.clock<B(survey.clock.introTicks)?survey.managedSecondsPerPD:survey.clock.steadySec;
+  return 'Next PD in '+timer(Math.max(0,Math.ceil(period-s.tickMs/1000)));
+}
+function wallet(){
+  return [['rp','leaf',s.rp],['pd','atlas',s.pd],['kp','star',s.kp]].map(([k,ic,v])=>
+    '<div class="resource '+k+'" title="'+fmt(v as bigint)+' '+String(k).toUpperCase()+'">'+icon(String(ic))+
+    '<b>'+short(v as bigint)+'</b><small>'+String(k).toUpperCase()+'</small></div>').join('');
+}
 function hero(){
-  return '<section class="hero"><div class="scene"><div class="eyebrow">Region 01 &nbsp; / &nbsp; Day '+(Math.floor(s.now/86400000)+1)+'</div><h1>'+region.label+'</h1></div>'+
-    '<div class="wallet"><div><small>'+icon('leaf')+' Research</small><strong title="'+fmt(s.rp)+' RP">'+short(s.rp)+' <em>RP</em></strong></div>'+
-    '<div><small>'+icon('atlas')+' Data</small><strong>'+short(s.pd)+' <em>PD</em></strong></div>'+
-    '<div><small>'+icon('star')+' Knowledge</small><strong>'+short(s.kp)+' <em>KP</em></strong></div></div>'+
-    '<div class="rate"><span>'+icon('up')+' '+short(s.automated*(s.focusUntil>s.now?2n:1n)/UNIT)+' RP/s</span><span>'+icon('time')+' '+elapsed(s.now/1000)+'</span></div></section>';
+  return '<div class="land"><div class="scene"><div class="eyebrow">Region 01 <span>·</span> Day '+(Math.floor(s.now/86400000)+1)+'</div><h1>'+region.label+'</h1></div></div>'+
+    '<div class="stats"><strong>'+icon('up')+'<span id="rate">'+rateText()+'</span></strong>'+
+    btn('info',icon('time')+'<span id="clock">'+clockText()+'</span>'+icon('info'),false,'plain clock')+'</div>'+
+    (help?'<div class="explain" role="tooltip">'+(s.managed.some(Boolean)?'Clock running. ':'Paused until you hire a manager. ')+
+    'Earn 1 PD every '+s.survey.managedSecondsPerPD/60+' minutes for the first '+s.survey.clock.introTicks+' ticks, then every '+s.survey.clock.steadySec/60+' minutes. Your current offline PD limit is '+delay(s.capMs/1000)+'.</div>':'');
+}
+function rateText(){
+  const rate=s.automated*(s.focusUntil>s.now?B(c.bonuses.focus.multiplier):1n);
+  return rate<10000n*UNIT?cycleLabel(rate).slice(1)+'/s':short(rate/UNIT)+' RP/s';
+}
+function partner(){
+  if(!g.partner)return '';
+  const item=byId(g.partner);
+  return btn('showPartner',mark(item,'front')+'<span><small>Field partner</small><b>'+item.meaning+'</b></span>'+icon('next'),false,'partner');
+}
+function inlineQueue(){
+  const v=summary(),resume=!!n.pending;
+  const message=resume?'Resume round':v.fresh?v.fresh+(v.fresh===1?' new name':' new names')+' · about '+v.fresh*10+' s':v.due?dueText(v.due):'All caught up';
+  const sub=!v.due&&!resume&&v.fresh?'<small>All caught up on reviews</small>':'';
+  return btn('summary',icon('study')+'<span>'+message+sub+'</span>'+icon('next'),false,'inlineQueue');
+}
+function station(){
+  return '<div class="section"><h2>Field survey</h2><div class="seg">'+[1,5,0].map(q=>btn('qty-'+q,q?'×'+q:'Max',false,qty===q?'sel':'')).join('')+'</div></div>'+
+    '<div id="rows">'+s.count.map((_,i)=>row(i)).join('')+'</div>'+(s.managed[0]?'<div class="phoneGuide">'+guide()+'</div>':'');
+}
+function decorate(){
+  const buttons=[...document.querySelectorAll<HTMLButtonElement>('#rows button:not(:disabled)')];
+  const priority=buttons.find(b=>b.dataset.act?.startsWith('hire'))??buttons.find(b=>/^(start|buy)/.test(b.dataset.act!));
+  for(const b of buttons)b.classList.toggle('afford',b===priority);
+}
+const partList=()=>bank(vocab.filter(x=>word(x.id)));
+function origin(item:Item){
+  const o=item.origin;if(!o?.note)return '';
+  return '<details class="origin"><summary>'+icon('study')+'Name origin'+icon('next')+'</summary><p>'+safeText(o.note)+'</p>'+
+    o.parts.map(p=>'<div class="piece"><b lang="ja">'+p.jp+'</b>'+(p.reading===p.jp?'':'<span lang="ja">'+p.reading+'</span>')+'<span>'+p.en+'</span></div>').join('')+
+    '<p class="credit">Adapted from <a href="'+o.source+'" target="_blank" rel="noopener noreferrer">Bulbapedia contributors</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 2.5</a></p></details>';
+}
+function vocabulary(item:Item){
+  return '<article class="row vocabulary"><div class="line">'+mark(item,'front')+'<div class="grow"><h2 lang="ja">'+item.kana+'</h2>'+
+    '<b>'+item.meaning+' · '+item.romaji+'</b></div></div><p>'+item.hint+'</p>'+origin(item)+'</article>';
+}
+function subnav(keys:string[],labels:string[],selected:string,action:string){
+  return '<div class="subnav">'+keys.map((k,i)=>btn(action+'-'+k,labels[i],false,k===selected?'sel':'')).join('')+'</div>';
+}
+function practiceParts(){
+  if(!part)return '';
+  const {target,reverse,options,picked}=part,answered=picked>=0;
+  return '<div class="section"><h2>Word parts</h2>'+btn('leavePart','Exit',false,'plain')+'</div><p>Practice only · No KP or schedule changes</p>'+
+    '<article class="lesson question"><div class="eyebrow">'+(reverse?'Which part fits?':'What does this part mean?')+'</div>'+
+    (reverse?'<h1>'+target.en+'</h1>':'<h1 lang="ja">'+target.jp+'</h1>')+'</article>'+
+    (answered?feedback(options[picked]===target)+'<article class="row"><h2 lang="ja">'+target.jp+'</h2><p>'+target.reading+' · '+target.en+'</p></article>'+btn('partNext','Next part',false,'wide'):
+    '<div class="choices">'+options.map((p,i)=>btn('partAnswer-'+i,reverse?'<span lang="ja">'+p.jp+'</span>':p.en,false,'option')).join('')+'</div>');
+}
+function feedback(right:boolean){
+  return '<div role="status" class="result '+(right?'right':'wrong')+'">'+(right?'✓ Correct':'✕ Try again next time')+'</div>';
+}
+function session(){
+  const r=n.pending!;
+  if(r.preview)return '<div class="section"><h2>Meet the names</h2><small>'+r.questions.length+' names</small></div>'+
+    r.questions.map(q=>vocabulary(byId(q.id))).join('')+'<div class="actionDock">'+btn('continue','Ready to review '+icon('next'),false,'wide')+'</div>';
+  const q=r.questions[r.at],item=byId(q.id),variant=layout(q,word(q.id)?.stage??0),typing=q.mode==='kanaToRomaji';
+  const title='<div class="section"><h2>'+(r.practice?'Practice':'Review')+'</h2><small>'+(r.at+1)+' / '+r.questions.length+(r.practice?'':' · +'+r.paid+' KP')+'</small></div>'+bar(r.at+1,r.questions.length);
+  const leave=r.practice?btn('leave','Leave practice',false,'textbtn'):'';
+  if(q.result!==undefined)return title+feedback(q.result)+vocabulary(item)+
+    (r.practice?'':'<p>Next review in '+delay(Math.max(0,word(item.id)!.due-now()))+'</p>')+
+    '<div class="actionDock">'+btn('continue',r.at+1===r.questions.length?'Finish round':'Next name',false,'wide')+leave+'</div>';
+  const prompt=variant==='mark'||variant==='recall'?mark(item,'art',true):variant==='both'?mark(item,'art',true)+'<h1>'+item.meaning+'</h1>':
+    variant==='english'?'<h1>'+item.meaning+'</h1>':'<h1 lang="ja" class="'+(variant==='spaced'?'spaced':'')+'">'+item.kana+'</h1>';
+  const cue=variant==='chooseMark'?'Choose the field mark':typing?'Type the Japanese reading in romaji':q.mode==='nameToKana'?'Choose the kana':'Choose the English name';
+  return title+'<article class="lesson question" data-variant="'+variant+'"><p>'+cue+'</p>'+prompt+'</article>'+
+    (typing?'<form id="typing"><input id="reading" aria-label="Romaji reading" autocomplete="off" placeholder="Your reading" spellcheck="false" autocapitalize="off">'+
+    '<p>Double long vowels, such as aa for ā.</p><button class="wide">Check reading</button></form>':
+    '<div class="choices '+(q.mode==='nameToKana'?'japanese':'')+'">'+q.choices.map((x,j)=>{
+      const opt=vocab.find(i=>answer(i,q.mode)===x)!;
+      const label=variant==='chooseMark'?mark(opt,'art',true):q.mode==='nameToKana'?'<span lang="ja">'+x+'</span>':x;
+      return btn('answer-'+j,label,false,'option')
+    }).join('')+'</div>')+btn('hint','Show answer',false,'textbtn')+leave;
+}
+function study(){
+  if(panel==='review'&&n.pending)return session();
+  if(part)return practiceParts();
+  const v=summary(),nav='<div class="section"><h2>Study</h2><b class="earn">'+n.earned+' / '+c.quiz.kpDailyLimit+' KP today</b></div>'+
+    subnav(['review','practice','offers'],['Review','Practice','Offers'],panel,'panel');
+  if(panel==='offers')return nav+'<div id="offers">'+notice()+offers()+'</div>';
+  if(panel==='practice')return nav+'<p>Unscored · Your KP and review times stay the same.</p>'+
+    modes.map((m,i)=>btn('practice-'+i,icon(i===0?'study':i===1?'dex':'edit')+modeLabels[i]+icon('next'),!!n.pending,'mode')).join('')+
+    btn('parts',icon('leaf')+'Word parts'+icon('next'),partList().length<2,'mode')+
+    (partList().length<2?'<p>Meet names to collect at least two parts.</p>':'')+
+    (n.pending?btn('panel-review','Resume your unfinished round',false,'wide'):'');
+  return nav+'<article class="lesson"><div class="eyebrow">Greenbelt · '+v.seen+' / '+vocab.length+' seen</div><h2>'+dueText(v.due)+'</h2>'+
+    (v.next!==null?'<p>Next '+(v.due?'batch':'review')+' in '+delay(v.next-now())+'</p>':'')+bar(n.earned,c.quiz.kpDailyLimit)+
+    '<div class="quiet">'+(v.fresh?v.fresh+' new '+(v.fresh===1?'name':'names')+' · about '+v.fresh*10+' s':'')+(!v.due?(v.fresh?' · ':'')+'All caught up':'')+'</div>'+
+    (v.due||v.fresh?btn('begin',v.due?'Review now':'Learn new names',false,'wide'):'')+'</article>'+
+    btn('panel-practice',icon('study')+'Free practice'+icon('next'),false,'mode')+
+    (hasOffer()?btn('panel-offers',icon('star')+'Debrief available'+icon('next'),false,'mode purple'):'');
 }
 function buyCount(i:number){
   const room=c.economy.maxUnitsPerRow-s.count[i];
@@ -68,25 +210,37 @@ function buyCount(i:number){
   while(q&&s.cost(i,q)>s.rp)q--;
   return Math.max(Math.min(room,1),q);
 }
+function cycleBar(i:number){
+  const x=cycle(s,i,hires[i]??0),owned=!!s.count[i],manual=owned&&!s.managed[i];
+  const label=cycleLabel(owned?x.amount:B(s.survey.generators[i].cycleRP)*UNIT);
+  const text='<span class="fill" style="width:'+100*x.phase/x.period+'%"></span><span class="yield">'+label+
+    (owned?'':' / unit')+'</span>'+(manual&&!x.active?'<b class="tap">Tap</b>':'')+
+    '<span class="seconds">'+x.remaining+'s</span>';
+  const classes='cycle'+(owned?'':' previewCycle')+(x.period<5000?' fast':'');
+  return manual?btn('launch-'+i,text,x.active,classes):'<div class="'+classes+'">'+text+'</div>';
+}
 function row(i:number){
   const item=s.survey.generators[i],count=s.count[i],hired=s.managed[i],m=s.manual[i],owned=count>0;
   const locked=i>0&&(!s.managed[i-1]||s.count[i-1]<c.economy.previousRowManagedUnits);
   const q=buyCount(i),price=q?s.cost(i,q):0n;
   const next=s.survey.milestones.find(x=>x.units>count);
-  const desc=locked?'Manage '+c.economy.previousRowManagedUnits+' '+s.survey.generators[i-1].label.toLowerCase()+'s':hired?short(s.row(i)/UNIT)+' RP/s · Managed':owned?fmt(B(item.cycleRP)*B(count)*s.mult(i))+' RP every '+item.cycleSec+'s':item.cycleRP+' RP every '+item.cycleSec+'s';
+  const desc=locked?'Manage '+c.economy.previousRowManagedUnits+' '+s.survey.generators[i-1].label.toLowerCase()+'s':
+    hired?cycleLabel(rowRate(s,i)).slice(1)+'/s · Managed':m?'Surveying':owned?'Manual survey':'Manual · '+item.cycleSec+'s';
   const first=!owned&&i===0;
   const button=locked?'<span class="lock" aria-label="Locked">'+icon('lock')+'</span>':
-    first?btn('start','Start survey<br><small>10 RP</small>'):
+    first?btn('start','Start survey<br><small>'+fmt(B(item.baseRP))+' RP</small>'):
     q?btn('buy-'+i,(owned?'+ '+q:'Buy '+q)+'<br><small>'+short(price)+' RP</small>',!s.can(price)):'<b>Max</b>';
-  return '<article class="row '+(locked?'locked':'')+'"><div class="line">'+art(i)+'<div class="grow"><h3>'+item.label+(owned?' <mark>×'+count+'</mark>':'')+'</h3><p>'+desc+'</p></div>'+button+'</div>'+
-    (owned&&!hired?'<div class="split">'+btn('launch-'+i,m?'Surveying · '+Math.ceil((m.end-s.now)/1000)+'s':'Survey · '+item.cycleSec+'s',!!m,'soft')+btn('hire-'+i,'Hire · '+short(B(item.managerRP))+' RP'+(item.managerPD?' + '+item.managerPD+' PD':''),!!m||!s.can(B(item.managerRP),item.managerPD))+'</div>':'')+
-    (m?bar(item.cycleSec*1000-m.end+s.now,item.cycleSec*1000):'')+
-    (hired&&next?'<div class="milestone">'+bar(count,next.units)+'<small>'+count+' / '+next.units+' · +'+next.awardPD+' PD</small></div>':'')+'</article>';
+  const hire=owned&&!hired?btn('hire-'+i,'Hire manager · '+short(B(item.managerRP))+' RP'+(item.managerPD?' + '+item.managerPD+' PD':''),!!m||!s.can(B(item.managerRP),item.managerPD),'wide soft hire'):'';
+  const milestone=next?bar(count,next.units)+'<small>'+count+' / '+next.units+' · ×'+next.multiplier+' · +'+next.awardPD+' PD</small>':
+    bar(1,1)+'<small>'+count+' owned · ×'+fmt(s.mult(i))+' · Complete</small>';
+  return '<article data-row="'+i+'" class="row generator g'+i+(locked?' locked':'')+'"><div class="line"><div class="level">'+art(i)+
+    '<b aria-label="'+count+' units owned">'+count+'</b></div><div class="grow"><h3>'+item.label+'</h3><p>'+desc+'</p></div>'+button+'</div>'+
+    '<div class="track">'+cycleBar(i)+'</div><div class="milestone">'+milestone+'</div>'+hire+'</article>';
 }
 function notice(){
   const o=s.receipt;
   if(!o||s.now>=o.expires)return '';
-  return '<article class="note"><div class="eyebrow">Debrief · '+delay((o.expires-s.now)/1000)+' left</div><h3>Restore '+short(o.amount/UNIT)+' RP</h3><p>Full rate for the first '+delay(o.coveredMs/1000)+' of your trip. Already-paid RP is excluded.</p>'+
+  return '<article class="note"><div class="eyebrow">Debrief · <span id="offerTime">'+timer(Math.ceil((o.expires-s.now)/1000))+'</span> left</div><h3>Restore '+short(o.amount/UNIT)+' RP</h3><p>Full rate for the first '+delay(o.coveredMs/1000)+' of your trip. Already-paid RP is excluded.</p>'+
     btn('debrief','Debrief · '+o.costKP+' KP',s.kp<B(o.costKP))+'</article>';
 }
 function guide(){
@@ -94,45 +248,6 @@ function guide(){
   if(s.count[0]&&!s.managed[0])line=s.rp>=15n?'Hire the first manager to earn while you’re away.':'Finish three surveys and save 15 RP to hire your manager.';
   if(s.managed[0])line=s.count[0]<5?'Reach five notebooks to double their rate and earn 2 PD.':s.count[0]<10?'Ten managed notebooks unlock the camera trap.':'Open the Atlas to build facilities and file your habitat pages.';
   return '<div class="guide">'+icon('bolt')+'<div><b>'+(s.managed[0]?'Next objective':'Getting started')+'</b><p>'+line+'</p></div></div>';
-}
-function station(){
-  return notice()+'<div class="section"><h2>Field Survey</h2><div class="seg">'+[1,5,0].map(q=>btn('qty-'+q,q?'×'+q:'Max',false,qty===q?'sel':'')).join('')+'</div></div>'+
-    s.count.map((_,i)=>row(i)).join('')+'<p class="caption">Current balance · '+fmt(s.rp)+' RP</p>';
-}
-const summary=()=>visit(c,n,now(),s.meta.region);
-const dueText=(count:number)=>count+(count===1?' word due':' words due');
-function visitStrip(){
-  const v=summary();
-  return btn('summary',icon('study')+'Visit summary<span>'+(v.pending==='resume'?'Resume round':v.due?dueText(v.due):'All caught up')+'</span>'+icon('next'),false,'visit');
-}
-function queueCard(){
-  const v=summary();
-  const title=v.caughtUp?'All caught up':v.due?dueText(v.due):'Finish your round';
-  const action=v.pending==='resume'?'Resume '+(n.pending?.practice?'practice':'round'):v.due?'Review now':v.fresh?'Learn new names':'';
-  const next=v.next===null?'':'<p>Next '+(v.due?'batch':'review')+' in '+delay(v.next-now())+'</p>';
-  return '<article class="lesson queue"><div class="eyebrow">'+(v.caughtUp?icon('done')+' 0 words due':'Study · '+region.label)+'</div>'+
-    '<h2>'+title+'</h2><p>'+v.fresh+' new available · '+v.seen+' / '+vocab.length+' seen</p>'+next+
-    (action?btn(overlay==='return'?'review':'begin',action+icon('next'),false,'wide'):'')+'</article>';
-}
-function study(){
-  const r=n.pending;
-  if(!r){
-    return '<h2>Study</h2>'+queueCard()+'<p>'+n.earned+' / '+c.quiz.kpDailyLimit+' KP today</p>'+bar(n.earned,c.quiz.kpDailyLimit)+
-      '<h3 class="sub">Practice a reading</h3><p>Choose any mode. Practice leaves your schedule and KP unchanged.</p>'+
-      modes.map((m,i)=>btn('practice-'+i,'<strong>' + ['カ','A','ā'][i]+'</strong>'+modeLabels[i]+icon('next'),false,'mode')).join('')+
-      '<h3 class="sub">Spend knowledge</h3>'+notice()+offers();
-  }
-  if(r.preview)return '<h2>Meet the names</h2><p>Read each Japanese name and its pronunciation before the first question.</p>'+
-    r.questions.map(q=>{const i=vocab.find(v=>v.id===q.id)!;return '<article class="row"><h2 lang="ja">'+i.kana+'</h2><b>'+i.meaning+' · '+i.romaji+'</b><p>'+i.hint+'</p></article>'}).join('')+btn('continue','Ready to review',false,'wide');
-  const q=r.questions[r.at],i=vocab.find(x=>x.id===q.id)!,result=q.result;
-  const input=q.mode==='kanaToRomaji';
-  return '<div class="section"><h2>'+(r.practice?'Practice':'Review')+'</h2><small>'+(r.at+1)+' / '+r.questions.length+(r.practice?'':' · +'+r.paid+' KP')+'</small></div>'+
-    '<article class="lesson question"><div class="eyebrow">'+modeLabels[modes.indexOf(q.mode)]+'</div><h1>'+ (q.mode==='nameToKana'?i.meaning:i.kana)+'</h1></article>'+
-    (result!==undefined?'<article class="row feedback"><b>'+(result?'Correct!':'Let’s look again')+'</b><h2>'+i.kana+'</h2><strong>'+i.meaning+' · '+i.romaji+'</strong><p>'+i.hint+'</p>'+
-    (!r.practice?'<p>Next review in '+delay(word(i.id)!.due-now())+'</p>':'')+'</article>'+btn('continue',r.at+1===r.questions.length?'Finish round':'Next name',false,'wide'):
-    (input?'<form id="typing"><input id="reading" aria-label="Romaji reading" autocomplete="off" placeholder="Type the sounds in romaji" spellcheck="false" autocapitalize="off"><p>Use doubled vowels for long sounds, for example aa for ā.</p><button class="wide">Check reading</button></form>':
-    '<div class="choices">'+q.choices.map((x,j)=>btn('answer-'+j,x,false,'option')).join('')+'</div>')+
-    btn('hint','Show answer',false,'textbtn'))+(r.practice?btn('leave','Leave practice',false,'textbtn'):'');
 }
 function offers(){
   const b=c.bonuses,t=s.tier;
@@ -144,15 +259,20 @@ function offers(){
   return a.map(([k,title,desc,off])=>'<article class="row line"><div class="grow"><b>'+title+'</b><p>'+desc+'</p></div>'+btn('offer-'+k,b[k].costKP+' KP',off||!s.managed.some(Boolean)||s.kp<B(b[k].costKP))+'</article>').join('');
 }
 function dex(){
-  const stats=updateMastery(g);
-  const i=vocab.find(x=>x.id===selected),w=i?word(i.id):undefined;
-  return '<h2>Regional Dex</h2><article class="lesson"><div class="eyebrow">Greenbelt collection</div><h2>'+stats.mastered+' / '+vocab.length+' mastered</h2>'+bar(stats.mastered,vocab.length)+'<p>+'+stats.studyBps/100+'% automated RP · '+stats.gold+' Gold</p></article>'+
-    (i&&w?'<article class="row"><div class="eyebrow">'+labels[w.rank]+' · Stage '+w.stage+'</div><h2>'+i.kana+'</h2><b>'+i.meaning+' · '+i.romaji+'</b><p>'+i.hint+'</p><p>Next review · '+(w.due<=now()?'Now':delay(w.due-now()))+'</p>'+
-      (w.rank>=2?btn('partner-'+i.id,g.partner===i.id?'Current partner':'Choose partner',g.partner===i.id):'')+'</article>':'')+
+  const stats=updateMastery(g),parts=partList(),current=vocab.find(x=>x.id===selected);
+  const header='<div class="section"><h2>Regional Dex</h2><b>'+stats.mastered+' / '+vocab.length+'</b></div>'+
+    subnav(['dex','bank'],['Collection','Word bank · '+parts.length],collection,'collection');
+  if(collection==='bank')return header+(parts.length?btn('parts','Practice word parts',parts.length<2,'wide'):'<p>Meet new names in Study to collect word parts here.</p>')+
+    parts.map((p,j)=>'<article class="row bank"><h2 lang="ja">'+p.jp+'</h2><div>'+(p.reading===p.jp?'':'<span lang="ja">'+p.reading+'</span>')+'<p>'+p.en+'</p></div>'+
+      btn('fromBank-'+j,'Source',false,'plain')+'</article>').join('');
+  return header+'<article class="lesson"><p>'+stats.mastered+' mastered · '+stats.gold+' Gold · +'+stats.studyBps/100+'% RP</p>'+bar(stats.mastered,vocab.length)+'</article>'+
+    (current&&word(current.id)?'<section id="entry">'+vocabulary(current)+
+    '<div class="section"><p>'+labels[word(current.id)!.rank]+' · '+(word(current.id)!.due<=now()?'Due now':'Review in '+delay(word(current.id)!.due-now()))+'</p>'+
+    (word(current.id)!.rank>=2?btn('partner-'+current.id,g.partner===current.id?'Current partner':'Choose partner',g.partner===current.id):'')+'</div></section>':'')+
     '<div class="dex">'+vocab.map(i=>{
       const w=word(i.id),rank=w?.rank??-1;
-      return btn('dex-'+i.id,'<small>#'+i.id.slice(3)+'</small><strong>'+(rank<0?'?':i.kana[0])+'</strong><b>'+(rank<0?'Unseen':i.meaning)+'</b><small>'+(w?(g.partner===i.id?'Partner · ':'')+labels[w.rank]:'—')+'</small>',!w,'tile rank'+rank)
-    }).join('')+'</div><p class="caption">Recognize the name, recall its kana, then type its sounds to master it.</p>';
+      return btn('dex-'+i.id,mark(i,'art',false,rank<1)+'<b>'+(rank<0?'Unseen':i.meaning)+'</b><small>'+(w?(g.partner===i.id?'★ ':'')+labels[w.rank]:'—')+'</small>',!w,'tile rank'+rank)
+    }).join('')+'</div>';
 }
 const facility:Record<Site,[string,string]>={
   camp:['Ranger Camp','Extend data storage to 8h, then 24h with managed G5.'],
@@ -201,8 +321,10 @@ function popup(){
   if(overlay==='trade')return dialog('Trade max','<p>'+fmt(offer.count)+(offer.count===1n?' analysis':' analyses')+' at '+fmt(offer.price)+' RP each</p>'+
     '<article class="lesson"><div class="eyebrow">Fossil Lab</div><h2>+'+fmt(offer.pd)+' PD</h2><p>Spend '+fmt(offer.total)+' RP · '+fmt(s.rp-offer.total)+' RP left at quote</p></article>'+
     '<div class="split">'+btn('close','Cancel',false,'soft')+btn('confirm','Confirm trade')+'</div>');
-  return dialog('Visit summary',(back?'<p>'+delay(back.duration/1000)+' away · Settled automatically</p><h3>+'+fmt(back.rp/UNIT)+' RP · +'+back.pd+' PD</h3>':'')+
-    queueCard()+'<p>'+n.earned+' / '+c.quiz.kpDailyLimit+' KP earned today · '+fmt(s.kp)+' KP available</p>'+notice()+btn('close','Back to fieldwork',false,'wide soft'));
+  return dialog('Settings','<p>Theme follows your device automatically.</p>'+
+    btn('toggleWelcome','Welcome-back toast <b>'+(quiet?'Off':'On')+'</b>',false,'wide soft')+
+    btn('backup',icon('save')+' Save & restore',false,'mode')+btn('ledger',icon('history')+' Opening ledger',false,'mode')+
+    '<p>Word origins adapted from Bulbapedia contributors · <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noopener">CC BY-NC-SA 2.5</a></p>');
 }
 async function copyBackup(){
   const area=$('manual') as HTMLTextAreaElement,status=$('copyStatus'),text=exportSave(g);
@@ -211,21 +333,131 @@ async function copyBackup(){
   catch{area.hidden=false;area.value=text;area.focus();area.select();status.textContent='Clipboard unavailable. Copy the selected text below.'}
 }
 function render(){
-  document.body.classList.toggle('studying',tab===1&&!!n.pending);
+  const typed=$('reading') as HTMLInputElement|null;
+  const active=tab===1&&(panel==='review'&&n.pending||part);
+  document.body.classList.toggle('studying',!!active);
   if(blocked){$('app').innerHTML='<div class="dialog"><h2>Save paused</h2><p id="error"></p><button data-act="reload">Reload</button></div>';$('error').textContent=blocked;return}
-  const partner=vocab.find(v=>v.id===g.partner);
-  $('app').innerHTML='<div '+(overlay?'inert':'')+'><header><div class="brand"><img src="icon.svg" alt="">Kotoba Quest</div><div class="actions">'+
-    btn('ledger',icon('history')+' Ledger',false,'plain')+btn('backup',icon('save')+' Save',false,'plain')+'</div></header>'+
-    '<main><aside>'+hero()+(tab===0?visitStrip()+guide():'')+
-    '<p class="save">'+icon('done')+' Saved locally'+(partner?' · '+partner.meaning+' is your partner':'')+'</p></aside><section class="content">'+[station,study,dex,atlas][tab]()+'</section></main>'+
-    '<nav>'+tabs.map((t,i)=>btn('tab-'+i,icon(t.toLowerCase())+t,false,i===tab?'current':'')).join('')+'</nav></div>'+popup();
+  const toast=arrival(),float=debrief();
+  const nav=tabs.map((t,i)=>btn('tab-'+i,icon(t.toLowerCase())+t+(i===1?'<span id="due"></span>':''),false,i===tab?'current':'')).join('');
+  $('app').innerHTML='<div class="shell" '+(overlay?'inert':'')+'><header><div class="head"><div class="brand"><img src="icon.svg" alt="Kotoba Quest emblem"><span>Kotoba Quest</span></div>'+
+    '<div id="wallet">'+wallet()+'</div><div class="tools">'+btn('ledger',icon('history')+'<span>Ledger</span>',false,'plain')+btn('backup',icon('save')+'<span>Save</span>',false,'plain')+btn('settings',icon('settings')+'<span class="sr">Settings</span>',false,'plain')+'</div></div><div id="homecoming" aria-live="polite">'+toast+'</div></header>'+
+    '<main><aside>'+hero()+(tab===0?'<div id="inline">'+inlineQueue()+'</div>'+partner()+(s.managed[0]?'<div class="desktopGuide">'+guide()+'</div>':guide()):'')+
+    '</aside>'+
+    '<section class="content">'+[station,study,dex,atlas][tab]()+'</section></main>'+
+    '<div id="float">'+float+'</div><nav>'+nav+'</nav></div>'+popup();
+  document.body.classList.toggle('floating',!!float);
   if(overlay==='backup')($('paste') as HTMLTextAreaElement).value=pasted;
   if(overlay)document.querySelector<HTMLButtonElement>('.dialog button')?.focus({preventScroll:true});
+  if(tab===1&&panel==='review'&&n.pending&&!n.pending.preview){
+    const r=n.pending,p=r.questions[r.at];lastVariant=layout(p,word(p.id)?.stage??0);pref('last',lastVariant);
+  }
+  const field=$('reading') as HTMLInputElement|null;
+  if(typed&&field)field.value=typed.value;
+  decorate();refreshCounters();
+  if(tab!==0||overlay)endings.length=0;else paintCycles();
+}
+function refreshCounters(){
+  if(blocked)return;
+  const due=summary().due;
+  $('due').textContent=due?String(due):'';
+  $('clock').textContent=clockText();$('rate').textContent=rateText();
+  const temp=document.createElement('div');temp.innerHTML=wallet();
+  if($('wallet').textContent!==temp.textContent)$('wallet').innerHTML=temp.innerHTML;
+  const o=hasOffer(),ring=document.querySelector<HTMLElement>('.ring');
+  if(!o){$('float').replaceChildren();document.body.classList.remove('floating');document.querySelector('.note')?.remove()}
+  else if(ring){
+    const t=Math.ceil((o.expires-s.now)/1000);
+    ring.style.setProperty('--left',t/c.bonuses.debrief.offerSec+'turn');document.querySelector('.floatOffer time')!.textContent=timer(t);
+  }
+  const offerTime=$('offerTime');if(offerTime&&o)offerTime.textContent=timer(Math.ceil((o.expires-s.now)/1000));
+}
+function burst(amount:bigint){
+  if(amount<=0n||document.hidden||tab!==0||overlay)return;
+  const span=document.createElement('span');span.textContent='+'+short(amount)+' RP';$('effects').appendChild(span);
+  setTimeout(()=>span.remove(),1150);
+}
+function openStudy(mode?:Mode){
+  $('toast').classList.remove('show');tab=1;panel='review';part=undefined;openRound(c,n,now(),s.meta.region,lastVariant,mode);
+}
+// A display clock follows the same monotonic timeline as elapse. It never
+// touches the wallet. Skip cycles that completed while the station was hidden.
+const endings:(ReturnType<typeof cycle>|undefined)[]=[];
+function paintCycles(){
+  if(bg||blocked||tab!==0||overlay)return;
+  const time=s.now+Math.max(0,Date.now()-g.stamp);
+  const list=$('rows');
+  if(!list)return;
+  for(let i=0;i<s.count.length;i++){
+    if(!s.count[i])continue;
+    const node=list.children[i],track=node.querySelector<HTMLElement>('.track')!;
+    const x=cycle(s,i,hires[i]??0,time),last=endings[i];
+    if(last?.end!==undefined&&time>=last.end){
+      const tag=document.createElement('span');tag.className='cycleGain';
+      tag.textContent=cycleLabel(last.amount).replace(' RP','');
+      track.appendChild(tag);setTimeout(()=>tag.remove(),1150);
+    }
+    endings[i]=x;
+    if(x.active){
+      track.querySelector<HTMLElement>('.fill')!.style.width=100*x.phase/x.period+'%';
+      const secs=track.querySelector('.seconds')!,text=x.remaining+'s';
+      if(secs.textContent!==text)secs.textContent=text;
+    }
+  }
+}
+function animateStation(){
+  if(bg||blocked||tab!==0||overlay)return;
+  const time=s.now+Math.max(0,Date.now()-g.stamp);
+  if(s.manual.some(m=>m&&m.end<=time))liveTick();
+  else paintCycles();
+}
+function refreshRows(){
+  const list=$('rows');
+  for(let i=0;i<s.count.length;i++){
+    const node=list.children[i];
+    const launch=node.querySelector<HTMLButtonElement>('[data-act^="launch"]');
+    // Only reconstruct a card on a manual state transition. Continuous
+    // progress and price updates must preserve focus and floating feedback.
+    if(launch&&launch.disabled!==!!s.manual[i]){node.outerHTML=row(i);continue}
+    const buy=node.querySelector<HTMLButtonElement>('[data-act^="buy"]');
+    if(buy){
+      const q=buyCount(i),price=s.cost(i,q);
+      buy.disabled=!s.can(price);
+      if(!qty){
+        const html=(s.count[i]?'+ ':'Buy ')+q+'<br><small>'+short(price)+' RP</small>';
+        if(buy.innerHTML!==html)buy.innerHTML=html;
+      }
+    }
+    const hire=node.querySelector<HTMLButtonElement>('.hire'),item=s.survey.generators[i];
+    if(hire)hire.disabled=!!s.manual[i]||!s.can(B(item.managerRP),item.managerPD);
+    if(s.managed[i]){
+      const label=node.querySelector('.yield')!,text=cycleLabel(cycle(s,i,hires[i]??0).amount);
+      if(label.textContent!==text){
+        label.textContent=text;
+        node.querySelector('.grow p')!.textContent=cycleLabel(rowRate(s,i)).slice(1)+'/s · Managed';
+      }
+    }
+  }
+  paintCycles();decorate();
+}
+function liveTick(){
+  if(bg||blocked)return;
+  const previous=summary(),expiring=hasOffer();
+  elapse(g,Date.now());if(g.stamp-savedAt>=5000)save();
+  if(blocked)return;
+  refreshCounters();
+  if(overlay||document.querySelector('button:active'))return;
+  if(tab===0){
+    refreshRows();
+    if(previous.due!==summary().due||previous.fresh!==summary().fresh)$('inline').innerHTML=inlineQueue();
+  }else if(tab===1&&!part&&!n.pending&&panel==='review'&&(previous.due!==summary().due||previous.fresh!==summary().fresh))render();
+  else if(tab===3||tab===1&&panel==='offers'){
+    if(!document.querySelector('button:focus-visible')&&(tab===3||s.now%5000<1000||expiring&&!hasOffer()))render();
+  }
 }
 function act(action:string,input=''){
   if(action==='reload'){location.reload();return}
   if(blocked||bg)return;
-  elapse(g,Date.now());
+  elapse(g,Date.now());const before=s.rp;
   const [k,arg]=action.split('-'),i=Number(arg);
   if(k==='copy'){save();if(!blocked)void copyBackup();return}
   if(k==='check'){
@@ -235,20 +467,36 @@ function act(action:string,input=''){
   }else if(k==='restore'){
     restoreSave(draft,g,localStorage);bg=true;location.reload();return;
   }else if(k==='backup'||k==='back'){overlay='backup';draft=''}
-  else if(k==='summary')overlay='return';
-  else if(k==='review'){
-    overlay='';delete g.recent;tab=1;begin(c,n,now(),s.meta.region);
+  else if(k==='arrival'){expanded=true;clearTimeout(welcomeTimer);$('homecoming').innerHTML=arrival();return}
+  else if(k==='dismissWelcome'){welcome=undefined;$('homecoming').replaceChildren();return}
+  else if(k==='dismiss'){pref('dismiss.'+receiptKey(),'1');$('float').replaceChildren();document.body.classList.remove('floating');return}
+  else if(k==='settings')overlay='settings';
+  else if(k==='toggleWelcome'){quiet=!quiet;pref('welcome',quiet?'off':'on');if(quiet)welcome=undefined}
+  else if(k==='summary'){tab=1;part=undefined;panel='review';window.scrollTo(0,0)}
+  else if(k==='info')help=!help;
+  else if(k==='viewOffer'){tab=1;panel='offers';part=undefined;window.scrollTo(0,0)}
+  else if(k==='panel'){panel=arg;part=undefined}
+  else if(k==='collection'){collection=arg;selected=''}
+  else if(k==='showPartner'){tab=2;collection='dex';selected=g.partner!}
+  else if(k==='fromBank'){
+    const target=partList()[i];selected=vocab.find(item=>word(item.id)&&item.origin.parts.some(p=>p.jp===target.jp&&p.en===target.en))!.id;
+    collection='dex';
   }
+  else if(k==='parts'||k==='partNext'){
+    tab=1;panel='practice';part=drill(partList(),part?!part.reverse:false,part?.target.jp);window.scrollTo(0,0);
+  }
+  else if(k==='partAnswer'&&part&&part.picked===-1)part.picked=i;
+  else if(k==='leavePart'){part=undefined}
   else if(k==='trade'){offer=s.maxTrade;overlay='trade'}
   else if(k==='confirm'){
     overlay='';s.tradeMax(offer.price,offer.count);tip('Traded for '+fmt(offer.pd)+' PD');
   }
-  else if(k==='tab'){tab=i;window.scrollTo(0,0)}
+  else if(k==='tab'){tab=i;part=undefined;panel='review';window.scrollTo(0,0)}
   else if(k==='qty')qty=i;
   else if(k==='start'){s.buy(0);s.launch(0)}
   else if(k==='buy')s.buy(i,buyCount(i));
   else if(k==='launch')s.launch(i);
-  else if(k==='hire')s.hire(i);
+  else if(k==='hire'){s.hire(i);hires[i]=s.now}
   else if(k==='site')s.open(arg as Site);
   else if(k==='garden')s.target(i);
   else if(k==='nursery')s.hatch(i);
@@ -263,16 +511,21 @@ function act(action:string,input=''){
   else if(k==='prev')ledgerIndex--;
   else if(k==='last')ledgerIndex=rows.length-1;
   else if(k==='close'){overlay='';pasted='';draft='';delete g.recent}
-  else if(k==='begin'||k==='practice'){begin(c,n,now(),0,k==='practice'?modes[i]:undefined);window.scrollTo(0,0)}
-  else if(k==='leave'&&n.pending?.practice)delete n.pending;
+  else if(k==='begin'||k==='practice'){openStudy(k==='practice'?modes[i]:undefined);window.scrollTo(0,0)}
+  else if(k==='leave'&&n.pending?.practice){delete n.pending;panel='practice'}
   else if(k==='continue'){
-    const paid=n.pending!.paid;advance(n);if(!n.pending)tip('Round complete · +'+paid+' KP');
+    const paid=n.pending!.paid,practice=n.pending!.practice;advance(n);if(!n.pending){if(practice)panel='practice';tip(practice?'Practice complete':'Round complete · +'+paid+' KP')}
   }else if(k==='answer'||k==='typed'||k==='hint'){
     const r=n.pending!,q=r.questions[r.at];
     if(k==='typed'&&!input.trim())return;
     s.kp+=B(submit(c,n,now(),k==='answer'?q.choices[i]:input,k==='hint'));updateMastery(g);
   }
-  save();render();if(tab===1&&n.pending&&k!=='tab')window.scrollTo(0,0);
+  save();render();
+  if(['start','buy','hire'].includes(k))document.querySelector('[data-row="'+(k==='start'?0:i)+'"]')?.classList.add('bought');
+  if(['dex','fromBank','showPartner'].includes(k))$('entry')?.scrollIntoView({block:'nearest'});
+  if(k==='fromBank')$('entry')?.querySelector('details')?.setAttribute('open','');
+  if(s.rp>before)burst(s.rp-before);
+  if(tab===1&&n.pending&&k!=='tab')window.scrollTo(0,0);
 }
 function safe(action:string,input=''){
   try{act(action,input)}catch(e){tip((e as Error).message);render()}
@@ -281,20 +534,24 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay)safe('close
 document.addEventListener('input',e=>{if((e.target as Element).id==='paste')pasted=(e.target as HTMLTextAreaElement).value});
 document.addEventListener('click',e=>{const b=(e.target as Element).closest<HTMLButtonElement>('button[data-act]');if(b&&!b.disabled)safe(b.dataset.act!)});
 document.addEventListener('submit',e=>{e.preventDefault();safe('typed',($('reading') as HTMLInputElement).value)});
-function hide(){if(bg||blocked)return;elapse(g,Date.now());bg=true;save()}
+function hide(){if(bg||blocked)return;elapse(g,Date.now());bg=true;endings.length=0;save()}
 function resume(){
   if(!bg||document.hidden||blocked)return;
-  bg=false;elapse(g,Date.now(),true);if(g.recent&&!['restore','backup'].includes(overlay))overlay='return';save();render();
+  bg=false;elapse(g,Date.now(),true);showReturn();save();render();
 }
 document.addEventListener('visibilitychange',()=>document.hidden?hide():resume());
 window.addEventListener('pagehide',hide);window.addEventListener('pageshow',resume);
+
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&JSON.parse(e.newValue).revision>g.revision){blocked='The station changed in another tab. Reload to use that save.';render()}});
-if(g.recent)overlay='return';
-render();
-window.setInterval(()=>{
-  if(bg||blocked)return;
-  elapse(g,Date.now());if(g.stamp-savedAt>=5000)save();
-  if(!overlay&&!document.querySelector('#reading')&&!document.querySelector('button:active')&&
-    !(document.activeElement instanceof HTMLButtonElement&&document.activeElement.matches(':focus-visible')))render();
-},1000);
+document.addEventListener('error',e=>{
+  if(e.target instanceof HTMLImageElement&&e.target.closest('.mark')){
+    e.target.hidden=true;const sibling=e.target.nextElementSibling as HTMLElement;
+    if(sibling)sibling.hidden=false;
+  }
+},true);
+window.addEventListener('scroll',()=>{if(scrollY>56||scrollY<8)document.body.classList.toggle('scrolled',scrollY>56)},{passive:true});
+window.addEventListener('storage',e=>{if(e.key===prefKey+'dismiss.'+receiptKey()&&e.newValue){$('float').replaceChildren();document.body.classList.remove('floating')}});
+showReturn();
+if(!blocked)save();
+render();window.setInterval(liveTick,1000);window.setInterval(animateStation,100);
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>tip('Offline cache unavailable. Keep this tab open.'));

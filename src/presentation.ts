@@ -1,0 +1,79 @@
+import {begin,items,answer,type Item,type Mode,type Notebook,type Prompt} from './study.ts';
+import {type Config} from './engine.ts';
+
+export const variants:Record<Mode,string[]>={
+  kanaToName:['name','chooseMark'],
+  nameToKana:['english','mark','both'],
+  kanaToRomaji:['type','recall']
+};
+const modes=Object.keys(variants) as Mode[];
+type RNG=()=>number;
+const choice=<T>(xs:T[],rand:RNG)=>xs[Math.floor(rand()*xs.length)];
+function mix<T>(xs:T[],rand:RNG){
+  for(let j=xs.length-1;j>0;j--){const k=Math.floor(rand()*(j+1));[xs[j],xs[k]]=[xs[k],xs[j]]}
+  return xs;
+}
+function distance(a:string,b:string){
+  let row=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+    const next=[i];
+    for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+Number(a[i-1]!==b[j-1]));
+    row=next;
+  }
+  return row[b.length];
+}
+const alike=(a:string,b:string)=>1-distance(a,b)/Math.max(a.length,b.length);
+export function similarity(a:Item,b:Item){
+  const letters=(s:string)=>s.toLowerCase().replace(/[^a-z]/g,'');
+  return Math.max(alike(a.kana,b.kana),alike(a.romaji,b.romaji),alike(letters(a.meaning),letters(b.meaning)))+
+    (a.kana[0]===b.kana[0]?.12:0)+(a.kana.at(-1)===b.kana.at(-1)?.1:0);
+}
+export function candidates(item:Item,all:Item[],count:number,rand:RNG=Math.random){
+  const ranked=all.filter(x=>x.id!==item.id).map(x=>({x,score:similarity(item,x),tie:rand()}))
+    .sort((a,b)=>b.score-a.score||a.tie-b.tie);
+  return mix([item,...mix(ranked.slice(0,Math.max(count-1,6)),rand).slice(0,count-1).map(r=>r.x)],rand);
+}
+// The queue, preview, daily limits and timing all come from begin. Only the
+// prompt for each already selected item changes. Keep the simulator reproducible.
+export function openRound(c:Config,n:Notebook,sec:number,region:number,previous:string,practice?:Mode,rand:RNG=Math.random){
+  if(n.pending)return n.pending;
+  const r=begin(c,n,sec,region,practice,rand);if(!r)return;
+  const all=items(c,region),course=c.quiz.courses.find(x=>x.id===c.quiz.activeCourse)!;
+  for(const p of r.questions){
+    const w=n.words.find(x=>x.course===course.id&&x.item===p.id);
+    const stage=w?.stage??0;
+    const eligible=(m:Mode)=>variants[m].filter(v=>v!==previous&&(stage>=3||!['mark','recall'].includes(v)));
+    const pool=(practice?[practice]:modes).filter(m=>eligible(m).length);
+    // An early, fixed typing drill alternates full and spaced kana.
+    const weighted=pool.flatMap(m=>Array<Mode>(w?.wins.includes(course.rotation.indexOf(m))?1:9).fill(m));
+    const mode=weighted.length?choice(weighted,rand):'kanaToRomaji';
+    const available=eligible(mode);
+    previous=available.length?choice(available,rand):'spaced';
+    p.variant=previous;p.mode=mode;
+    const item=all.find(x=>x.id===p.id)!;
+    p.choices=mode==='kanaToRomaji'?[]:candidates(item,all,c.quiz.choiceCount,rand).map(x=>answer(x,mode));
+  }
+  return r;
+}
+export function layout(p:Prompt,stage:number){
+  if(p.variant==='spaced'&&p.mode==='kanaToRomaji')return 'spaced';
+  if(!p.variant||!variants[p.mode].includes(p.variant)||stage<3&&['recall','mark'].includes(p.variant))
+    return variants[p.mode][0];
+  return p.variant;
+}
+export type Part=Item['origin']['parts'][number];
+export function bank(known:Item[]){
+  const seen=new Map<string,Part>();
+  for(const x of known)for(const p of x.origin.parts)seen.set(p.jp+'|'+p.reading+'|'+p.en,p);
+  return [...seen.values()].sort((a,b)=>a.reading.localeCompare(b.reading,'ja'));
+}
+export function drill(parts:Part[],reverse:boolean,previous='',rand:RNG=Math.random){
+  const possible=parts.filter(p=>p.jp!==previous);if(!possible.length)return;
+  const target=choice(possible,rand),options=[target];
+  for(const p of mix([...parts],rand)){
+    if(!options.some(v=>v.jp===p.jp||v.en===p.en||v.reading===p.reading))options.push(p);
+    if(options.length===4)break;
+  }
+  if(options.length<2)return;
+  return {target,reverse,options:mix(options,rand),picked:-1};
+}

@@ -100,6 +100,11 @@ export function semantic(c:Config){
         test(/^dex[0-9]{4,}$/.test(i.id)&&/^[ァ-ヺー・♀♂０-９0-9]+$/.test(i.kana),i.id+' species format');
         try{test(reading(i.kana)===i.romaji,i.id+' reading')}catch{errors.push(i.id+' unsupported kana')}
       }
+      if(i.origin){
+        const o=i.origin;
+        test(o.note.trim()?o.source.startsWith('https://bulbapedia.bulbagarden.net/wiki/')&&o.source.endsWith('#Name_origin'):
+          !o.source&&!o.parts.length,i.id+' incomplete origin');
+      }
       const forms=[i.romaji,...i.aliases].map(norm),plain=ascii(i.romaji);
       test(distinct(forms)&&forms.includes(plain)&&forms.every(x=>x.length&&ascii(x)===plain),i.id+' aliases/length');
     }

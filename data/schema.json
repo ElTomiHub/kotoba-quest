@@ -729,6 +729,46 @@
         },
         "hint": {
           "$ref": "#/$defs/text"
+        },
+        "origin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "note",
+            "parts",
+            "source"
+          ],
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "parts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "jp",
+                  "reading",
+                  "en"
+                ],
+                "properties": {
+                  "jp": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "reading": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "en": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
