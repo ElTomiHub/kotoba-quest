@@ -1,11 +1,21 @@
 import {B,requireOk,Station,           } from './engine.js';
                   
                                                                               
-                             
+                                            
   
 export const labels=['Seen','Known','Mastered','Gold']         ;
 export function preview(course       ,item       ,now       )     {
   return {course,item,stage:0,mode:0,due:now,wins:[],rank:0,dates:[now]};
+}
+// Ranks record achievements. This live meter can also fall after Mastered or Gold.
+export function masteryPercent(w     ){
+  return w.rank>=2?(w.recall??4)*25:Math.round(100*Math.min(2,w.stage,w.wins.length)/3);
+}
+export function reviewRecall(w     ,clean        ){
+  if(w.rank<2)return;
+  const next=Math.max(0,Math.min(4,(w.recall??4)+(clean?1:-1)));
+  if(next===4)delete w.recall;
+  else w.recall=next;
 }
 // The caller commits only the first result of a scheduled, unique prompt.
 // An assisted first try is a miss. Never call this from practice or a correction.
@@ -14,6 +24,7 @@ export function score(c       ,w     ,now       ,clean        ){
   const course=c.quiz.courses.find(q=>q.id===w.course);
   requireOk(course?.items.some(x=>x.id===w.item),'Unknown word');
   const rev=c.quiz.review,m=c.mastery;
+  reviewRecall(w,clean);
   if(!clean){
     w.stage=Math.max(0,w.stage-rev.dropStages);w.due=now+rev.retrySec;return;
   }

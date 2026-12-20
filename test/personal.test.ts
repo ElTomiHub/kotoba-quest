@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {config,Station,UNIT} from '../src/engine.ts';
-import {items,visit,setLimit,submit,advance,answer,pauseDebrief,weakSample} from '../src/study.ts';
+import {items,visit,submit,advance,answer,pauseDebrief,weakSample} from '../src/study.ts';
 import {fresh,exportSave,inspectSave,elapse,type Game} from '../src/save.ts';
 import {openRound} from '../src/presentation.ts';
 import {personalSweep} from '../src/personal.ts';
@@ -20,19 +20,18 @@ function managed(){
  const g=fresh(0),s=g.s;
  s.buy(0);s.gain(15n*UNIT);s.hire(0);return g;
 }
-test('A saved limit of 3–20 never rolls back today’s introductions or delays reviews',()=>{
+test('A new region offers six starters once, independently of midnight or a retired setting',()=>{
  const g=fresh(0),{n,s}=g,c=s.cfg;
  assert.equal(visit(c,n,0).fresh,6);
- for(const x of [2,3.5,21])assert.throws(()=>setLimit(n,x));
- setLimit(n,20);
  while(visit(c,n,0).fresh){openRound(c,n,0,0,'');while(n.pending)answerOne(g)}
- assert.equal(n.introduced,20);assert.equal(n.earned,26);
- setLimit(n,3);assert.equal(visit(c,n,0).fresh,0);
- assert.equal(visit(c,n,600).due,20);assert.equal(visit(c,n,54000).fresh,3);
- const old=inspectSave(exportSave(g));assert.equal(old.n.newLimit,3);assert.equal(old.s.kp,26n);
+ assert.equal(n.introduced,6);assert.equal(n.earned,8);
+ assert.equal(visit(c,n,600).due,6);assert.equal(visit(c,n,54000).fresh,0);
+ const old=JSON.parse(exportSave(g));old.game.n.newLimit=20;
+ const migrated=inspectSave(JSON.stringify(old));
+ assert.equal(visit(c,migrated.n,86400).fresh,0);assert.equal(migrated.s.kp,8n);
 });
 test('Repeatable practice uses seen words, has uncapped KP and never grants clean wins, stages or mastery',()=>{
- const g=fresh(0),{n,s}=g;setLimit(n,3);s.kp=2n**89n;
+ const g=fresh(0),{n,s}=g;s.cfg.quiz.initialNames=3;s.kp=2n**89n;
  const start=()=>openRound(s.cfg,n,0,0,'',undefined,Math.random,'practice')!;
  const initial=start();assert.ok(!initial.practice);while(n.pending)answerOne(g);
  const seen=structuredClone(n.words);
@@ -49,7 +48,7 @@ test('Repeatable practice uses seen words, has uncapped KP and never grants clea
  assert.ok(Array.from({length:100},(_,i)=>weakSample([weak,strong],1,()=>i/100)[0]).filter(x=>x===weak).length>90);
 });
 test('Debrief orders reviews, introductions and weak practice, with no KP, including a 12-answer tier',()=>{
- const g=managed(),{n,s}=g;setLimit(n,5);
+ const g=managed(),{n,s}=g;s.cfg.quiz.initialNames=5;
  openRound(s.cfg,n,0,0,'');while(n.pending)answerOne(g);
  const kp=s.kp,earned=n.earned;s.cfg.bonuses.debrief.answers=12;
  elapse(g,8*3600000,true);const receipt=s.receipt!,before=s.raw;

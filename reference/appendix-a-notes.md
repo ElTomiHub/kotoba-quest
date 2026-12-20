@@ -7,8 +7,9 @@ The five-minute break in that replay uses the existing full-rate reserve. There 
 ## What applies after the opening
 
 - KP has no daily or wallet ceiling. Earn one per correct first try and the existing one-point completion bonus for a full three-question KP round. Debrief questions never pay either bonus. A mixed round that included a Debrief answer cannot earn the completion point.
-- New names default to six per Tokyo day. Choose 3–20. Lowering the setting never withdraws an introduced name. Raising it adds capacity immediately. Due reviews retain priority.
-- Extra practice draws without replacement from seen names. Each weight is 1 + (6 − stage)² + 3 × (3 − clean directions). A miss brings the next review to the earlier of its current date or two minutes from now. Practice leaves clean directions, stage, rank and mastery dates unchanged.
+- Each region starts with six names. Each first mastery opens one place, up to the regional roster. Due reviews go first. There is no daily reset for names. Saves with a larger group retain its size.
+- At Mastered or Gold, a miss or reveal lowers live mastery by 25 points. A correct answer restores 25, bounded by 0% and 100%. Permanent badges still determine RP and permit benefits. Partner training includes the partner and up to two other seen names with the lowest live percentages. It can update live mastery, with no effect on KP, stage, review date or Debrief.
+- Extra practice draws without replacement from seen names. Each weight is 1 + (6 − stage)² + 3 × (3 − clean directions) + 6 × missing 25-point steps after mastery. A miss brings the next review to the earlier of its current date or two minutes from now. Practice leaves clean directions, stage, rank and mastery dates unchanged.
 - Data Cache keeps its 2 KP price, hour cooldown and 2 / 5 / 8 PD awards. It allows three uses per Tokyo day. Midnight resets the count while preserving the running cooldown. Focus costs 3 KP. Its 5 / 7 / 9 minute durations have 20 / 28 / 36 minute start-to-start cooldowns. Supply Drop and Hatch Assist are unchanged.
 
 ## Debrief

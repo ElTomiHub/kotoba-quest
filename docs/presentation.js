@@ -1,5 +1,5 @@
-import {begin,items,answer,readingShuffle,                                             } from './study.js';
-import {                      } from './engine.js';
+import {begin,items,answer,readingShuffle,                                                        } from './study.js';
+import {           } from './engine.js';
 
 export const variants                      ={
   kanaToName:['name','chooseMark'],
@@ -33,9 +33,9 @@ export function candidates(item     ,all       ,count       ,rand    =Math.rando
     .sort((a,b)=>b.score-a.score||a.tie-b.tie);
   return mix([item,...mix(ranked.slice(0,Math.max(count-1,6)),rand).slice(0,count-1).map(r=>r.x)],rand);
 }
-// The queue, preview, daily limits and timing all come from begin. Only the
+// The queue, preview, unlocks and timing all come from begin. Only the
 // prompt for each already selected item changes. Keep the simulator reproducible.
-export function openRound(c       ,n         ,sec       ,region       ,previous       ,practice      ,rand    =Math.random,extra                  ){
+export function openRound(c       ,n         ,sec       ,region       ,previous       ,practice      ,rand    =Math.random,extra       ){
   if(previous==='type')previous='reading'; // Last layout saved before tap-only reading.
   const existing=n.pending;
   const r=begin(c,n,sec,region,practice,rand,extra);if(!r||r===existing)return r;

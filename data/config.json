@@ -21,7 +21,7 @@
     "activeCourse": "jpNames",
     "roundSize": 3,
     "choiceCount": 4,
-    "newItemsPerDay": 6,
+    "initialNames": 6,
     "kpPerFirstTry": 1,
     "kpFullRound": 1,
     "dayBoundary": "Asia/Tokyo",

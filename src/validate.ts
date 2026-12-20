@@ -79,6 +79,7 @@ export function semantic(c:Config){
   test(b.focus.cooldownSec>=4*b.focus.durationSec&&b.dataCache.dailyLimit>0,'Bonus pacing');
   test(ordered([b.focus.durationSec,...tiers.map(x=>x.focusSec)])&&tiers.every(t=>t.focusSec<=b.focus.cooldownSec)&&b.hatchAssist.maxUsesPerHatch===1,'Focus/assist');
   test(q.dayBoundary==='Asia/Tokyo'&&q.roundSize===3&&q.choiceCount===4,'Session rules');
+  test(q.initialNames>=q.roundSize&&c.regions.every(r=>q.initialNames<=r.dex.length),'Starting names must fit each regional roster');
   const delays=q.review.delayAfterSuccessSec;
   test(ordered(delays)&&q.review.retrySec<delays[0]&&q.review.dropStages<=delays.length,'Review timing');
   test(ordered([m.knownStage,m.masteredStage,m.goldStage])&&m.goldStage<=delays.length&&m.knownStage>=2&&m.fullDexBps<=10000,'Ranks');

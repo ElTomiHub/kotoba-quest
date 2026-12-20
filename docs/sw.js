@@ -1,4 +1,4 @@
-const CACHE='kotoba-quest-b07252de554166',ASSETS=["./","./index.html","./style.css","./scene.svg","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./apple.png","./night.svg","./engine.js","./cycles.js","./ledger.js","./kana.js","./progression.js","./study.js","./presentation.js","./marks.js","./save.js","./app.js"];
+const CACHE='kotoba-quest-c0f651a5decb1d',ASSETS=["./","./index.html","./style.css","./scene.svg","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./apple.png","./night.svg","./engine.js","./cycles.js","./ledger.js","./kana.js","./progression.js","./study.js","./presentation.js","./marks.js","./save.js","./app.js"];
 const ART='kotoba-quest.art.v1';
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

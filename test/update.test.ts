@@ -22,6 +22,7 @@ test('Only requested settings and bonus rules differ from v0.3',()=>{
   const baseline=read('reference/frozen.json');
   assert.equal(c.title,'Kotoba Quest');
   baseline.balanceVersion='0.3.2';delete baseline.quiz.kpDailyLimit;
+  baseline.quiz.initialNames=baseline.quiz.newItemsPerDay;delete baseline.quiz.newItemsPerDay;
   baseline.bonuses.focus.cooldownSec=1200;baseline.bonuses.dataCache.dailyLimit=3;
   baseline.bonuses.debrief={minimumAwaySec:60,restoreSec:7200,answers:4};
   for(const t of baseline.bonusTiers){t.answers=t.debriefKP;delete t.debriefKP}
@@ -53,7 +54,7 @@ test('Visit count is read-only, includes due at boundary and distinguishes optio
   assert.deepEqual(visit(c,n,599),{due:0,fresh:0,next:600,pending:'done',caughtUp:true,seen:6});
   assert.equal(visit(c,n,600).due,6);assert.equal(visit(c,n,600).caughtUp,false);
   assert.equal(visit(c,n,600,1).due,0);
-  assert.equal(visit(c,n,15*3600-1).fresh,0);assert.equal(visit(c,n,15*3600).fresh,6);
+  assert.equal(visit(c,n,15*3600-1).fresh,0);assert.equal(visit(c,n,15*3600).fresh,0);
   assert.equal(n.introduced,6);
 });
 test('Trade max matches every single analysis down to fractional RP, counts and PD sources',()=>{
@@ -132,5 +133,5 @@ test('690 sweep rows plus play patterns. Quiz time uses exact answers and elapse
     assert.ok(minutes<=number('attentionMin')+0.01);
   }
   const one=run(config(),'twice','study'),many=run(config(),'twice','study',{clearQueue:true});
-  assert.deepEqual([one.mastered,many.mastered,one.quizMinPerDay,many.quizMinPerDay],[21,76,1,3.6429]);
+  assert.deepEqual([one.mastered,many.mastered,one.quizMinPerDay,many.quizMinPerDay],[21,54,1,2.6207]);
 });

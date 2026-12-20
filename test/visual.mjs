@@ -60,11 +60,11 @@ try{
    await src.getByText('Local pack · 151 sprites').waitFor({timeout:15000});
    spritePack=await src.evaluate(()=>localStorage.getItem('kotoba.quest.bw.151'));
    assert.equal(Object.keys(JSON.parse(spritePack)).length,151);
-   await click(src,'more');assert.equal((await snap(src)).n.newLimit,7);
+   assert.equal(await src.locator('#nameLimit').count(),0);
    await src.evaluate(async()=>{await navigator.serviceWorker.ready});await src.context().setOffline(true);
    await src.reload();await src.waitForSelector('.partner img');
    assert.ok(await src.locator('.partner img').evaluate(async el=>{await el.decode();return el.naturalWidth>0}));
-   await click(src,'settings');assert.equal(await src.innerText('#nameLimit'),'7');await shot(src,'Settings');
+   await click(src,'settings');assert.match(await src.innerText('.dialog'),/No daily limit/);await shot(src,'Settings');
    await src.context().close();
  }
  for(const width of [390,1280])for(const theme of ['light','dark']){
@@ -131,6 +131,46 @@ try{
  assert.equal((await snap(back)).s.receipt.correct,1);await shot(back,'Debrief-answer');
  await click(back,'tab-0');await shot(back,'Recovery');
  await back.context().close();
+ // First mastery offers the next name. The partner round is playable after reload.
+ const unlocked=fresh(time),first=vocab[0];
+ unlocked.n.words=vocab.slice(0,6).map((item,j)=>{
+   const w=preview('jpNames',item.id,time/1000-90000);
+   if(!j)for(let k=0;k<2;k++)score(s.cfg,w,w.due,true);
+   w.due=time/1000+(j?3600:0);return w;
+ });
+ const buddy=await setup(390,844,'light',pack(unlocked));
+ await click(buddy,'tab-1');await click(buddy,'begin');
+ const firstQ=(await snap(buddy)).n.pending.questions[0];
+ assert.equal(firstQ.mode,'kanaToRomaji');
+ await click(buddy,'answer-'+firstQ.choices.indexOf(first.romaji));
+ assert.match(await buddy.innerText('.unlock'),/Squirtle unlocked/);
+ await shot(buddy,'Unlock');await click(buddy,'continue');
+ assert.match(await buddy.innerText('.learningPath'),/Squirtle/);
+ assert.match(await buddy.innerText('.content [role=status]'),/Round complete/);
+ assert.equal(await buddy.locator('#toast.show').count(),0);
+ await shot(buddy,'Study');
+ await click(buddy,'tab-2');await click(buddy,'dex-'+first.id);
+ await click(buddy,'partner-'+first.id);await shot(buddy,'Partner');
+ await click(buddy,'tab-0');await click(buddy,'train');
+ const started=await snap(buddy);
+ assert.equal(started.n.pending.partner,first.id);
+ for(let j=0;j<3;j++){
+   const q=started.n.pending.questions[j];
+   await click(buddy,'hint');
+   if(q.id===first.id){
+     assert.match(await buddy.innerText('.mastery'),/100% → 75%/);
+     await buddy.reload();await click(buddy,'tab-1');
+     assert.match(await buddy.innerText('.mastery'),/100% → 75%/);
+   }
+   await click(buddy,'continue');
+ }
+ const done=await snap(buddy);
+ assert.equal(done.n.words[0].recall,3);assert.equal(done.s.kp.int,started.s.kp.int);
+ assert.deepEqual(done.n.words.map(w=>w.due),started.n.words.map(w=>w.due));
+ assert.match(await buddy.innerText('.content [role=status]'),/Training complete/);
+ await shot(buddy,'Practice');await click(buddy,'tab-1');await click(buddy,'begin');
+ assert.match(await buddy.innerText('.vocabulary'),/Squirtle/);
+ await buddy.context().close();
  mature(42);
  const p=await setup(390,844,'light');await click(p,'tab-1');
  const examples=[],session=[];let previous='';

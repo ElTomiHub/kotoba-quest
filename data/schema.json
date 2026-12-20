@@ -584,7 +584,7 @@
         "activeCourse",
         "roundSize",
         "choiceCount",
-        "newItemsPerDay",
+        "initialNames",
         "kpPerFirstTry",
         "kpFullRound",
         "dayBoundary",
@@ -601,10 +601,9 @@
         "choiceCount": {
           "$ref": "#/$defs/positiveInt"
         },
-        "newItemsPerDay": {
+        "initialNames": {
           "type": "integer",
-          "minimum": 3,
-          "maximum": 20
+          "minimum": 1
         },
         "kpPerFirstTry": {
           "$ref": "#/$defs/positiveInt"

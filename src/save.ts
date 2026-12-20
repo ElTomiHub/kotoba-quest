@@ -68,25 +68,42 @@ function hydrate(x:Game):Game{
   }
   if(x.recent!==undefined)check(x.recent&&money(x.recent.rp)&&money(x.recent.pd)&&int(x.recent.duration));
   const all=items(c,region),ids=new Set(all.map(v=>v.id));
-  check(int(n.day,100000000,-1)&&int(n.earned)&&int(n.introduced,20)&&(n.newLimit===undefined||int(n.newLimit,20,3))&&Array.isArray(n.words));
+  const old=n as Notebook & {newLimit?:number};
+  check(int(n.day,100000000,-1)&&int(n.earned)&&int(n.introduced,ids.size)&&Array.isArray(n.words));
+  check(old.newLimit===undefined||int(old.newLimit,20,3));
+  delete old.newLimit;
   check(n.words.length<=ids.size&&new Set(n.words.map(w=>w.item)).size===n.words.length);
   for(const w of n.words){
+    check(w.recall===undefined||w.rank>=2&&int(w.recall,3));
     check(w.course===q.activeCourse&&ids.has(w.item)&&int(w.rank,3)&&int(w.stage,q.review.delayAfterSuccessSec.length)&&
       int(w.mode,2)&&int(w.due)&&Array.isArray(w.wins)&&w.wins.every(k=>int(k,2))&&new Set(w.wins).size===w.wins.length&&
       Array.isArray(w.dates)&&w.dates.length===w.rank+1&&w.dates.every(d=>int(d)));
+  }
+  // Preserve older, larger learning groups. Only the excess needs persisting.
+  const regionId=c.regions[region].id;
+  const overflow=n.words.filter(w=>w.rank<2).length-q.initialNames;
+  if(n.carry===undefined&&overflow>0)n.carry={[regionId]:overflow};
+  if(n.carry!==undefined){
+    keys(n.carry,[regionId]);
+    check(int(n.carry[regionId],ids.size-q.initialNames,Math.max(1,overflow)));
   }
   if(x.partner!==undefined)check(n.words.some(w=>w.item===x.partner&&w.rank>=2));
   if(n.pending!==undefined){
     const r=n.pending;
     check(r&&typeof r.practice==='boolean'&&typeof r.preview==='boolean'&&int(r.paid,4)&&Array.isArray(r.questions)&&
       int(r.questions.length,q.roundSize,1)&&int(r.at,r.questions.length-1)&&new Set(r.questions.map(p=>p.id)).size===r.questions.length);
+    if(r.partner!==undefined)check(r.practice&&!r.rewarded&&!r.preview&&r.debrief===undefined&&r.paid===0&&
+      n.words.some(w=>w.item===r.partner&&w.rank>=2)&&r.questions.some(p=>p.id===r.partner));
     check(r.rewarded===undefined||r.rewarded===true&&r.practice);
     check(r.debrief===undefined||r.debrief===s.receipt?.id&&(!r.practice||r.rewarded));
     for(const [j,p] of r.questions.entries()){
+      check(p.mastered===undefined||p.mastered===true&&p.result===true&&!r.practice&&n.words.some(w=>w.item===p.id&&w.rank>=2));
+      check(p.before===undefined||p.result!==undefined&&int(p.before,100));
+      check(p.unlocked===undefined||p.mastered&&ids.has(p.unlocked));
       check(p.released===undefined||money(p.released)&&p.result!==undefined);
       check(p.variant===undefined||typeof p.variant==='string');
       check(ids.has(p.id)&&['kanaToName','nameToKana','kanaToRomaji'].includes(p.mode)&&Array.isArray(p.choices)&&
-        (r.practice&&!r.rewarded||n.words.some(w=>w.item===p.id)));
+        (r.practice&&!r.rewarded&&!r.partner||n.words.some(w=>w.item===p.id)));
       check((p.result===undefined?j>=r.at:typeof p.result==='boolean'&&j<=r.at));
       const target=all.find(v=>v.id===p.id)!;
       // Older backups used an empty option list for keyboard questions.

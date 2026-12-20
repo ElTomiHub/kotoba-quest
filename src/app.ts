@@ -1,12 +1,12 @@
 import {B,UNIT,released,type Offer,type Bonus,sites,type Site,config,requireOk} from './engine.ts';
 import {KEY,unpack,elapse,commit,fresh,updateMastery,exportSave,inspectSave,restoreSave,type Game} from './save.ts';
 import {rows as expected,ledger} from './ledger.ts';
-import {answer,submit,advance,items,visit,pauseDebrief,setLimit,type Mode} from './study.ts';
+import {answer,submit,advance,items,visit,pauseDebrief,proposals,type Extra,type Mode,type Prompt} from './study.ts';
 import {openRound,layout,drill,bank} from './presentation.ts';
 import {cycle,cycleLabel,hireTimes,rowRate} from './cycles.ts';
 import {mark,installPack,spriteSource} from './marks.ts';
 import {type Item} from './study.ts';
-import {labels} from './progression.ts';
+import {labels,masteryPercent} from './progression.ts';
 const rows:typeof expected=[];
 ledger(config(),'plain',true,rows);
 const $=(id:string)=>document.getElementById(id)!;
@@ -71,7 +71,7 @@ const summary=()=>visit(c,n,now(),s.meta.region);
 const dueText=(count:number)=>count+(count===1?' word due':' words due');
 const timer=(sec:number)=>Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
 let welcome:Game['recent'],expanded=false,welcomeTimer=0,quiet=pref('welcome')==='off';
-let panel='review',collection='dex',part:ReturnType<typeof drill>,lastVariant=pref('last');
+let roundSummary='',panel='review',collection='dex',part:ReturnType<typeof drill>,lastVariant=pref('last');
 let help=false;
 const safeText=(t:string)=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const closeBtn=(a:string,name:string)=>btn(a,icon('close')+'<span class="sr">'+name+'</span>',false,'plain');
@@ -122,15 +122,40 @@ function rateText(){
   const rate=s.automated*(s.focusUntil>s.now?B(c.bonuses.focus.multiplier):1n);
   return rate<10000n*UNIT?cycleLabel(rate).slice(1)+'/s':short(rate/UNIT)+' RP/s';
 }
-function partner(){
-  if(!g.partner)return '';
-  const item=byId(g.partner);
-  return btn('showPartner',mark(item,'front')+'<span><small>Field partner</small><b>'+item.meaning+'</b></span>'+icon('next'),false,'partner');
+function partner(compact=false){
+  const eligible=vocab.find(i=>(word(i.id)?.rank??0)>=2);
+  if(!eligible)return compact?'':'<p class="partnerHelp">Master your first name to choose a field partner for short training rounds.</p>';
+  const details='Practice your partner’s name and up to two you find hardest. For Mastered and Gold names, a hit restores 25 points and a miss costs 25. No KP or review changes.';
+  if(!g.partner)return btn('showPartner',icon('star')+'<span><b>Choose a field partner</b><small>Train together on your weakest names</small></span>'+icon('next'),false,'partner');
+  const item=byId(g.partner),pct=masteryPercent(word(item.id)!);
+  return '<section class="buddy">'+
+    btn('showPartner',mark(item,'front')+'<span><small>Field partner · '+pct+'%</small><b>'+item.meaning+'</b></span>'+icon('next'),false,'partner')+
+    (compact?'':'<p>'+details+'</p>')+
+    (n.pending?btn('summary','Resume round',false,'soft'):btn('train','Train together',false,'soft'))+'</section>';
+}
+function meter(id:string,before?:number){
+  const w=word(id)!,pct=masteryPercent(w);
+  const steps=w.rank<2?'<p>Stage '+Math.min(w.stage,c.mastery.masteredStage)+' / '+c.mastery.masteredStage+' · '+w.wins.length+' / 3 question types correct</p>':'';
+  return '<div class="mastery"><div><b>'+labels[w.rank]+'</b><span>Mastery '+(before!==undefined&&before!==pct?before+'% → ':'')+pct+'%</span></div>'+bar(pct,100)+steps+'</div>';
+}
+function progressNote(q:Prompt){
+  if(q.before===undefined)return '';
+  const prize=q.unlocked?'<div class="unlock">'+mark(byId(q.unlocked),'front')+'<div><b>'+byId(q.unlocked).meaning+' unlocked</b><p>Ready in Study after this round</p></div></div>':'';
+  return meter(q.id,q.before)+prize+(q.mastered&&!g.partner?'<p>Choose '+byId(q.id).meaning+' as a field partner in the Dex.</p>':'');
+}
+function learningPath(){
+  const next=proposals(c,n,s.meta.region),seen=vocab.filter(i=>word(i.id)).length;
+  if(!next.length&&seen===vocab.length)return '<p class="partnerHelp">Every name in this region is in your notebook.</p>';
+  const entry=next.length?byId(next[0]):undefined;
+  return '<div class="learningPath">'+(entry?mark(entry,'front'):icon('study'))+'<div><b>'+
+    (entry?'Next up · '+entry.meaning:'Unlock the next name')+'</b><p>'+
+    (seen?'Reach stage 3 and get all three question types right in reviews. Each first mastery unlocks a name.':'Start with '+c.quiz.initialNames+' names. Each first mastery unlocks another.')+
+    ' No daily limit.</p></div></div>';
 }
 function inlineQueue(){
   const v=summary(),resume=!!n.pending;
   const message=resume?'Resume round':v.fresh?v.fresh+(v.fresh===1?' new name':' new names')+' · about '+v.fresh*10+' s':v.due?dueText(v.due):'All caught up';
-  const sub=!v.due&&!resume&&v.fresh?'<small>All caught up on reviews</small>':'';
+  const sub=!resume&&v.fresh?'<small>'+(v.due?dueText(v.due)+' first':'All caught up on reviews')+'</small>':'';
   return btn('summary',icon('study')+'<span>'+message+sub+'</span>'+icon('next'),false,'inlineQueue');
 }
 function station(){
@@ -170,13 +195,13 @@ function feedback(right:boolean){
 }
 function session(){
   const r=n.pending!;
-  if(r.preview)return recoveryHeader()+'<div class="section"><h2>Meet the names</h2><small>'+r.questions.length+' names</small></div>'+
+  if(r.preview)return recoveryHeader()+'<div class="section"><h2>Meet the names</h2><small>'+r.questions.length+(r.questions.length===1?' name':' names')+'</small></div>'+
     r.questions.map(q=>vocabulary(byId(q.id))).join('')+'<div class="actionDock">'+btn('continue','Ready to review '+icon('next'),false,'wide')+(s.receipt&&!r.debrief?btn('panel-offers','Debrief available',false,'textbtn'):'')+'</div>';
   const q=r.questions[r.at],item=byId(q.id),variant=layout(q,word(q.id)?.stage??0);
   const recovering=!!r.debrief||q.released!==undefined;
-  const title=recoveryHeader()+'<div class="section"><h2>'+(recovering?'Debrief':r.practice?'Practice':'Review')+'</h2><small>'+(r.at+1)+' / '+r.questions.length+(recovering||r.practice&&!r.rewarded?'':' · +'+r.paid+' KP')+'</small></div>'+bar(r.at+1,r.questions.length);
+  const title=recoveryHeader()+'<div class="section"><h2>'+(recovering?'Debrief':r.partner?'Partner training':r.practice?'Practice':'Review')+'</h2><small>'+(r.at+1)+' / '+r.questions.length+(recovering||r.practice&&!r.rewarded?'':' · +'+r.paid+' KP')+'</small></div>'+bar(r.at+1,r.questions.length);
   const leave=r.practice&&!recovering?btn('leave','Leave practice',false,'textbtn'):s.receipt&&!recovering?btn('panel-offers','Debrief available',false,'textbtn'):'';
-  if(q.result!==undefined)return title+feedback(q.result)+(q.released===undefined?'':'<p class="earnedRP">'+(q.result?'+'+cycleLabel(q.released).slice(1)+' recovered'+(s.receipt?'':' · Debrief complete'):'No RP this time · Your progress is safe')+'</p>')+vocabulary(item)+
+  if(q.result!==undefined)return title+feedback(q.result)+(q.released===undefined?'':'<p class="earnedRP">'+(q.result?'+'+cycleLabel(q.released).slice(1)+' recovered'+(s.receipt?'':' · Debrief complete'):'No RP this time · Your progress is safe')+'</p>')+vocabulary(item)+progressNote(q)+
     (r.practice?'':'<p>Next review in '+delay(Math.max(0,word(item.id)!.due-now()))+'</p>')+
     '<div class="actionDock">'+btn('continue',r.debrief?'Continue Debrief':r.at+1===r.questions.length?'Finish round':'Next name',false,'wide')+leave+'</div>';
   const prompt=variant==='mark'||variant==='recall'?mark(item,'art',true):variant==='both'?mark(item,'art',true)+'<h1>'+item.meaning+'</h1>':
@@ -193,18 +218,19 @@ function study(){
   if(panel==='review'&&n.pending)return session();
   if(part)return practiceParts();
   const v=summary(),nav='<div class="section"><h2>Study</h2><b class="earn">'+n.earned+' KP today</b></div>'+
-    subnav(['review','practice','offers'],['Review','Practice','Offers'],panel,'panel');
+    subnav(['review','practice','offers'],['Review','Practice','Offers'],panel,'panel')+
+    (roundSummary?'<p class="earn" role="status">'+roundSummary+'</p>':'');
   if(panel==='offers')return nav+'<div id="offers">'+notice()+offers()+'</div>';
-  const extra=!v.due&&!v.fresh&&v.seen&&!n.pending?btn('extra','Practice round · Earn KP',false,'wide')+'<p class="extraHint">Revisit weaker names. A miss can bring a review forward. Practice never raises mastery.</p>':'';
-  if(panel==='practice')return nav+extra+'<p>Free drills · No KP or review changes</p>'+
+  const extra=!v.due&&!v.fresh&&v.seen&&!n.pending?btn('extra','Practice round · Earn KP',false,'wide')+'<p class="extraHint">Practice favors weaker names. A miss can bring a review forward. Mastered names can gain or lose 25 points.</p>':'';
+  if(panel==='practice')return nav+extra+partner()+'<p>Free drills · No KP or review changes</p>'+
     modes.map((m,i)=>btn('practice-'+i,icon(i===0?'study':i===1?'dex':'reading')+modeLabels[i]+icon('next'),!!n.pending,'mode')).join('')+
     btn('parts',icon('leaf')+'Word parts'+icon('next'),partList().length<2,'mode')+
     (partList().length<2?'<p>Meet names to collect at least two parts.</p>':'')+
     (n.pending?btn('panel-review','Resume your unfinished round',false,'wide'):'');
   return nav+'<article class="lesson"><div class="eyebrow">Greenbelt · '+v.seen+' / '+vocab.length+' seen</div><h2>'+dueText(v.due)+'</h2>'+
     (v.next!==null?'<p>Next '+(v.due?'batch':'review')+' in '+delay(v.next-now())+'</p>':'')+
-    '<div class="quiet">'+(v.fresh?v.fresh+' new '+(v.fresh===1?'name':'names')+' · about '+v.fresh*10+' s':'')+(!v.due?(v.fresh?' · ':'')+'All caught up':'')+'</div>'+
-    (v.due||v.fresh?btn('begin',v.due?'Review now':'Learn new names',false,'wide'):extra)+'</article>'+
+    '<div class="quiet">'+(v.fresh?v.fresh+' new '+(v.fresh===1?'name':'names')+' · about '+v.fresh*10+' s':'')+(!v.due?(v.fresh?' · All caught up on reviews':'All caught up'):'')+'</div>'+
+    learningPath()+(v.due||v.fresh?btn('begin',v.due?'Review now':v.fresh===1?'Learn new name':'Learn new names',false,'wide'):extra)+'</article>'+
     btn('panel-practice',icon('study')+'Free practice'+icon('next'),false,'mode')+
     (hasOffer()?btn('panel-offers',icon('star')+'Debrief available'+icon('next'),false,'mode purple'):'');
 }
@@ -272,13 +298,22 @@ function dex(){
   if(collection==='bank')return header+(parts.length?btn('parts','Practice word parts',parts.length<2,'wide'):'<p>Meet new names in Study to collect word parts here.</p>')+
     parts.map((p,j)=>'<article class="row bank"><h2 lang="ja">'+p.jp+'</h2><div>'+(p.reading===p.jp?'':'<span lang="ja">'+p.reading+'</span>')+'<p>'+p.en+'</p></div>'+
       btn('fromBank-'+j,'Source',false,'plain')+'</article>').join('');
-  return header+'<article class="lesson"><p>'+stats.mastered+' mastered · '+stats.gold+' Gold · +'+stats.studyBps/100+'% RP</p>'+bar(stats.mastered,vocab.length)+'</article>'+
+  const live=vocab.reduce((sum,i)=>sum+(word(i.id)?masteryPercent(word(i.id)!):0),0)/vocab.length;
+  const next=proposals(c,n,s.meta.region);
+  return header+'<article class="lesson dexStats"><div class="section"><b>Regional mastery</b><strong>'+live.toFixed(1)+'%</strong></div>'+bar(live,100)+
+    '<p>'+stats.mastered+' mastered · '+stats.gold+' Gold · +'+stats.studyBps/100+'% RP</p>'+
+    '<details><summary>How mastery works</summary><p>Get all three question types right on scheduled reviews and reach stage 3. Each first mastery unlocks a new name.</p><p>After that, a miss or reveal costs 25 points. A correct answer restores 25. Your badge, unlocked names and RP bonus are permanent. Regional mastery averages every name, including unseen ones.</p></details></article>'+
+    (!stats.mastered||(!current&&g.partner)?partner():'')+
+    (!current&&stats.mastered&&!g.partner?'<p class="partnerHelp">Tap any Mastered or Gold name to choose a field partner and train together.</p>':'')+
     (current&&word(current.id)?'<section id="entry">'+vocabulary(current)+
-    '<div class="section"><p>'+labels[word(current.id)!.rank]+' · '+(word(current.id)!.due<=now()?'Due now':'Review in '+delay(word(current.id)!.due-now()))+'</p>'+
-    (word(current.id)!.rank>=2?btn('partner-'+current.id,g.partner===current.id?'Current partner':'Choose partner',g.partner===current.id):'')+'</div></section>':'')+
+    meter(current.id)+'<p>'+(word(current.id)!.due<=now()?'Due now':'Review in '+delay(word(current.id)!.due-now()))+'</p>'+
+    (word(current.id)!.rank>=2?
+      (g.partner===current.id?partner()+'<p class="partnerHelp">Choose another Mastered or Gold name below to switch partners.</p>':
+      '<p class="partnerHelp">Train with '+current.meaning+' and up to two of your weakest names. Practice can restore lost mastery. No KP or review changes.</p>'+
+      btn('partner-'+current.id,g.partner?'Switch to '+current.meaning:'Choose partner',false,'wide')):'')+'</section>':'')+
     '<div class="dex">'+vocab.map(i=>{
       const w=word(i.id),rank=w?.rank??-1;
-      return btn('dex-'+i.id,mark(i,'art',false,rank<1)+'<b>'+(rank<0?'Unseen':i.meaning)+'</b><small>'+(w?(g.partner===i.id?'★ ':'')+labels[w.rank]:'—')+'</small>',!w,'tile rank'+rank)
+      return btn('dex-'+i.id,mark(i,'art',false,rank<1)+'<b>'+(rank<0?(next.includes(i.id)?'Ready':'Unseen'):i.meaning)+'</b><small>'+(w?(g.partner===i.id?'★ ':'')+labels[w.rank]+' · '+masteryPercent(w)+'%':next.includes(i.id)?'In Study':'—')+'</small>',!w,'tile rank'+rank)
     }).join('')+'</div>';
 }
 const facility:Record<Site,[string,string]>={
@@ -328,10 +363,8 @@ function popup(){
   if(overlay==='trade')return dialog('Trade max','<p>'+fmt(offer.count)+(offer.count===1n?' analysis':' analyses')+' at '+fmt(offer.price)+' RP each</p>'+
     '<article class="lesson"><div class="eyebrow">Fossil Lab</div><h2>+'+fmt(offer.pd)+' PD</h2><p>Spend '+fmt(offer.total)+' RP · '+fmt(s.rp-offer.total)+' RP left at quote</p></article>'+
     '<div class="split">'+btn('close','Cancel',false,'soft')+btn('confirm','Confirm trade')+'</div>');
-  const limit=n.newLimit??c.quiz.newItemsPerDay;
   return dialog('Settings','<p>Theme follows your device automatically.</p>'+
-    '<div class="limit"><b>New names per day</b>'+btn('less','−',limit<=3,'soft')+'<strong id="nameLimit">'+limit+'</strong>'+btn('more','+',limit>=20,'soft')+'</div>'+
-    '<p>3 to 20 · '+n.introduced+' introduced today. Resets at midnight in Tokyo.</p>'+
+    '<p>Each first mastery unlocks another name in Study. No daily limit.</p>'+
     btn('toggleWelcome','Welcome-back toast <b>'+(quiet?'Off':'On')+'</b>',false,'wide soft')+
     '<div class="spriteConfig"><b>Pokémon sprites</b><p>'+spriteSource()+'</p><label class="importPack">Load PKMN.NETSR4.zip<input type="file" accept=".zip" id="spritePack"></label><p id="spriteStatus" role="status">Optional · Install the full pack offline on this device.</p></div>'+
     btn('backup',icon('save')+' Save & restore',false,'mode')+btn('ledger',icon('history')+' Opening ledger',false,'mode')+
@@ -351,7 +384,7 @@ function render(){
   const nav=tabs.map((t,i)=>btn('tab-'+i,icon(t.toLowerCase())+t+(i===1?'<span id="due"></span>':''),false,i===tab?'current':'')).join('');
   $('app').innerHTML='<div class="shell" '+(overlay?'inert':'')+'><header><div class="head"><div class="brand"><img src="icon.svg" alt="Kotoba Quest emblem"><span>Kotoba Quest</span></div>'+
     '<div id="wallet">'+wallet()+'</div><div class="tools">'+btn('ledger',icon('history')+'<span>Ledger</span>',false,'plain')+btn('backup',icon('save')+'<span>Save</span>',false,'plain')+btn('settings',icon('settings')+'<span class="sr">Settings</span>',false,'plain')+'</div></div><div id="homecoming" aria-live="polite">'+toast+'</div></header>'+
-    '<main><aside>'+hero()+(tab===0?'<div id="inline">'+inlineQueue()+'</div>'+partner()+(s.managed[0]?'<div class="desktopGuide">'+guide()+'</div>':guide()):'')+
+    '<main><aside>'+hero()+(tab===0?'<div id="inline">'+inlineQueue()+'</div>'+partner(true)+(s.managed[0]?'<div class="desktopGuide">'+guide()+'</div>':guide()):'')+
     '</aside>'+
     '<section class="content">'+[station,study,dex,atlas][tab]()+'</section></main>'+
     '<div id="float">'+float+'</div><nav>'+nav+'</nav></div>'+popup();
@@ -377,7 +410,7 @@ function burst(amount:bigint){
   const span=document.createElement('span');span.textContent='+'+short(amount)+' RP';$('effects').appendChild(span);
   setTimeout(()=>span.remove(),1150);
 }
-function openStudy(mode?:Mode,extra?:'practice'|Offer){
+function openStudy(mode?:Mode,extra?:Extra){
   $('toast').classList.remove('show');tab=1;panel='review';part=undefined;openRound(c,n,now(),s.meta.region,lastVariant,mode,Math.random,extra);
 }
 // A display clock follows the same monotonic timeline as elapse. It never
@@ -460,6 +493,7 @@ function act(action:string){
   if(blocked||bg)return;
   elapse(g,Date.now());const before=s.rp;
   const [k,arg]=action.split('-'),i=Number(arg);
+  roundSummary='';
   if(k==='copy'){save();if(!blocked)void copyBackup();return}
   if(k==='check'){
     pasted=($('paste') as HTMLTextAreaElement).value;
@@ -472,14 +506,17 @@ function act(action:string){
   else if(k==='dismissWelcome'){welcome=undefined;$('homecoming').replaceChildren();return}
   else if(k==='dismiss'){pref('dismiss.'+receiptKey(),'1');$('float').replaceChildren();document.body.classList.remove('floating');return}
   else if(k==='settings')overlay='settings';
-  else if(k==='less'||k==='more')setLimit(n,(n.newLimit??c.quiz.newItemsPerDay)+(k==='less'?-1:1));
   else if(k==='toggleWelcome'){quiet=!quiet;pref('welcome',quiet?'off':'on');if(quiet)welcome=undefined}
   else if(k==='summary'){tab=1;part=undefined;panel='review';window.scrollTo(0,0)}
   else if(k==='info')help=!help;
   else if(k==='viewOffer'){tab=1;panel='offers';part=undefined;window.scrollTo(0,0)}
   else if(k==='panel'){panel=arg;part=undefined}
   else if(k==='collection'){collection=arg;selected=''}
-  else if(k==='showPartner'){tab=2;collection='dex';selected=g.partner!}
+  else if(k==='showPartner'){tab=2;collection='dex';selected=g.partner??vocab.find(i=>(word(i.id)?.rank??0)>=2)!.id;window.scrollTo(0,0)}
+  else if(k==='train'){
+    requireOk(g.partner&&!n.pending,'Finish your current round first');
+    openStudy(undefined,{partner:g.partner});window.scrollTo(0,0);
+  }
   else if(k==='fromBank'){
     const target=partList()[i];selected=vocab.find(item=>word(item.id)&&item.origin.parts.some(p=>p.jp===target.jp&&p.en===target.en))!.id;
     collection='dex';
@@ -522,9 +559,10 @@ function act(action:string){
     advance(n);
     if(!n.pending){
       if(recover&&s.receipt)openStudy(undefined,s.receipt);
-      else if(wasRecovery){panel='review';tip('Debrief complete')}
-      else if(round.practice&&!round.rewarded){panel='practice';tip('Practice complete')}
-      else tip('Round complete · +'+round.paid+' KP');
+      else if(wasRecovery){panel='review';roundSummary='Debrief complete'}
+      else if(round.partner){panel='practice';roundSummary='Training complete · '+round.questions.filter(q=>q.result).length+' / '+round.questions.length+' correct'}
+      else if(round.practice&&!round.rewarded){panel='practice';roundSummary='Practice complete'}
+      else roundSummary='Round complete · +'+round.paid+' KP';
     }
   }else if(k==='answer'||k==='hint'){
     const r=n.pending!,q=r.questions[r.at];
@@ -532,10 +570,10 @@ function act(action:string){
   }
   save();render();
   if(['start','buy','hire'].includes(k))document.querySelector('[data-row="'+(k==='start'?0:i)+'"]')?.classList.add('bought');
-  if(['dex','fromBank','showPartner'].includes(k))$('entry')?.scrollIntoView({block:'nearest'});
+  if(['dex','fromBank','showPartner','partner'].includes(k))$('entry')?.scrollIntoView({block:'nearest'});
   if(k==='fromBank')$('entry')?.querySelector('details')?.setAttribute('open','');
   if(s.rp>before)burst(s.rp-before);
-  if(tab===1&&n.pending&&k!=='tab'&&k!=='less'&&k!=='more')window.scrollTo(0,0);
+  if(tab===1&&n.pending&&k!=='tab')window.scrollTo(0,0);
 }
 function safe(action:string){
   try{act(action)}catch(e){tip((e as Error).message);render()}

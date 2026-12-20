@@ -32,7 +32,7 @@ A backup has format `kana-fieldwork`, backup version 1, game version 3 and econo
 
 ### First visit
 
-Start the notebook and run three five-second surveys to hire the first manager. Use **Ledger** for the separate 30-minute replay. The Study badge counts due reviews. Tap the Station’s study row for new names, reviews or a paused round. New names offered in a scheduled round count toward the existing daily limit. The three free practice modes leave KP and scheduling unchanged. **Trade max** becomes available after opening the Fossil Lab and affording at least one analysis.
+Start the notebook and run three five-second surveys to hire the first manager. Use **Ledger** for the separate 30-minute replay. The Study badge counts due reviews. Tap the Station’s study row for new names, reviews or a paused round. Each region starts with six names. Each first mastery unlocks one more, with no daily limit. The three free practice modes leave KP and scheduling unchanged. **Trade max** becomes available after opening the Fossil Lab and affording at least one analysis.
 
 ### Reading a generator
 
@@ -40,7 +40,7 @@ The badge shows units owned. Tap an idle green bar for a manual survey. Its amou
 
 The thinner blue bar shows units owned, the next target, the multiplier applied at that target and its one-time PD award. A possible later experiment would turn milestones into shorter cycles. It would need a separate balance review and timing tests. Generator durations, multipliers, costs and awards are unchanged.
 
-Hire times are a device preference per save and region. They survive closing and reopening on that device. A version-3 backup has no individual hire dates. On a fresh device or for older rows we use game time zero, with the saved final-manager time where available. This only affects bar position. The backup includes the daily new-name setting and Debrief progress.
+Hire times are a device preference per save and region. They survive closing and reopening on that device. A version-3 backup has no individual hire dates. On a fresh device or for older rows we use game time zero, with the saved final-manager time where available. This only affects bar position. The backup includes live mastery, partner selection, training and Debrief progress. Existing groups larger than six keep their places. The former daily setting is ignored.
 
 ### Visits and study
 
@@ -48,7 +48,15 @@ After a minute away, tap the five-second welcome message to expand it, or turn i
 
 Scheduled reviews favor directions without a clean win and avoid repeating the last layout. Image-only prompts require stage 3. Seven layouts mix English, kana, romaji and Pokémon sprites. The course has 150 attributed origin notes. Expand **Name origin** in a preview or after an answer. **Dex → Word bank** gathers parts from names you have seen. **Study → Practice → Word parts** is unscored in both directions. See [attribution and reuse](ATTRIBUTION.md).
 
-**Settings → New names per day** accepts 3–20, initially 6. Once due reviews and today's introductions are done, a **Practice round** button offers unlimited KP rounds on seen names, with extra weight on weaker ones. Practice can shorten the next wait on a miss. It never raises stage or mastery. The three direction-specific drills and Word parts remain unscored. The KP counter records today's earnings with no cap.
+### Unlocks and partner training
+
+**Study** shows the next unlocked name. Due reviews go first. Reach stage 3 and answer all three question types cleanly in scheduled reviews to master a name. The first two successful reviews are spaced by ten minutes, then the next one is due a day later. The existing review waits still apply. Each first mastery adds one new name until the regional roster is exhausted. Midnight, Gold and repeat wins grant no extra names.
+
+**Dex** shows live mastery separately from permanent badges. Before first mastery, the meter shows progress toward three stages and three clean directions, whichever is lower. Once mastered, a name starts at 100%. Each miss or reveal costs 25 percentage points. A correct first try restores 25, up to 100%. Scheduled reviews, Debrief, KP practice and partner training can all change this percentage. Regional mastery averages all names in that region, with unseen names at zero. Your badges, partner eligibility, RP bonus, permit progress and unlocked names are safe.
+
+**Dex → Mastered or Gold name → Choose partner** selects a training partner. Use **Train together** on the Station, in the Dex or under **Study → Practice**. Each round mixes your partner with up to two other studied names with the lowest live mastery, breaking ties at random. Switching partners changes the guaranteed name. Training can restore lost mastery without changing review dates, stages, clean directions, KP or Debrief. Finish a pending round or leave practice first.
+
+Once due reviews and unlocked introductions are done, **Practice round** offers unlimited KP rounds weighted toward weaker names. A miss can bring a review forward. Practice never awards a new badge or unlock. The three direction-specific drills and Word parts are unscored and leave live mastery unchanged.
 
 **Settings → Load PKMN.NETSR4.zip** installs the 151 Black and White front sprites locally for offline use. The archive stays on the device. The web build uses the matching PokéAPI series when a local pack is absent and caches images on demand. The supplied personal HTML edition embeds the 151 PNGs. No sprites or sprite ZIPs are committed to this repository. If the two image sources fail, a kana monogram appears where safe, or an anonymous mark to avoid giving away an answer.
 
@@ -104,4 +112,5 @@ The importer rebuilds **data/course.json** from **data/species.json** and the or
 | test/browser.mjs | Chrome checks for offline startup, return, copy and restore, Lab, responsive widths and standalone play |
 | test/cycles.test.ts | Per-row wallet reconciliation, launch snapshot and phase across reload |
 | test/presentation.test.ts, test/visual.mjs | Review variants, practice, aliases, origins, screenshots and UI checks |
+| test/learning.test.ts | Unlocks, old saves, changing mastery, repeat reviews and partner training |
 | test/personal.test.ts | Answer shares, no double rewards, practice, cache rollover, Focus and both 35% policies |
