@@ -15,12 +15,16 @@ function storage(){
 function lab(){
   const s=ledger(config());s.gain(10000000000n*UNIT);s.buy(0,50);s.open('lab');return s;
 }
-test('v0.3 economic constants frozen across the title and roster update',()=>{
+test('Only requested settings and bonus rules differ from v0.3',()=>{
   const c=structuredClone(read('data/config.json'));
   delete c.quiz.courses[0].items;
   for(const r of c.regions)delete r.dex;
   const baseline=read('reference/frozen.json');
   assert.equal(c.title,'Kotoba Quest');
+  baseline.balanceVersion='0.3.2';delete baseline.quiz.kpDailyLimit;
+  baseline.bonuses.focus.cooldownSec=1200;baseline.bonuses.dataCache.dailyLimit=3;
+  baseline.bonuses.debrief={minimumAwaySec:60,restoreSec:7200,answers:4};
+  for(const t of baseline.bonusTiers){t.answers=t.debriefKP;delete t.debriefKP}
   assert.deepEqual(c,{...baseline,title:'Kotoba Quest'});
 });
 test('All Kanto names, unique regional membership, full share uses each denominator',()=>{
@@ -97,9 +101,12 @@ test('Bad clipboard input, version mismatches, untrusted labels and failed write
   assert.throws(()=>restoreSave(exportSave(incoming),g,{...store,setItem(){throw Error('storage full')}},1));
   assert.equal(store.getItem(KEY),before);assert.equal(g.revision,1);
 });
-test('Fixture written by v0.3 including partial round and Debrief loads losslessly',()=>{
+test('Migrate an unexpired v0.3 receipt while keeping its partial round and balances',()=>{
   const raw=readFileSync('reference/v3-save.json','utf8').trim();
-  assert.equal(pack(inspectSave(raw)),raw);
+  const expected=JSON.parse(raw),r=expected.s.receipt;
+  expected.s.cacheDay=-1;expected.s.cacheUses=0;
+  r.required=r.costKP;r.correct=0;delete r.expires;delete r.costKP;
+  assert.deepEqual(JSON.parse(pack(inspectSave(raw))),expected);
 });
 test('Raw v3 save settles old mastery once then uses the expanded denominator',()=>{
   const g=fresh(1000);g.s=ledger(config());

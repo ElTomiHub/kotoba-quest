@@ -75,7 +75,8 @@ export function semantic(c:Config){
   const tiers=c.bonusTiers;
   test(tiers.map(x=>x.requires).join()==='lab,museum','Tier order');
   test([b.debrief.restoreSec,...tiers.map(x=>x.restoreSec)].join()==='7200,14400,28800','Debrief coverage');
-  test(Math.max(...tiers.map(x=>x.debriefKP),...Object.values(b).map(x=>x.costKP))<=q.kpDailyLimit,'Offer allowance');
+  test([b.debrief.answers,...tiers.map(x=>x.answers)].every(x=>[4,8,12,16].includes(x))&&b.debrief.minimumAwaySec===60,'Debrief requirements');
+  test(b.focus.cooldownSec>=4*b.focus.durationSec&&b.dataCache.dailyLimit>0,'Bonus pacing');
   test(ordered([b.focus.durationSec,...tiers.map(x=>x.focusSec)])&&tiers.every(t=>t.focusSec<=b.focus.cooldownSec)&&b.hatchAssist.maxUsesPerHatch===1,'Focus/assist');
   test(q.dayBoundary==='Asia/Tokyo'&&q.roundSize===3&&q.choiceCount===4,'Session rules');
   const delays=q.review.delayAfterSuccessSec;

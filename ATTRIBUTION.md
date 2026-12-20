@@ -7,3 +7,7 @@ The adapted notes and parts are shared under [Creative Commons Attribution–Non
 Entry 130 is intentionally empty. The [source](https://bulbapedia.bulbagarden.net/wiki/Gyarados_(Pok%C3%A9mon)#Name_origin) reports that its designer chose the sound without a specific derivation. Some proper-name references have no usable parts and are excluded from practice.
 
 The English and Japanese course names come from [PokéAPI](https://github.com/PokeAPI/pokeapi/blob/master/data/v2/csv/pokemon_species_names.csv). See data/source.json for the data revision. The landscape, equipment and field marks use the project's own graphics.
+
+## Sprites
+
+The personal edition uses the supplied PKMN.NET Sprite Resource 4.0.0, compiled by Typhlosion for PKMN.NET with Joeno and contributors, including Kay for the Black and White set. Only standard front images numbered 1–151 are read. The web fallback uses the corresponding [Black and White series from PokéAPI](https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/versions/generation-v/black-white). The sprites are separate from the Creative Commons text above. Pokémon and its graphics belong to their respective owners, including Nintendo, Creatures and GAME FREAK. This is a personal, non-commercial study game.

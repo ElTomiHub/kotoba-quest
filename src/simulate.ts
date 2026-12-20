@@ -3,7 +3,8 @@ import {fileURLToPath} from 'node:url';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {ledger} from './ledger.ts';
 import {achievements} from './progression.ts';
-import {notebook,begin,submit,advance,answer,items,tokyoDay} from './study.ts';
+import {openRound} from './presentation.ts';
+import {notebook,begin,submit,advance,answer,items,tokyoDay,pauseDebrief} from './study.ts';
 const H=3600000,D=24*H;
 export const profiles={
   active:{hours:[0],minutes:960},twice:{hours:[0,12],minutes:5},three:{hours:[0,8,16],minutes:5},
@@ -69,7 +70,7 @@ export function act(s:Station){
     s.analyze(s.quote);
   }
 }
-export function run(c:Config,who:Profile,plan:Plan='plain',opts:{trace?:boolean,fromLedger?:boolean,noClock?:boolean,minutes?:number,initial?:Station,clearQueue?:boolean}={}){
+export function run(c:Config,who:Profile,plan:Plan='plain',opts:{trace?:boolean,fromLedger?:boolean,noClock?:boolean,minutes?:number,initial?:Station,clearQueue?:boolean,oneRound?:boolean,seed?:number}={}){
   const s=opts.initial??(opts.fromLedger?ledger(c):new Station(c)),n=notebook();
   const def=profiles[who],duration=(opts.minutes??def.minutes)*60000;
   const after=opts.fromLedger?1800000:0;
@@ -78,14 +79,19 @@ export function run(c:Config,who:Profile,plan:Plan='plain',opts:{trace?:boolean,
   const roster=items(c,s.meta.region);
   const byId=new Map(roster.map(i=>[i.id,i]));
   let attention=opts.fromLedger?1500000:0,rounds=0,totalKP=0,visits=0,studyMs=0;
-  let off=0n,extra=0n,fg=0n,claims=0,firstProbe:ReturnType<typeof probe>|undefined;
+  let off=0n,extra=0n,claims=0,firstProbe:ReturnType<typeof probe>|undefined;
   const tiers=[0,0,0],pageAt:string[]=[],log:unknown[]=[];
-  const k0=s.kp;let paused=false,kpSpent=0;
+  const k0=s.kp;let paused=false,kpSpent=0,seed=opts.seed??79;
+  const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+  let lastVariant='',recoveries=0,practiceAnswers=0,focusUses=0,cacheUses=0;
   const spend=()=>{
-    const o=s.receipt;
-    if(plan==='debrief'&&o&&s.now<o.expires&&s.kp>=B(o.costKP)){
-      const tier=[7200,14400,28800].indexOf(o.tierSec);kpSpent+=o.costKP;
-      s.redeem('debrief',o.id);tiers[tier]++;claims++;extra+=o.amount;
+    if(plan!=='debrief'||!s.managed.some(Boolean))return;
+    const b=c.bonuses;
+    if(s.cacheLeft()>0&&s.now>=s.nextCache&&s.kp>=B(b.dataCache.costKP)){
+      s.redeem('dataCache');kpSpent+=b.dataCache.costKP;cacheUses++;
+    }
+    if(s.now>=s.nextFocus&&s.kp>=B(b.focus.costKP)){
+      s.redeem('focus');kpSpent+=b.focus.costKP;focusUses++;
     }
   };
   for(let day=0;day<150&&!s.bound;day++){
@@ -95,34 +101,52 @@ export function run(c:Config,who:Profile,plan:Plan='plain',opts:{trace?:boolean,
       const prev=s.lifetime;
       if(s.now<startAt)s.settle(startAt,true);
       const away=s.lifetime-prev;off+=away;visits++;spend();
-      const r=plan==='plain'?undefined:begin(c,n,s.now/1000,s.meta.region,undefined,()=>0.31);
-      if(r?.preview)advance(n);
-      if(r)rounds++;
-      const entry=s.lifetime;
+      let paidQuestions=0,visitAnswers=0;
+      const queue=()=>{
+        if(plan==='plain')return;
+        if(n.pending?.debrief!==s.receipt?.id)pauseDebrief(n);
+        const r=plan==='debrief'
+          ?openRound(c,n,s.now/1000,s.meta.region,lastVariant,undefined,rand,s.receipt??'practice')
+          :begin(c,n,s.now/1000,s.meta.region,undefined,()=>0.31);
+        if(r?.preview)advance(n);
+        if(r)rounds++;
+      };
+      queue();
       for(let t=0;t<=duration;){
         s.settle(startAt+t);
-        if(n.pending&&t>0&&t%10000===0){
+        const within=plan!=='debrief'||(opts.oneRound?visitAnswers:paidQuestions)<c.quiz.roundSize;
+        if(n.pending&&within&&t>0&&t%10000===0){
           const p=n.pending.questions[n.pending.at],item=byId.get(p.id)!;
-          const k=submit(c,n,s.now/1000,answer(item,p.mode));advance(n);
+          const receipt=s.receipt;
+          if(n.pending.practice)practiceAnswers++;
+          lastVariant=p.variant??'';visitAnswers++;
+          const k=submit(c,n,s.now/1000,answer(item,p.mode),false,s);
+          if(p.released!==undefined&&receipt){
+            recoveries++;extra+=p.released;
+            if(!s.receipt){tiers[[7200,14400,28800].indexOf(receipt.tierSec)]++;claims++}
+          }else paidQuestions++;
+          advance(n);
           const date=tokyoDay(s.now/1000);answers[date]=(answers[date]??0)+1;
           s.kp+=B(k);totalKP+=k;studyMs+=10000;
-          s.meta.studyBps=achievements(c,n.words,s.meta.region).studyBps;spend();
+          s.meta.studyBps=achievements(c,n.words,s.meta.region).studyBps;
         }
-        act(s);
+        spend();act(s);
         while(pageAt.length<s.pages.size)pageAt.push(fmt(s.now));
         if(opts.noClock&&!paused&&s.managed.every(Boolean)){
           s.survey.clock={introTicks:0,steadySec:1000000000};paused=true;
         }
         if(s.bound||t===duration){attention+=s.bound?Math.min(duration,t+15000):t;break}
-        // Optional diagnostic only. The original sweep still offers a single round per visit.
-        if(opts.clearQueue&&plan!=='plain'&&!n.pending&&t>0&&t%10000===0&&duration-t>=30000){
+        // Compare a fixed three-question visit against finishing the offer
+        // and answering three additional KP questions. Neither extends a visit.
+        if(plan==='debrief'&&t%10000===0&&duration-t>=10000&&!n.pending&&
+          (opts.oneRound?visitAnswers:paidQuestions)<c.quiz.roundSize)queue();
+        if(opts.clearQueue&&plan==='study'&&!n.pending&&t>0&&t%10000===0&&duration-t>=30000){
           const next=begin(c,n,s.now/1000,s.meta.region,undefined,()=>0.31);
           if(next){if(next.preview)advance(n);rounds++}
         }
         const step=(s.now<15000||n.pending)?5000:s.opened.has('museum')&&s.count.every((v,i)=>v>=s.survey.orders.stretchUnits[i])?60000:15000;
         t=Math.min(duration,t+step);
       }
-      fg+=s.lifetime-entry;
       if(!firstProbe)firstProbe=probe(s);
       if(opts.trace)log.push({visit:visits,at:fmt(s.now),awayRP:fmtRP(away),pd:s.pd,kp:s.kp,units:[...s.count],pages:s.pages.size,claims});
     }
@@ -148,7 +172,7 @@ export function run(c:Config,who:Profile,plan:Plan='plain',opts:{trace?:boolean,
     finish:fmt(s.now),finishSec:s.now/1000,days:+(s.now/D).toFixed(4),visits,attentionMin:+(attention/60000).toFixed(2),
     studyMin:+(studyMs/60000).toFixed(2),nightMultiple:test.multiple,eightHourRatio:test.effectiveRatio,
     nightWithDebrief:test.restoredMultiple,firstVisitNight:firstProbe?.multiple,claims,claimedRP:fmtRP(extra),awayRP:fmtRP(off),
-    studyRounds:rounds,kpEarned:totalKP,kpSpent,kpLeft:s.kp,mastered:stats.mastered,
+    recoveries,practiceAnswers,cacheUses,focusUses,studyRounds:rounds,kpEarned:totalKP,kpSpent,kpLeft:s.kp,mastered:stats.mastered,
     ...s.pdIn,...shares,pdSpent:s.pdSpent,pdLeft:s.pd,analyses:s.analyses,byTier:tiers,pageAt,probe:test,
     firstProbe,labAt:fmt(s.labAt!),pdAfterLab:s.afterLab,...(opts.trace?{log,events:s.events}:{})};
 }
@@ -166,14 +190,14 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   console.table(selected.map(({profile,plan,days,attentionMin,studyMin,quizMinPerDay,visits,claims,mastered,clockPct})=>
     ({profile,plan,days,attentionMin,studyMin,quizMinPerDay,visits,claims,mastered,clockPct})));
   if(process.argv.includes('--write')){
-    mkdirSync('reports',{recursive:true});
+    const dest='reports/current';mkdirSync(dest,{recursive:true});
     const flatten=(list:typeof out)=>list.map(({log,events,byTier,pageAt,probe,firstProbe,dailyAnswers,progress,...r})=>({...r,baseClaims:byTier[0],labClaims:byTier[1],museumClaims:byTier[2]}));
     const table=flatten(out);
     const combined=[...table,...flatten(sweep(1))];
-    writeFileSync('reports/regions.csv',[Object.keys(table[0]),...combined.map(r=>Object.values(r))].map(row=>row.join(',')).join('\n')+'\n');
-    writeFileSync('reports/sweep.csv',[Object.keys(table[0]),...table.map(r=>Object.values(r))].map(row=>row.join(',')).join('\n')+'\n');
-    writeFileSync('reports/results.json',stringify(out));
-    writeFileSync('reports/traces.json',stringify(selected.map(r=>run(config(),r.profile,r.plan,{trace:true}))));
+    writeFileSync(dest+'/regions.csv',[Object.keys(table[0]),...combined.map(r=>Object.values(r))].map(row=>row.join(',')).join('\n')+'\n');
+    writeFileSync(dest+'/sweep.csv',[Object.keys(table[0]),...table.map(r=>Object.values(r))].map(row=>row.join(',')).join('\n')+'\n');
+    writeFileSync(dest+'/results.json',stringify(out));
+    writeFileSync(dest+'/traces.json',stringify(selected.map(r=>run(config(),r.profile,r.plan,{trace:true}))));
     const c=config();
     const compare=selected.map(x=>({...x,policy:'one'}));
     for(const i of [0,1])for(const p of Object.keys(profiles) as Profile[])for(const plan of ['plain','study','debrief'] as const){
@@ -181,12 +205,12 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
       // Clear only at short visits, a single 16-hour session would train continuously.
       if(p!=='active'&&plan!=='plain')compare.push({...run(c,p,plan,{initial:new Station(c,{region:i}),clearQueue:true}),policy:'queue'});
     }
-    writeFileSync('reports/rosters.json',stringify(compare));
+    writeFileSync(dest+'/rosters.json',stringify(compare));
     const extra=flatten(compare.filter(r=>r.policy==='queue').map(({policy,...r})=>r));
     const full=[...combined.map(r=>({...r,roundPolicy:'one'})),...extra.map(r=>({...r,roundPolicy:'queue'}))];
-    writeFileSync('reports/quiz.csv',[Object.keys(full[0]),...full.map(r=>Object.values(r))].map(row=>row.join(',')).join('\n')+'\n');
+    writeFileSync(dest+'/quiz.csv',[Object.keys(full[0]),...full.map(r=>Object.values(r))].map(row=>row.join(',')).join('\n')+'\n');
     const data=compare.flatMap(r=>r.dailyAnswers.map((a,i)=>[r.region,r.profile,r.plan,r.policy,i+1,a,(a/6).toFixed(4),
       r.progress[i].seen,r.progress[i].mastered,r.progress[i].gold,r.rosterSize]));
-    writeFileSync('reports/daily.csv','region,profile,plan,roundPolicy,tokyoDay,answers,quizMin,seen,mastered,gold,rosterSize\n'+data.map(x=>x.join(',')).join('\n')+'\n');
+    writeFileSync(dest+'/daily.csv','region,profile,plan,roundPolicy,tokyoDay,answers,quizMin,seen,mastered,gold,rosterSize\n'+data.map(x=>x.join(',')).join('\n')+'\n');
   }
 }

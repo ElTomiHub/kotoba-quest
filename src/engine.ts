@@ -38,10 +38,14 @@ export function prices(base:number,growth:number,cap:number){
 export function fmtRP(raw:bigint){
   return (raw/UNIT).toString()+((raw%UNIT)?'.'+(raw%UNIT).toString().padStart(12,'0').replace(/0+$/,''):'');
 }
-export type Offer={id:number,expires:number,amount:bigint,coveredMs:number,restoredMs:number,costKP:number,tierSec:number};
+export type Offer={id:number,amount:bigint,coveredMs:number,restoredMs:number,required:number,correct:number,tierSec:number};
 type Manual={end:number,amount:bigint};
 export type Meta={studyBps?:number,grantBps?:number,solarBps?:number,discountBps?:number,region?:number};
+export const tokyoDay=(sec:number)=>Math.floor((sec+9*3600)/86400);
+export const released=(r:Offer)=>r.amount*B(r.correct)/B(r.required);
+export type Bonus=Exclude<keyof Config['bonuses'],'debrief'>;
 export class Station {
+  cacheDay=-1;cacheUses=0;
   cfg:Config;
   ind:ReturnType<typeof regionData>;
   meta:Required<Meta>;
@@ -231,29 +235,46 @@ export class Station {
     // Restore only the missing fraction within the departure tier. Include any Focus
     // time inside that interval at its original multiplier. Never multiply a receipt.
     const r=this.cfg.bonuses.debrief;
-    if(away&&dt>=r.minimumAwaySec*1000&&rate>0n){
+    if(away&&dt>=r.minimumAwaySec*1000){
+      this.receipt=undefined;
       const coveredMs=Math.min(credit,1000*(this.tier?.restoreSec??r.restoreSec));
       const missing=(ms:number)=>rate*B(ms)/1000n-payout(ms);
       const amount=missing(coveredMs)+missing(Math.min(focusMs,coveredMs))*(p-q)/q;
       if(amount>0n)this.receipt={id:end,amount,coveredMs,restoredMs:Math.max(0,coveredMs-rich),
-        costKP:this.tier?.debriefKP??r.costKP,tierSec:this.tier?.restoreSec??r.restoreSec,expires:end+r.offerSec*1000};
+        required:this.tier?.answers??r.answers,correct:0,tierSec:this.tier?.restoreSec??r.restoreSec};
     }
     this.now=end;
     if(away)this.log('return '+credit/1000+'s credited');
   }
-  redeem(k:keyof Config['bonuses'],receiptId?:number){
-    const b=this.cfg.bonuses,cost=B(k==='debrief'&&this.receipt?this.receipt.costKP:b[k].costKP),t=this.tier;
+  // Cumulative division pays the exact final remainder, even for 12 answers.
+  release(id:number){
+    const r=this.receipt;
+    requireOk(r&&r.id===id&&r.correct<r.required,'No matching Debrief');
+    const before=released(r);r.correct++;
+    const delta=released(r)-before;
+    this.gain(delta);
+    if(r.correct===r.required)this.receipt=undefined;
+    return delta;
+  }
+  cacheLeft(sec=this.now/1000){
+    const day=tokyoDay(sec);
+    return this.cfg.bonuses.dataCache.dailyLimit-(day>this.cacheDay?0:this.cacheUses);
+  }
+  redeem(k:Bonus,wallSec=this.now/1000){
+    const b=this.cfg.bonuses,t=this.tier;
+    requireOk(k==='focus'||k==='dataCache'||k==='supplyDrop'||k==='hatchAssist','Unknown bonus');
+    const cost=B(b[k].costKP);
     requireOk(this.kp>=cost&&this.managed.some(Boolean),'KP or manager');
     if(k==='focus'){
       requireOk(this.now>=this.nextFocus&&this.now>=this.focusUntil,'Focus cooldown');
       this.focusUntil=this.now+(t?.focusSec??b.focus.durationSec)*1000;
-      this.nextFocus=this.now+1000*b.focus.cooldownSec;
-    }else if(k==='debrief'){
-      const r=this.receipt;
-      requireOk(r&&r.amount>0n&&r.id===receiptId&&this.now<r.expires,'Stale receipt');
-      this.gain(r.amount);this.receipt=undefined;
+      this.nextFocus=this.now+1000*Math.max(b.focus.cooldownSec,4*(t?.focusSec??b.focus.durationSec));
     }else if(k==='dataCache'){
       requireOk(this.now>=this.nextCache,'Cache cooldown');
+      requireOk(this.cacheLeft(wallSec)>0,'Daily Data Cache limit');
+      const day=tokyoDay(wallSec);
+      if(day>this.cacheDay){this.cacheDay=day;this.cacheUses=0}
+      this.cacheUses++;
       this.grant('cache',t?.cachePD??b.dataCache.awardPD);this.nextCache=this.now+b.dataCache.cooldownSec*1000;
     }else if(k==='supplyDrop'){
       requireOk(this.now>=this.nextSupply,'Supply cooldown');

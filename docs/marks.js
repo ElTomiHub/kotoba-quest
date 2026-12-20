@@ -18,17 +18,75 @@ const motifs=[
  '<path d="M32 54V30Q10 35 10 14Q30 14 32 30Q35 10 54 12Q54 31 32 30M19 54H45"/>',
  '<circle cx="32" cy="35" r="14"/><path d="M21 26L14 13L29 21M43 26L50 13L35 21M19 35H45M32 22V48M11 32L19 35L11 42M53 32L45 35L53 42"/>'
 ];
+// The standard URL matches the front-facing Black/White series in the supplied
+// PKMN.NET pack. A personal copy can provide those exact PNGs without Git.
+const spriteKey='kotoba.quest.bw.151';
+const builtIn                      ={/*PERSONAL_SPRITES*/};
+let local                      ={};
+try{local=JSON.parse(localStorage.getItem(spriteKey)??'{}')??{}}catch{}
+const valid=(v        )            =>typeof v==='string'&&/^data:image\/png;base64,[a-zA-Z0-9+/]{10,16000}={0,2}$/.test(v);
+export function spriteSource(){
+  return valid(local.dex0001)?'Local pack · 151 sprites':valid(builtIn.dex0001)?'Included · 151 sprites':'Black & White · online and cached';
+}
+export function spriteURL(id       ,num       ){
+  if(valid(local[id]))return local[id];
+  if(valid(builtIn[id]))return builtIn[id];
+  return 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/'+num+'.png';
+}
+
+// Read only the known small numeric front PNGs. Never unpack archive paths
+// onto disk. Validate the entire pack before changing the current preference.
+export const installPack=async(file     )=>{
+  if(file.size>50000000||file.size<22)throw Error('Select the PKMN.NETSR4 ZIP.');
+  const buf=await file.arrayBuffer(),view=new DataView(buf);
+  const u16=(p       )=>view.getUint16(p,true),u32=(p       )=>view.getUint32(p,true);
+  let end=buf.byteLength-22;
+  while(end>=Math.max(0,buf.byteLength-65557)&&u32(end)!==0x06054b50)end--;
+  if(end<0||u32(end)!==0x06054b50)throw Error('ZIP directory missing');
+  const decoder=new TextDecoder(),pack                      ={};
+  let pos=u32(end+16);
+  for(let j=0;j<u16(end+10);j++){
+    if(u32(pos)!==0x02014b50)throw Error('Invalid ZIP');
+    const path=decoder.decode(new Uint8Array(buf,pos+46,u16(pos+28)));
+    const size=u32(pos+20),len=u32(pos+24),method=u16(pos+10),offset=u32(pos+42);
+    pos+=46+u16(pos+28)+u16(pos+30)+u16(pos+32);
+    const match=path.match(/\/BW\/(\d{1,3})\.png$/);
+    if(!match||+match[1]<1||+match[1]>151)continue;
+    const id='dex'+match[1].padStart(4,'0');
+    if(pack[id]||size>12000||len>12000||![0,8].includes(method)||u32(offset)!==0x04034b50)throw Error('Invalid sprite record');
+    const data=offset+30+u16(offset+26)+u16(offset+28);
+    let png=new Uint8Array(buf,data,size);
+    if(method===8){
+      const reader=new Blob([png]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+      const bytes=new Uint8Array(len);let at=0;
+      for(;;){
+        const block=await reader.read();if(block.done)break;
+        if(at+block.value.length>len){await reader.cancel();throw Error('Large sprite')}
+        bytes.set(block.value,at);at+=block.value.length;
+      }
+      if(at!==len)throw Error('Incomplete sprite');
+      png=bytes;
+    }
+    const header=new DataView(png.buffer,png.byteOffset,png.byteLength);
+    if(png.length!==len||header.getUint32(0)!==0x89504e47||header.getUint32(4)!==0x0d0a1a0a||
+       header.getUint32(16)>192||header.getUint32(20)>192)throw Error('Invalid sprite');
+    const img=new Image();img.src='data:image/png;base64,'+btoa(String.fromCharCode(...png));await img.decode();
+    pack[id]=img.src;
+  }
+  if(Object.keys(pack).length!==151)throw Error('Missing Kanto images');
+  localStorage.setItem(spriteKey,JSON.stringify(pack));local=pack;
+};
 const tones=['#27876a','#bc6743','#4679b5','#8464ae','#a16a10','#337688','#c05774','#50753a','#855c4c','#7855b0','#206e9a','#417a53'];
 export function mark(item     ,kind              ='art',secret=false,silhouette=false){
   const num=Number(item.id.slice(3)),ref='#'+String(num).padStart(3,'0');
   const tone=tones[Math.floor((num-1)/motifs.length)%tones.length],motif=motifs[(num-1)%motifs.length];
-  const alt=(silhouette?'Unseen entry ':secret?'Field mark ':item.meaning+' · ')+ref;
+  const alt=(silhouette?'Unseen entry ':secret?'Pokémon ':item.meaning+' · ')+ref;
   const seal='<svg class="seal" viewBox="0 0 72 72" role="img" aria-label="'+alt+'" stroke-linejoin="round" stroke-linecap="round">'+
     '<path fill="currentColor" opacity=".13" d="M36 2L62 13L70 38L55 64L28 70L5 51L3 23Z"/>'+
     '<g transform="translate(4 4)" stroke="currentColor" stroke-width="3.4" fill="none">'+motif+'</g></svg>';
   const entry=(custom                                            )[item.id];
   const url=entry?.[kind];
   const safe=url&&/^(?:illustrations\/|https:\/\/(?:cdn\.jsdelivr\.net|raw\.githubusercontent\.com)\/)[a-zA-Z0-9./_-]+$/.test(url);
-  const picture=safe?'<img loading="lazy" decoding="async" alt="'+alt+'" src="'+url+'"><span hidden class="fallback">'+(secret||silhouette?seal:item.kana[0])+'</span>':seal;
+  const picture='<img loading="'+(secret?'eager':'lazy')+'" decoding="async" alt="'+alt+'" src="'+(safe?url:spriteURL(item.id,num))+'"><span hidden class="fallback">'+(secret||silhouette?seal:item.kana[0])+'</span>';
   return '<span class="mark '+kind+(silhouette?' silhouette':'')+'" style="color:'+tone+'">'+picture+'<small>'+ref+'</small></span>';
 }

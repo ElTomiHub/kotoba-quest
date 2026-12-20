@@ -1,5 +1,5 @@
 import {begin,items,answer,type Item,type Mode,type Notebook,type Prompt} from './study.ts';
-import {type Config} from './engine.ts';
+import {type Config,type Offer} from './engine.ts';
 
 export const variants:Record<Mode,string[]>={
   kanaToName:['name','chooseMark'],
@@ -35,9 +35,9 @@ export function candidates(item:Item,all:Item[],count:number,rand:RNG=Math.rando
 }
 // The queue, preview, daily limits and timing all come from begin. Only the
 // prompt for each already selected item changes. Keep the simulator reproducible.
-export function openRound(c:Config,n:Notebook,sec:number,region:number,previous:string,practice?:Mode,rand:RNG=Math.random){
-  if(n.pending)return n.pending;
-  const r=begin(c,n,sec,region,practice,rand);if(!r)return;
+export function openRound(c:Config,n:Notebook,sec:number,region:number,previous:string,practice?:Mode,rand:RNG=Math.random,extra?:'practice'|Offer){
+  const existing=n.pending;
+  const r=begin(c,n,sec,region,practice,rand,extra);if(!r||r===existing)return r;
   const all=items(c,region),course=c.quiz.courses.find(x=>x.id===c.quiz.activeCourse)!;
   for(const p of r.questions){
     const w=n.words.find(x=>x.course===course.id&&x.item===p.id);

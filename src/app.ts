@@ -1,10 +1,10 @@
-import {B,UNIT,sites,type Site,config,requireOk} from './engine.ts';
+import {B,UNIT,released,type Offer,type Bonus,sites,type Site,config,requireOk} from './engine.ts';
 import {KEY,unpack,elapse,commit,fresh,updateMastery,exportSave,inspectSave,restoreSave,type Game} from './save.ts';
 import {rows as expected,ledger} from './ledger.ts';
-import {answer,submit,advance,items,visit,type Mode} from './study.ts';
+import {answer,submit,advance,items,visit,pauseDebrief,setLimit,type Mode} from './study.ts';
 import {openRound,layout,drill,bank} from './presentation.ts';
 import {cycle,cycleLabel,hireTimes,rowRate} from './cycles.ts';
-import {mark} from './marks.ts';
+import {mark,installPack,spriteSource} from './marks.ts';
 import {type Item} from './study.ts';
 import {labels} from './progression.ts';
 const rows:typeof expected=[];
@@ -87,15 +87,20 @@ function arrival(){
   return '<section class="arrival">'+btn('arrival',icon('leaf')+'Welcome back · +'+fmt(w.rp/UNIT)+' RP'+icon('next'),false,'arrivalMain')+
     (expanded?'<div class="trip"><p>'+delay(w.duration/1000)+' away · +'+fmt(w.pd)+' PD · '+dueText(summary().due)+'</p>'+closeBtn('dismissWelcome','Dismiss welcome')+'</div>':'')+'</section>';
 }
-const hasOffer=()=>s.receipt&&s.now<s.receipt.expires?s.receipt:undefined;
+const hasOffer=()=>s.receipt;
 const receiptKey=()=>g.created+'-'+s.receipt?.id;
+function recoveryLine(o:Offer){
+  const remaining=o.amount-released(o);
+  return '<span class="recoverLabel">Recover '+(remaining<UNIT?'&lt;1':short(remaining/UNIT))+' RP · '+o.correct+' of '+o.required+
+    '<span class="segments" aria-hidden="true">'+Array.from({length:o.required},(_,i)=>'<i class="'+(i<o.correct?'on':'')+'"></i>').join('')+'</span></span>';
+}
 function debrief(){
   const o=hasOffer();
-  if(!o||pref('dismiss.'+receiptKey())||tab===1&&panel==='offers')return '';
-  const remaining=Math.ceil((o.expires-s.now)/1000);
-  return '<div class="floatOffer">'+btn('viewOffer','<span class="ring" style="--left:'+remaining/c.bonuses.debrief.offerSec+'turn"></span>'+
-    'Debrief +'+short(o.amount/UNIT)+' RP · '+o.costKP+' KP · <time>'+timer(remaining)+'</time>',false,'chipAction')+
-    closeBtn('dismiss','Dismiss Debrief chip')+'</div>';
+  if(!o||pref('dismiss.'+receiptKey())||tab===1&&(panel==='offers'||panel==='review'&&n.pending?.debrief))return '';
+  return '<div class="floatOffer">'+btn('viewOffer',recoveryLine(o),false,'chipAction')+closeBtn('dismiss','Dismiss Debrief chip')+'</div>';
+}
+function recoveryHeader(){
+  return n.pending?.debrief&&s.receipt?'<div class="recoverHead">'+recoveryLine(s.receipt)+btn('pause','Stop',false,'plain')+'</div>':'';
 }
 function clockText(){
   const survey=s.survey,period=s.pdIn.clock<B(survey.clock.introTicks)?survey.managedSecondsPerPD:survey.clock.steadySec;
@@ -165,17 +170,18 @@ function feedback(right:boolean){
 }
 function session(){
   const r=n.pending!;
-  if(r.preview)return '<div class="section"><h2>Meet the names</h2><small>'+r.questions.length+' names</small></div>'+
-    r.questions.map(q=>vocabulary(byId(q.id))).join('')+'<div class="actionDock">'+btn('continue','Ready to review '+icon('next'),false,'wide')+'</div>';
+  if(r.preview)return recoveryHeader()+'<div class="section"><h2>Meet the names</h2><small>'+r.questions.length+' names</small></div>'+
+    r.questions.map(q=>vocabulary(byId(q.id))).join('')+'<div class="actionDock">'+btn('continue','Ready to review '+icon('next'),false,'wide')+(s.receipt&&!r.debrief?btn('panel-offers','Debrief available',false,'textbtn'):'')+'</div>';
   const q=r.questions[r.at],item=byId(q.id),variant=layout(q,word(q.id)?.stage??0),typing=q.mode==='kanaToRomaji';
-  const title='<div class="section"><h2>'+(r.practice?'Practice':'Review')+'</h2><small>'+(r.at+1)+' / '+r.questions.length+(r.practice?'':' · +'+r.paid+' KP')+'</small></div>'+bar(r.at+1,r.questions.length);
-  const leave=r.practice?btn('leave','Leave practice',false,'textbtn'):'';
-  if(q.result!==undefined)return title+feedback(q.result)+vocabulary(item)+
+  const recovering=!!r.debrief||q.released!==undefined;
+  const title=recoveryHeader()+'<div class="section"><h2>'+(recovering?'Debrief':r.practice?'Practice':'Review')+'</h2><small>'+(r.at+1)+' / '+r.questions.length+(recovering||r.practice&&!r.rewarded?'':' · +'+r.paid+' KP')+'</small></div>'+bar(r.at+1,r.questions.length);
+  const leave=r.practice&&!recovering?btn('leave','Leave practice',false,'textbtn'):s.receipt&&!recovering?btn('panel-offers','Debrief available',false,'textbtn'):'';
+  if(q.result!==undefined)return title+feedback(q.result)+(q.released===undefined?'':'<p class="earnedRP">'+(q.result?'+'+cycleLabel(q.released).slice(1)+' recovered'+(s.receipt?'':' · Debrief complete'):'No RP this time · Your progress is safe')+'</p>')+vocabulary(item)+
     (r.practice?'':'<p>Next review in '+delay(Math.max(0,word(item.id)!.due-now()))+'</p>')+
-    '<div class="actionDock">'+btn('continue',r.at+1===r.questions.length?'Finish round':'Next name',false,'wide')+leave+'</div>';
+    '<div class="actionDock">'+btn('continue',r.debrief?'Continue Debrief':r.at+1===r.questions.length?'Finish round':'Next name',false,'wide')+leave+'</div>';
   const prompt=variant==='mark'||variant==='recall'?mark(item,'art',true):variant==='both'?mark(item,'art',true)+'<h1>'+item.meaning+'</h1>':
     variant==='english'?'<h1>'+item.meaning+'</h1>':'<h1 lang="ja" class="'+(variant==='spaced'?'spaced':'')+'">'+item.kana+'</h1>';
-  const cue=variant==='chooseMark'?'Choose the field mark':typing?'Type the Japanese reading in romaji':q.mode==='nameToKana'?'Choose the kana':'Choose the English name';
+  const cue=variant==='chooseMark'?'Choose the Pokémon':typing?'Type the Japanese reading in romaji':q.mode==='nameToKana'?'Choose the kana':'Choose the English name';
   return title+'<article class="lesson question" data-variant="'+variant+'"><p>'+cue+'</p>'+prompt+'</article>'+
     (typing?'<form id="typing"><input id="reading" aria-label="Romaji reading" autocomplete="off" placeholder="Your reading" spellcheck="false" autocapitalize="off">'+
     '<p>Double long vowels, such as aa for ā.</p><button class="wide">Check reading</button></form>':
@@ -188,18 +194,19 @@ function session(){
 function study(){
   if(panel==='review'&&n.pending)return session();
   if(part)return practiceParts();
-  const v=summary(),nav='<div class="section"><h2>Study</h2><b class="earn">'+n.earned+' / '+c.quiz.kpDailyLimit+' KP today</b></div>'+
+  const v=summary(),nav='<div class="section"><h2>Study</h2><b class="earn">'+n.earned+' KP today</b></div>'+
     subnav(['review','practice','offers'],['Review','Practice','Offers'],panel,'panel');
   if(panel==='offers')return nav+'<div id="offers">'+notice()+offers()+'</div>';
-  if(panel==='practice')return nav+'<p>Unscored · Your KP and review times stay the same.</p>'+
+  const extra=!v.due&&!v.fresh&&v.seen&&!n.pending?btn('extra','Practice round · Earn KP',false,'wide')+'<p class="extraHint">Revisit weaker names. A miss can bring a review forward. Practice never raises mastery.</p>':'';
+  if(panel==='practice')return nav+extra+'<p>Free drills · No KP or review changes</p>'+
     modes.map((m,i)=>btn('practice-'+i,icon(i===0?'study':i===1?'dex':'edit')+modeLabels[i]+icon('next'),!!n.pending,'mode')).join('')+
     btn('parts',icon('leaf')+'Word parts'+icon('next'),partList().length<2,'mode')+
     (partList().length<2?'<p>Meet names to collect at least two parts.</p>':'')+
     (n.pending?btn('panel-review','Resume your unfinished round',false,'wide'):'');
   return nav+'<article class="lesson"><div class="eyebrow">Greenbelt · '+v.seen+' / '+vocab.length+' seen</div><h2>'+dueText(v.due)+'</h2>'+
-    (v.next!==null?'<p>Next '+(v.due?'batch':'review')+' in '+delay(v.next-now())+'</p>':'')+bar(n.earned,c.quiz.kpDailyLimit)+
+    (v.next!==null?'<p>Next '+(v.due?'batch':'review')+' in '+delay(v.next-now())+'</p>':'')+
     '<div class="quiet">'+(v.fresh?v.fresh+' new '+(v.fresh===1?'name':'names')+' · about '+v.fresh*10+' s':'')+(!v.due?(v.fresh?' · ':'')+'All caught up':'')+'</div>'+
-    (v.due||v.fresh?btn('begin',v.due?'Review now':'Learn new names',false,'wide'):'')+'</article>'+
+    (v.due||v.fresh?btn('begin',v.due?'Review now':'Learn new names',false,'wide'):extra)+'</article>'+
     btn('panel-practice',icon('study')+'Free practice'+icon('next'),false,'mode')+
     (hasOffer()?btn('panel-offers',icon('star')+'Debrief available'+icon('next'),false,'mode purple'):'');
 }
@@ -238,10 +245,11 @@ function row(i:number){
     '<div class="track">'+cycleBar(i)+'</div><div class="milestone">'+milestone+'</div>'+hire+'</article>';
 }
 function notice(){
-  const o=s.receipt;
-  if(!o||s.now>=o.expires)return '';
-  return '<article class="note"><div class="eyebrow">Debrief · <span id="offerTime">'+timer(Math.ceil((o.expires-s.now)/1000))+'</span> left</div><h3>Restore '+short(o.amount/UNIT)+' RP</h3><p>Full rate for the first '+delay(o.coveredMs/1000)+' of your trip. Already-paid RP is excluded.</p>'+
-    btn('debrief','Debrief · '+o.costKP+' KP',s.kp<B(o.costKP))+'</article>';
+  const o=s.receipt;if(!o)return '';
+  return '<article class="note"><div class="eyebrow">Debrief · '+delay(o.tierSec)+' coverage</div><h3>'+recoveryLine(o)+'</h3>'+
+    '<p>About '+timer((o.required-o.correct)*10)+' to finish at 10 seconds per answer.</p><p>Each correct first try restores 1/'+o.required+' of the original pool instead of earning KP. Due reviews come first, then new names and practice.</p>'+
+    '<p>Keep every payout. The remaining offer lasts until your next break of at least a minute.</p>'+
+    btn('debrief',o.correct?'Resume Debrief':'Start Debrief')+'</article>';
 }
 function guide(){
   let line='Start your first survey. The notebook pays 5 RP after five seconds.';
@@ -251,10 +259,11 @@ function guide(){
 }
 function offers(){
   const b=c.bonuses,t=s.tier;
-  const a:[keyof typeof b,string,string,boolean][]=[
-    ['focus','Focus','×2 output for '+delay(t?.focusSec??b.focus.durationSec),s.now<s.nextFocus],
+  const left=s.cacheLeft(now()),wait=(ms:number)=>ms>s.now?' · '+timer(Math.ceil((ms-s.now)/1000)):'';
+  const a:[Bonus,string,string,boolean][]=[
+    ['focus','Focus','×2 output for '+delay(t?.focusSec??b.focus.durationSec)+wait(s.nextFocus),s.now<s.nextFocus],
     ['supplyDrop','Supply Drop','+'+short(s.automated*B(t?.supplySec??b.supplyDrop.baseSeconds)/UNIT)+' RP',s.now<s.nextSupply],
-    ['dataCache','Data Cache','+'+(t?.cachePD??b.dataCache.awardPD)+' PD',s.now<s.nextCache],
+    ['dataCache','Data Cache','+'+(t?.cachePD??b.dataCache.awardPD)+' PD · '+left+' left today'+(left?wait(s.nextCache):''),!left||s.now<s.nextCache],
     ['hatchAssist','Hatch Assist','Cut up to '+delay(t?.hatchSec??b.hatchAssist.reduceSec),s.hatchLeft<=0||s.assisted]];
   return a.map(([k,title,desc,off])=>'<article class="row line"><div class="grow"><b>'+title+'</b><p>'+desc+'</p></div>'+btn('offer-'+k,b[k].costKP+' KP',off||!s.managed.some(Boolean)||s.kp<B(b[k].costKP))+'</article>').join('');
 }
@@ -321,8 +330,12 @@ function popup(){
   if(overlay==='trade')return dialog('Trade max','<p>'+fmt(offer.count)+(offer.count===1n?' analysis':' analyses')+' at '+fmt(offer.price)+' RP each</p>'+
     '<article class="lesson"><div class="eyebrow">Fossil Lab</div><h2>+'+fmt(offer.pd)+' PD</h2><p>Spend '+fmt(offer.total)+' RP · '+fmt(s.rp-offer.total)+' RP left at quote</p></article>'+
     '<div class="split">'+btn('close','Cancel',false,'soft')+btn('confirm','Confirm trade')+'</div>');
+  const limit=n.newLimit??c.quiz.newItemsPerDay;
   return dialog('Settings','<p>Theme follows your device automatically.</p>'+
+    '<div class="limit"><b>New names per day</b>'+btn('less','−',limit<=3,'soft')+'<strong id="nameLimit">'+limit+'</strong>'+btn('more','+',limit>=20,'soft')+'</div>'+
+    '<p>3 to 20 · '+n.introduced+' introduced today. Resets at midnight in Tokyo.</p>'+
     btn('toggleWelcome','Welcome-back toast <b>'+(quiet?'Off':'On')+'</b>',false,'wide soft')+
+    '<div class="spriteConfig"><b>Pokémon sprites</b><p>'+spriteSource()+'</p><label class="importPack">Load PKMN.NETSR4.zip<input type="file" accept=".zip" id="spritePack"></label><p id="spriteStatus" role="status">Optional · Install the full pack offline on this device.</p></div>'+
     btn('backup',icon('save')+' Save & restore',false,'mode')+btn('ledger',icon('history')+' Opening ledger',false,'mode')+
     '<p>Word origins adapted from Bulbapedia contributors · <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noopener">CC BY-NC-SA 2.5</a></p>');
 }
@@ -363,21 +376,14 @@ function refreshCounters(){
   $('clock').textContent=clockText();$('rate').textContent=rateText();
   const temp=document.createElement('div');temp.innerHTML=wallet();
   if($('wallet').textContent!==temp.textContent)$('wallet').innerHTML=temp.innerHTML;
-  const o=hasOffer(),ring=document.querySelector<HTMLElement>('.ring');
-  if(!o){$('float').replaceChildren();document.body.classList.remove('floating');document.querySelector('.note')?.remove()}
-  else if(ring){
-    const t=Math.ceil((o.expires-s.now)/1000);
-    ring.style.setProperty('--left',t/c.bonuses.debrief.offerSec+'turn');document.querySelector('.floatOffer time')!.textContent=timer(t);
-  }
-  const offerTime=$('offerTime');if(offerTime&&o)offerTime.textContent=timer(Math.ceil((o.expires-s.now)/1000));
 }
 function burst(amount:bigint){
   if(amount<=0n||document.hidden||tab!==0||overlay)return;
   const span=document.createElement('span');span.textContent='+'+short(amount)+' RP';$('effects').appendChild(span);
   setTimeout(()=>span.remove(),1150);
 }
-function openStudy(mode?:Mode){
-  $('toast').classList.remove('show');tab=1;panel='review';part=undefined;openRound(c,n,now(),s.meta.region,lastVariant,mode);
+function openStudy(mode?:Mode,extra?:'practice'|Offer){
+  $('toast').classList.remove('show');tab=1;panel='review';part=undefined;openRound(c,n,now(),s.meta.region,lastVariant,mode,Math.random,extra);
 }
 // A display clock follows the same monotonic timeline as elapse. It never
 // touches the wallet. Skip cycles that completed while the station was hidden.
@@ -441,7 +447,7 @@ function refreshRows(){
 }
 function liveTick(){
   if(bg||blocked)return;
-  const previous=summary(),expiring=hasOffer();
+  const previous=summary();
   elapse(g,Date.now());if(g.stamp-savedAt>=5000)save();
   if(blocked)return;
   refreshCounters();
@@ -451,7 +457,7 @@ function liveTick(){
     if(previous.due!==summary().due||previous.fresh!==summary().fresh)$('inline').innerHTML=inlineQueue();
   }else if(tab===1&&!part&&!n.pending&&panel==='review'&&(previous.due!==summary().due||previous.fresh!==summary().fresh))render();
   else if(tab===3||tab===1&&panel==='offers'){
-    if(!document.querySelector('button:focus-visible')&&(tab===3||s.now%5000<1000||expiring&&!hasOffer()))render();
+    if(!document.querySelector('button:focus-visible')&&(tab===3||s.now%5000<1000))render();
   }
 }
 function act(action:string,input=''){
@@ -471,6 +477,7 @@ function act(action:string,input=''){
   else if(k==='dismissWelcome'){welcome=undefined;$('homecoming').replaceChildren();return}
   else if(k==='dismiss'){pref('dismiss.'+receiptKey(),'1');$('float').replaceChildren();document.body.classList.remove('floating');return}
   else if(k==='settings')overlay='settings';
+  else if(k==='less'||k==='more')setLimit(n,(n.newLimit??c.quiz.newItemsPerDay)+(k==='less'?-1:1));
   else if(k==='toggleWelcome'){quiet=!quiet;pref('welcome',quiet?'off':'on');if(quiet)welcome=undefined}
   else if(k==='summary'){tab=1;part=undefined;panel='review';window.scrollTo(0,0)}
   else if(k==='info')help=!help;
@@ -502,8 +509,10 @@ function act(action:string,input=''){
   else if(k==='nursery')s.hatch(i);
   else if(k==='analyze')s.analyze(B(arg));
   else if(k==='file')s.file(i);
-  else if(k==='offer')s.redeem(arg as keyof typeof c.bonuses);
-  else if(k==='debrief'){s.redeem('debrief',s.receipt?.id);tip('Debrief credited');overlay='';delete g.recent}
+  else if(k==='offer')s.redeem(arg as Bonus,now());
+  else if(k==='debrief'){requireOk(s.receipt,'No Debrief available');openStudy(undefined,s.receipt);window.scrollTo(0,0)}
+  else if(k==='pause'){pauseDebrief(n);panel='offers';window.scrollTo(0,0)}
+  else if(k==='extra'){openStudy(undefined,'practice');window.scrollTo(0,0)}
   else if(k==='dex')selected=arg;
   else if(k==='partner'){requireOk((word(arg)?.rank??0)>=2,'Master this name first');g.partner=arg}
   else if(k==='ledger')overlay='ledger';
@@ -514,18 +523,25 @@ function act(action:string,input=''){
   else if(k==='begin'||k==='practice'){openStudy(k==='practice'?modes[i]:undefined);window.scrollTo(0,0)}
   else if(k==='leave'&&n.pending?.practice){delete n.pending;panel='practice'}
   else if(k==='continue'){
-    const paid=n.pending!.paid,practice=n.pending!.practice;advance(n);if(!n.pending){if(practice)panel='practice';tip(practice?'Practice complete':'Round complete · +'+paid+' KP')}
+    const round=n.pending!,recover=round.debrief,wasRecovery=round.questions[round.at].released!==undefined;
+    advance(n);
+    if(!n.pending){
+      if(recover&&s.receipt)openStudy(undefined,s.receipt);
+      else if(wasRecovery){panel='review';tip('Debrief complete')}
+      else if(round.practice&&!round.rewarded){panel='practice';tip('Practice complete')}
+      else tip('Round complete · +'+round.paid+' KP');
+    }
   }else if(k==='answer'||k==='typed'||k==='hint'){
     const r=n.pending!,q=r.questions[r.at];
     if(k==='typed'&&!input.trim())return;
-    s.kp+=B(submit(c,n,now(),k==='answer'?q.choices[i]:input,k==='hint'));updateMastery(g);
+    s.kp+=B(submit(c,n,now(),k==='answer'?q.choices[i]:input,k==='hint',s));updateMastery(g);
   }
   save();render();
   if(['start','buy','hire'].includes(k))document.querySelector('[data-row="'+(k==='start'?0:i)+'"]')?.classList.add('bought');
   if(['dex','fromBank','showPartner'].includes(k))$('entry')?.scrollIntoView({block:'nearest'});
   if(k==='fromBank')$('entry')?.querySelector('details')?.setAttribute('open','');
   if(s.rp>before)burst(s.rp-before);
-  if(tab===1&&n.pending&&k!=='tab')window.scrollTo(0,0);
+  if(tab===1&&n.pending&&k!=='tab'&&k!=='less'&&k!=='more')window.scrollTo(0,0);
 }
 function safe(action:string,input=''){
   try{act(action,input)}catch(e){tip((e as Error).message);render()}
@@ -533,6 +549,13 @@ function safe(action:string,input=''){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay)safe('close')});
 document.addEventListener('input',e=>{if((e.target as Element).id==='paste')pasted=(e.target as HTMLTextAreaElement).value});
 document.addEventListener('click',e=>{const b=(e.target as Element).closest<HTMLButtonElement>('button[data-act]');if(b&&!b.disabled)safe(b.dataset.act!)});
+document.addEventListener('change',async e=>{
+  const input=e.target as HTMLInputElement;
+  if(input.id!=='spritePack'||!input.files?.length)return;
+  const status=$('spriteStatus');status.textContent='Checking front sprites…';
+  try{await installPack(input.files[0]);render();tip('151 sprites installed')}
+  catch{status.textContent='Could not install this pack. Choose the original PKMN.NETSR4.zip.'}
+});
 document.addEventListener('submit',e=>{e.preventDefault();safe('typed',($('reading') as HTMLInputElement).value)});
 function hide(){if(bg||blocked)return;elapse(g,Date.now());bg=true;endings.length=0;save()}
 function resume(){
@@ -545,6 +568,10 @@ window.addEventListener('pagehide',hide);window.addEventListener('pageshow',resu
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&JSON.parse(e.newValue).revision>g.revision){blocked='The station changed in another tab. Reload to use that save.';render()}});
 document.addEventListener('error',e=>{
   if(e.target instanceof HTMLImageElement&&e.target.closest('.mark')){
+    const upstream='https://raw.githubusercontent.com/PokeAPI/sprites/master/';
+    if(e.target.src.startsWith(upstream)&&navigator.onLine){
+      e.target.src=e.target.src.replace(upstream,'https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/');return;
+    }
     e.target.hidden=true;const sibling=e.target.nextElementSibling as HTMLElement;
     if(sibling)sibling.hidden=false;
   }

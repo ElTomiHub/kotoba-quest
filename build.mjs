@@ -38,7 +38,7 @@ const inline=modules.map((js,i)=>{
   const ids=[...js.matchAll(/export\s+(?:const|function|class)\s+(\w+)/g)].map(x=>x[1]);
   return 'const M_'+names[i]+'=(()=>{'+js.replace(/import\s*\{([^}]+)\}\s*from\s*'\.\/(\w+)\.js';/g,
       (_,names,key)=>'const {'+names.replace(/\s+as\s+/g,':')+'}=M_'+key+';')
-    .replace(/export\s+/g,'')+'\nreturn {'+ids.join(',')+'}})();';
+    .replace(/export\s*\{tokyoDay\};/g,'').replace(/export\s+/g,'')+'\nreturn {'+ids.join(',')+'}})();';
 }).join('\n');
 const url=f=>'data:image/svg+xml;base64,'+read('web/'+f).toString('base64');
 const page=read('web/index.html','utf8').replace(/<link rel="(manifest|apple-touch-icon)"[^>]+>/g,'')
@@ -46,4 +46,11 @@ const page=read('web/index.html','utf8').replace(/<link rel="(manifest|apple-tou
   .replace('<script type="module" src="app.js"></script>',()=>'<script type="module">'+inline+'</script>')
   .replaceAll('night.svg','data:image/svg+xml;base64,'+Buffer.from(night).toString('base64')).replaceAll('scene.svg',url('scene.svg')).replaceAll('icon.svg',url('icon.svg'));
 write('Kotoba-Quest-v0.3.1.html',page);
+const pack=process.argv.indexOf('--personal');
+if(pack>=0){
+  const json=JSON.parse(read(process.argv[pack+1],'utf8'));
+  if(Object.keys(json).length!==151||Object.entries(json).some(([k,v])=>!/^dex\d{4}$/.test(k)||!/^data:image\/png;base64,[a-zA-Z0-9+/]+=*$/.test(v)))throw Error('Invalid local pack');
+  if(!page.includes('/*PERSONAL_SPRITES*/'))throw Error('Portable template missing');
+  write(process.argv[pack+2],page.replace('/*PERSONAL_SPRITES*/',()=>JSON.stringify(json).slice(1,-1)));
+}
 console.log('Built '+files.length+' PWA resources and portable HTML');

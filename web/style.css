@@ -210,3 +210,23 @@ button.cycle:enabled{box-shadow:inset 0 0 0 1px var(--green)}
  nav{width:min(calc(46.5vw - 43px),469px)}
  .actionDock,.floating .actionDock{bottom:8px}
 }
+.recoverLabel{display:block;font-variant-numeric:tabular-nums;line-height:1.32}
+.segments{margin:6px 0 2px;display:flex;gap:3px}
+.segments i{display:block;height:5px;flex:1;background:currentColor;opacity:.24;border-radius:4px}
+.segments i.on{opacity:1}
+.recoverHead,.limit{display:flex;align-items:center;gap:9px;justify-content:space-between}
+.recoverHead{padding:4px 8px 4px 15px;margin:0 0 14px;border-radius:14px;color:var(--offerInk);background:color-mix(in srgb,var(--violet) 12%,var(--card));font-size:.88rem;font-weight:650}
+.recoverHead .recoverLabel{flex:1}.recoverHead .plain,.earnedRP{color:var(--offerInk)}
+.earnedRP{margin-top:10px;font-weight:650}.note .segments{margin:10px 0 16px}.note button{width:100%;min-height:48px}
+.limit{padding:8px 0}.limit b{margin-right:auto}.limit strong{min-width:1.5em;text-align:center}
+.extraHint{margin-top:10px}.spriteConfig{border-top:1px solid var(--line);margin-top:16px;padding:14px 0 4px}
+.spriteConfig p{margin:4px 0 8px}.importPack{position:relative;display:grid;place-items:center;text-align:center;min-height:44px;font-weight:650;font-size:.85rem;color:var(--active);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.importPack input{position:absolute;inset:0;opacity:0;cursor:pointer}.importPack:focus-within{outline:2px solid var(--sky)}
+.mark img{aspect-ratio:1;image-rendering:pixelated;object-fit:contain}
+.mark img[hidden],.fallback[hidden]{display:none!important}
+.mark.art{width:112px}.question .mark.art{width:136px}.question .mark img{max-height:136px}
+.tile .mark.art{width:100%}.tile .mark img{max-height:96px}
+.option .mark.art{width:min(100%,116px)}
+.mark.front{width:68px}.mark img:not([hidden]){filter:drop-shadow(0 3px 1px #102f2920)}
+.mark.silhouette img:not([hidden]){filter:brightness(0);opacity:.65}
+@media(prefers-color-scheme:dark){.mark.silhouette img:not([hidden]){opacity:.9}}

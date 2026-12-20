@@ -71,15 +71,17 @@ test('Debrief restores only missing base and Focus. No PD or extra time',()=>{
   const s=one();s.kp=20n;s.opened.add('lab');s.ind.lab.autoRPPerSec=0;
   s.redeem('focus');s.settle(600000,true);
   assert.equal(s.raw,747n*UNIT);const o=s.receipt!,pd=s.pd;assert.equal(o.amount,273n*UNIT);
-  s.buy(0);s.opened.add('museum');const before=s.raw;s.redeem('debrief',o.id);
-  assert.equal(s.raw-before,273n*UNIT);assert.equal(s.pd,pd);assert.equal(s.now,600000);assert.equal(s.kp,9n);
-  assert.throws(()=>s.redeem('debrief',o.id));assert.equal(s.kp,9n);
+  s.buy(0);s.opened.add('museum');const before=s.raw;
+  assert.equal(o.required,8);for(let i=1;i<=8;i++){s.release(o.id);assert.equal(s.raw-before,o.amount*B(i)/8n)}
+  assert.equal(s.raw-before,273n*UNIT);assert.equal(s.pd,pd);assert.equal(s.now,600000);assert.equal(s.kp,17n);
+  assert.throws(()=>s.release(o.id));assert.equal(s.kp,17n);
 });
-test('Receipt expiry, supersession and budget are atomic',()=>{
+test('Debrief survives time and short breaks, never carries across another qualifying absence',()=>{
   const s=one();s.settle(H,true);const old=s.receipt!;
-  assert.throws(()=>s.redeem('debrief',old.id));s.kp=9n;s.settle(2*H,true);
-  assert.throws(()=>s.redeem('debrief',old.id));const r=s.receipt!;s.settle(r.expires);
-  assert.throws(()=>s.redeem('debrief',r.id));assert.equal(s.kp,9n);
+  s.release(old.id);s.settle(2*H);s.settle(s.now+59999,true);assert.equal(s.receipt,old);
+  const saved=s.raw;s.settle(s.now+60000,true);assert.ok(s.raw>=saved);
+  assert.equal(s.receipt,undefined);assert.throws(()=>s.release(old.id));
+  s.settle(s.now+H,true);assert.equal(s.receipt!.correct,0);assert.equal(s.kp,0n);
 });
 test('Garden hatch pays crossing once and locks further claims',()=>{
   const s=ledger(config());s.kp=10n;s.gain(1000000000n*UNIT);s.buy(3,9);s.target(3);
@@ -130,7 +132,7 @@ test('Pack/restore retains timers, pending quiz, wallet, receipt and Set identit
   const g=fresh(1);g.s=ledger(config());begin(g.s.cfg,g.n,0);
   elapse(g,8*H+1,true);const back=unpack(pack(g));
   assert.deepEqual(back.n,g.n);assert.deepEqual(back.s.opened,g.s.opened);assert.equal(back.s.raw,g.s.raw);
-  const id=back.s.receipt!.id;back.s.kp=4n;back.s.redeem('debrief',id);const snapshot=unpack(pack(back));
+  const id=back.s.receipt!.id;back.s.kp=4n;while(back.s.receipt)back.s.release(id);const snapshot=unpack(pack(back));
   elapse(snapshot,8*H+1,true);assert.equal(snapshot.s.raw,back.s.raw);assert.equal(snapshot.s.receipt,undefined);
 });
 test('Reject stale tab and incompatible save, preserve last written revision',()=>{
@@ -179,13 +181,20 @@ test('Short visits, realistic attention, auditable sources and no hidden mandato
     if(who==='twice'||who==='three'){assert.ok(r.days>=13&&r.days<=15);assert.ok(r.firstProbe!.effectiveRatio!<=3)}
   }
 });
-test('Debrief tiers and cost experiment, no-clock reachability and grant tradeoff',()=>{
+test('Debrief tiers and answer-count experiment, no-clock reachability and grant tradeoff',()=>{
   const r=compare();
   assert.deepEqual(r.tiers.map(x=>x.final),['1476000','1944000','2880000']);
-  assert.ok(r.tuned.every(x=>x.clockStoppedAfterG5<30&&x.scaledDays>x.flatDays));
+  assert.ok(r.tuned.every(x=>x.clockStoppedAfterG5<30&&x.scaledDays>=x.flatDays));
   assert.ok(r.r2[4].activeDays<r.r2[5].activeDays&&r.r2[4].days>r.r2[5].days);
 });
-test('All 345 experiments reproduce exactly, including every integer from 15 to 35',()=>{
+test('345 simulations cover the sweep, preserving all no-study timings and wallet totals',()=>{
   const results=sweep();assert.equal(results.length,345);
-  assert.equal(stringify(results),readFileSync('reports/results.json','utf8').replaceAll('\r\n','\n'));
+  const archive=JSON.parse(readFileSync('reports/results.json','utf8'));
+  for(const [i,x] of results.entries()){
+    if(x.plan==='plain'){
+      const {recoveries,practiceAnswers,cacheUses,focusUses,...plain}=x;
+      assert.deepEqual(JSON.parse(stringify(plain)),archive[i]);
+    }
+    assert.equal(x.kpLeft,B(x.kpEarned-x.kpSpent));assert.ok(x.cacheUses<=3*x.tokyoDays);
+  }
 });

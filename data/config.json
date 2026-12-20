@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "balanceVersion": "0.3.0",
+  "balanceVersion": "0.3.2",
   "title": "Kotoba Quest",
   "economy": {
     "startPD": 0,
@@ -24,7 +24,6 @@
     "newItemsPerDay": 6,
     "kpPerFirstTry": 1,
     "kpFullRound": 1,
-    "kpDailyLimit": 16,
     "dayBoundary": "Asia/Tokyo",
     "review": {
       "delayAfterSuccessSec": [
@@ -3863,7 +3862,7 @@
       "costKP": 3,
       "multiplier": 2,
       "durationSec": 300,
-      "cooldownSec": 600
+      "cooldownSec": 1200
     },
     "supplyDrop": {
       "costKP": 1,
@@ -3873,7 +3872,8 @@
     "dataCache": {
       "costKP": 2,
       "awardPD": 2,
-      "cooldownSec": 3600
+      "cooldownSec": 3600,
+      "dailyLimit": 3
     },
     "hatchAssist": {
       "costKP": 2,
@@ -3881,10 +3881,9 @@
       "maxUsesPerHatch": 1
     },
     "debrief": {
-      "costKP": 4,
       "minimumAwaySec": 60,
       "restoreSec": 7200,
-      "offerSec": 600
+      "answers": 4
     }
   },
   "bonusTiers": [
@@ -3895,7 +3894,7 @@
       "cachePD": 5,
       "hatchSec": 1200,
       "restoreSec": 14400,
-      "debriefKP": 8
+      "answers": 8
     },
     {
       "requires": "museum",
@@ -3904,7 +3903,7 @@
       "cachePD": 8,
       "hatchSec": 1800,
       "restoreSec": 28800,
-      "debriefKP": 16
+      "answers": 16
     }
   ],
   "mastery": {

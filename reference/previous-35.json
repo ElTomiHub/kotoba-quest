@@ -1,0 +1,137 @@
+[
+  {
+    "profile": "active",
+    "plan": "plain",
+    "finishSec": 732660,
+    "days": 8.4799,
+    "kpEarned": 0,
+    "cache": "0",
+    "quizMinPerDay": 0
+  },
+  {
+    "profile": "active",
+    "plan": "study",
+    "finishSec": 731850,
+    "days": 8.4705,
+    "kpEarned": 36,
+    "cache": "0",
+    "quizMinPerDay": 0.5313
+  },
+  {
+    "profile": "active",
+    "plan": "debrief",
+    "finishSec": 702150,
+    "days": 8.1267,
+    "kpEarned": 36,
+    "cache": "0",
+    "quizMinPerDay": 0.5537
+  },
+  {
+    "profile": "twice",
+    "plan": "plain",
+    "finishSec": 1296000,
+    "days": 15,
+    "kpEarned": 0,
+    "cache": "0",
+    "quizMinPerDay": 0
+  },
+  {
+    "profile": "twice",
+    "plan": "study",
+    "finishSec": 1252800,
+    "days": 14.5,
+    "kpEarned": 116,
+    "cache": "0",
+    "quizMinPerDay": 1
+  },
+  {
+    "profile": "twice",
+    "plan": "debrief",
+    "finishSec": 1080030,
+    "days": 12.5003,
+    "kpEarned": 104,
+    "cache": "0",
+    "quizMinPerDay": 1.04
+  },
+  {
+    "profile": "three",
+    "plan": "plain",
+    "finishSec": 1238400,
+    "days": 14.3333,
+    "kpEarned": 0,
+    "cache": "0",
+    "quizMinPerDay": 0
+  },
+  {
+    "profile": "three",
+    "plan": "study",
+    "finishSec": 1209600,
+    "days": 14,
+    "kpEarned": 168,
+    "cache": "0",
+    "quizMinPerDay": 1.5
+  },
+  {
+    "profile": "three",
+    "plan": "debrief",
+    "finishSec": 1008000,
+    "days": 11.6667,
+    "kpEarned": 140,
+    "cache": "0",
+    "quizMinPerDay": 1.5
+  },
+  {
+    "profile": "overnight",
+    "plan": "plain",
+    "finishSec": 1382400,
+    "days": 16,
+    "kpEarned": 0,
+    "cache": "0",
+    "quizMinPerDay": 0
+  },
+  {
+    "profile": "overnight",
+    "plan": "study",
+    "finishSec": 1382400,
+    "days": 16,
+    "kpEarned": 64,
+    "cache": "0",
+    "quizMinPerDay": 0.5
+  },
+  {
+    "profile": "overnight",
+    "plan": "debrief",
+    "finishSec": 1296000,
+    "days": 15,
+    "kpEarned": 60,
+    "cache": "0",
+    "quizMinPerDay": 0.5
+  },
+  {
+    "profile": "scroll",
+    "plan": "plain",
+    "finishSec": 1209600,
+    "days": 14,
+    "kpEarned": 0,
+    "cache": "0",
+    "quizMinPerDay": 0
+  },
+  {
+    "profile": "scroll",
+    "plan": "study",
+    "finishSec": 1155600,
+    "days": 13.375,
+    "kpEarned": 224,
+    "cache": "0",
+    "quizMinPerDay": 2.9907
+  },
+  {
+    "profile": "scroll",
+    "plan": "debrief",
+    "finishSec": 1047600,
+    "days": 12.125,
+    "kpEarned": 200,
+    "cache": "0",
+    "quizMinPerDay": 2.9691
+  }
+]

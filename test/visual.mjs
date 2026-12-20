@@ -28,20 +28,23 @@ function mature(count){
  g.partner=g.n.words[0].item;updateMastery(g);
 }
 mature(3);s.kp=8n;
+let spritePack;
 async function setup(width,height,theme,save=pack(g)){
  const ctx=await b.newContext({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce'});
  const p=await ctx.newPage();p.setDefaultTimeout(4000);p.on('pageerror',e=>errors.push(String(e)));
  await p.clock.setFixedTime(new Date(time));
- await p.addInitScript(val=>{
+ await p.addInitScript(([val,pack])=>{
+   if(pack)localStorage.setItem("kotoba.quest.bw.151",pack);
    let seed=79;Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
    if(!localStorage.getItem('kana.fieldwork.v3'))localStorage.setItem('kana.fieldwork.v3',val);
- },save);
+ },[save,spritePack]);
  await p.goto(base);await p.waitForSelector('main');return p;
 }
 const click=(p,key)=>p.locator('[data-act="'+key+'"]').first().click();
 const snap=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('kana.fieldwork.v3')));
 async function shot(p,file){
  await p.evaluate(()=>document.fonts.ready);
+ if(spritePack)await p.evaluate(async()=>Promise.all([...document.querySelectorAll('.mark img')].map(el=>{el.loading='eager';return el.decode()})));
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Overflow on '+file);
  assert.deepEqual(await p.evaluate(()=>Array.from(document.querySelectorAll('button,summary')).filter(el=>{
    const {width,height}=el.getBoundingClientRect();return width&&height&&(width<43.99||height<43.99)
@@ -51,6 +54,19 @@ async function shot(p,file){
  await p.screenshot({path:resolve(out,file+'.png'),animations:'disabled'});
 }
 try{
+ if(process.argv[3]){
+   const src=await setup(390,844,'light');
+   await click(src,'settings');await src.setInputFiles('#spritePack',process.argv[3]);
+   await src.getByText('Local pack · 151 sprites').waitFor({timeout:15000});
+   spritePack=await src.evaluate(()=>localStorage.getItem('kotoba.quest.bw.151'));
+   assert.equal(Object.keys(JSON.parse(spritePack)).length,151);
+   await click(src,'more');assert.equal((await snap(src)).n.newLimit,7);
+   await src.evaluate(async()=>{await navigator.serviceWorker.ready});await src.context().setOffline(true);
+   await src.reload();await src.waitForSelector('.partner img');
+   assert.ok(await src.locator('.partner img').evaluate(async el=>{await el.decode();return el.naturalWidth>0}));
+   await click(src,'settings');assert.equal(await src.innerText('#nameLimit'),'7');await shot(src,'Settings');
+   await src.context().close();
+ }
  for(const width of [390,1280])for(const theme of ['light','dark']){
    const p=await setup(width,width===390?844:900,theme);
    await shot(p,'Station-'+width+'-'+theme);
@@ -103,7 +119,14 @@ try{
  await newcomer.locator('summary').first().click();await shot(newcomer,'Preview-origin');
  await newcomer.context().close();
  const back=await setup(390,844,'dark',pack({...g,stamp:time-28800000}));
- await shot(back,'Return');await click(back,'viewOffer');await shot(back,'Offers');await back.context().close();
+ await shot(back,'Return');await click(back,'viewOffer');await shot(back,'Offers');
+ await click(back,'debrief');const card=(await snap(back)).n.pending.questions[0];
+ const name=vocab.find(v=>v.id===card.id);
+ if(card.mode==='kanaToRomaji'){await back.fill('#reading',name.romaji);await back.press('#reading','Enter')}
+ else await click(back,'answer-'+card.choices.indexOf(answer(name,card.mode)));
+ assert.equal((await snap(back)).s.receipt.correct,1);await shot(back,'Debrief-answer');
+ await click(back,'tab-0');await shot(back,'Recovery');
+ await back.context().close();
  mature(42);
  const p=await setup(390,844,'light');await click(p,'tab-1');
  const examples=[],session=[];let previous='';

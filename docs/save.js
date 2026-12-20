@@ -1,5 +1,5 @@
 import {Station,config,requireOk,sites,sum,B,UNIT} from './engine.js';
-import {notebook,refresh,items,answer,             } from './study.js';
+import {notebook,refresh,pauseDebrief,items,answer,             } from './study.js';
 import {achievements} from './progression.js';
 export const KEY='kana.fieldwork.v3';
                                                                                                                   
@@ -36,6 +36,8 @@ function hydrate(x     )     {
   check(int(s.meta.studyBps,c.mastery.fullDexBps)&&s.meta.grantBps===0&&s.meta.solarBps===0&&s.meta.discountBps===0);
   const station=new Station(c,s.meta);
   const allowed=Object.keys(station).filter(k=>!['cfg','prices','ind','events'].includes(k));
+  if(!Object.hasOwn(s,'cacheDay')&&!Object.hasOwn(s,'cacheUses')){s.cacheDay=-1;s.cacheUses=0}
+  check(int(s.cacheDay,Number.MAX_SAFE_INTEGER,-1)&&int(s.cacheUses,c.bonuses.dataCache.dailyLimit)&&(s.cacheDay>=0||!s.cacheUses));
   keys(s,allowed);
   check(allowed.every(k=>k==='receipt'||Object.hasOwn(s,k)));
   check([s.raw,s.lifetime,s.spent,s.pd,s.kp,s.pdSpent].every(money));
@@ -54,13 +56,18 @@ function hydrate(x     )     {
   check(int(s.garden,4,-1)&&(s.garden===-1||s.opened.has('garden')&&s.managed[s.garden]));
   if(s.receipt!==undefined){
     const r=s.receipt;
-    check(r&&int(r.id,s.now)&&int(r.expires)&&r.expires===r.id+c.bonuses.debrief.offerSec*1000&&
-      money(r.amount)&&int(r.coveredMs,r.tierSec*1000)&&int(r.restoredMs,r.coveredMs)&&
-      [[7200,4],[14400,8],[28800,16]].some(([t,k])=>t===r.tierSec&&k===r.costKP));
+    const legacy=r                                               ;
+    const matching=[c.bonuses.debrief,...c.bonusTiers].find(t=>t.restoreSec===r?.tierSec);
+    check(r&&matching&&int(r.id,s.now)&&money(r.amount)&&r.amount>0n&&int(r.coveredMs,r.tierSec*1000)&&int(r.restoredMs,r.coveredMs));
+    if(legacy.expires!==undefined){
+      check(legacy.expires===r.id+600000&&legacy.costKP===matching .answers&&!Object.hasOwn(r,'correct'));
+      if(legacy.expires<=s.now)delete s.receipt;
+      else {r.required=matching .answers;r.correct=0;delete legacy.expires;delete legacy.costKP}
+    }else check(r.required===matching .answers&&int(r.correct,r.required-1));
   }
   if(x.recent!==undefined)check(x.recent&&money(x.recent.rp)&&money(x.recent.pd)&&int(x.recent.duration));
   const all=items(c,region),ids=new Set(all.map(v=>v.id));
-  check(int(n.day,100000000,-1)&&int(n.earned,q.kpDailyLimit)&&int(n.introduced,q.newItemsPerDay)&&Array.isArray(n.words));
+  check(int(n.day,100000000,-1)&&int(n.earned)&&int(n.introduced,20)&&(n.newLimit===undefined||int(n.newLimit,20,3))&&Array.isArray(n.words));
   check(n.words.length<=ids.size&&new Set(n.words.map(w=>w.item)).size===n.words.length);
   for(const w of n.words){
     check(w.course===q.activeCourse&&ids.has(w.item)&&int(w.rank,3)&&int(w.stage,q.review.delayAfterSuccessSec.length)&&
@@ -72,9 +79,13 @@ function hydrate(x     )     {
     const r=n.pending;
     check(r&&typeof r.practice==='boolean'&&typeof r.preview==='boolean'&&int(r.paid,4)&&Array.isArray(r.questions)&&
       int(r.questions.length,q.roundSize,1)&&int(r.at,r.questions.length-1)&&new Set(r.questions.map(p=>p.id)).size===r.questions.length);
+    check(r.rewarded===undefined||r.rewarded===true&&r.practice);
+    check(r.debrief===undefined||r.debrief===s.receipt?.id&&(!r.practice||r.rewarded));
     for(const [j,p] of r.questions.entries()){
+      check(p.released===undefined||money(p.released)&&p.result!==undefined);
+      check(p.variant===undefined||typeof p.variant==='string');
       check(ids.has(p.id)&&['kanaToName','nameToKana','kanaToRomaji'].includes(p.mode)&&Array.isArray(p.choices)&&
-        (r.practice||n.words.some(w=>w.item===p.id)));
+        (r.practice&&!r.rewarded||n.words.some(w=>w.item===p.id)));
       check((p.result===undefined?j>=r.at:typeof p.result==='boolean'&&j<=r.at));
       if(p.mode==='kanaToRomaji')check(!p.choices.length);
       else {
@@ -97,7 +108,7 @@ export function inspectSave(raw       )     {
   try{value=decode(raw.trim())}catch{throw Error('Paste the complete backup text. Nothing was replaced.')}
   if(value?.format==='kana-fieldwork'){
     requireOk(value.backupVersion===BACKUP_VERSION,'Unsupported backup version. Expected version 1.');
-    requireOk(value.balanceVersion===config().balanceVersion,'Incompatible economy version.');
+    requireOk(value.balanceVersion===config().balanceVersion||value.balanceVersion==='0.3.0','Incompatible economy version.');
     value=value.game;
   }else requireOk(value?.version===3&&value.s&&value.n,'Unrecognized backup or save version.');
   const g=hydrate(value),s=g.s;
@@ -124,6 +135,7 @@ export function elapse(g     ,wallMs       ,away=false){
   if(wallMs<=g.stamp)return;
   const s=g.s,dt=wallMs-g.stamp,before=s.lifetime,pd=s.pd;
   s.settle(s.now+dt,away);g.stamp=wallMs;
+  if(g.n.pending?.debrief!==s.receipt?.id)pauseDebrief(g.n);
   refresh(g.n,Math.floor(g.stamp/1000));
   if(away&&dt>=60000)g.recent={rp:s.lifetime-before,pd:s.pd-pd,duration:dt};
 }

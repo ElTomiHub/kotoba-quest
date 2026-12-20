@@ -587,7 +587,6 @@
         "newItemsPerDay",
         "kpPerFirstTry",
         "kpFullRound",
-        "kpDailyLimit",
         "dayBoundary",
         "review",
         "courses"
@@ -603,16 +602,15 @@
           "$ref": "#/$defs/positiveInt"
         },
         "newItemsPerDay": {
-          "$ref": "#/$defs/positiveInt"
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 20
         },
         "kpPerFirstTry": {
           "$ref": "#/$defs/positiveInt"
         },
         "kpFullRound": {
           "$ref": "#/$defs/nonnegativeInt"
-        },
-        "kpDailyLimit": {
-          "$ref": "#/$defs/positiveInt"
         },
         "dayBoundary": {
           "$ref": "#/$defs/text"
@@ -833,7 +831,8 @@
           "required": [
             "costKP",
             "awardPD",
-            "cooldownSec"
+            "cooldownSec",
+            "dailyLimit"
           ],
           "properties": {
             "costKP": {
@@ -843,6 +842,9 @@
               "$ref": "#/$defs/positiveInt"
             },
             "cooldownSec": {
+              "$ref": "#/$defs/positiveInt"
+            },
+            "dailyLimit": {
               "$ref": "#/$defs/positiveInt"
             }
           }
@@ -870,25 +872,21 @@
         "debrief": {
           "type": "object",
           "properties": {
-            "costKP": {
-              "$ref": "#/$defs/positiveInt"
-            },
             "minimumAwaySec": {
               "$ref": "#/$defs/positiveInt"
             },
             "restoreSec": {
               "$ref": "#/$defs/positiveInt"
             },
-            "offerSec": {
+            "answers": {
               "$ref": "#/$defs/positiveInt"
             }
           },
           "additionalProperties": false,
           "required": [
-            "costKP",
             "minimumAwaySec",
             "restoreSec",
-            "offerSec"
+            "answers"
           ]
         }
       }
@@ -902,8 +900,8 @@
         "supplySec",
         "cachePD",
         "hatchSec",
-        "debriefKP",
-        "restoreSec"
+        "restoreSec",
+        "answers"
       ],
       "properties": {
         "requires": {
@@ -921,10 +919,10 @@
         "hatchSec": {
           "$ref": "#/$defs/positiveInt"
         },
-        "debriefKP": {
+        "restoreSec": {
           "$ref": "#/$defs/positiveInt"
         },
-        "restoreSec": {
+        "answers": {
           "$ref": "#/$defs/positiveInt"
         }
       }

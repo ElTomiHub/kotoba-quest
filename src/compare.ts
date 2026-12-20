@@ -10,7 +10,7 @@ import r3 from '../examples/region-3.json' with {type:'json'};
 export function compare(){
   const c=config();validate(c);
   const tuned=(['twice','three','scroll'] as Profile[]).map(profile=>{
-    const flat=config();flat.bonusTiers.forEach(t=>t.debriefKP=4);
+    const flat=config();flat.bonusTiers.forEach(t=>t.answers=4);
     return {profile,scaledDays:run(c,profile,'debrief').days,flatDays:run(flat,profile,'debrief').days,
       clockStoppedAfterG5:run(config(),profile,'plain',{noClock:true}).days,
       afterForcedLedgerDays:run(c,profile,'plain',{fromLedger:true}).days,
@@ -24,8 +24,8 @@ export function compare(){
     if(i>=2){s.ind.museum.autoRPPerSec=0;s.opened.add('museum')}
     const before=s.raw;s.settle(28800000,true);
     const receipt=s.receipt!,base=s.raw-before;
-    s.kp=B(receipt.costKP);s.redeem('debrief',receipt.id);
-    return {tier:['station','lab','museum'][i],rate:100,hours:receipt.tierSec/3600,cost:receipt.costKP,
+    while(s.receipt)s.release(receipt.id);
+    return {tier:['station','lab','museum'][i],rate:100,hours:receipt.tierSec/3600,answers:receipt.required,
       base:fmtRP(base),extra:fmtRP(receipt.amount),final:fmtRP(s.raw-before)};
   });
   const extended=config();extended.regions.push(structuredClone(r3));validate(extended);
@@ -47,5 +47,5 @@ export function compare(){
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const report=compare();console.log(stringify(report));
-  if(process.argv.includes('--write')){mkdirSync('reports',{recursive:true});writeFileSync('reports/compare.json',stringify(report))}
+  if(process.argv.includes('--write')){mkdirSync('reports/current',{recursive:true});writeFileSync('reports/current/compare.json',stringify(report))}
 }

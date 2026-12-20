@@ -81,15 +81,26 @@ try{
   await click('tab-1');await click('panel-offers');
   assert.equal(a.raw.int,'10275000000000000');
   assert.equal(a.receipt.amount.int,'4485000000000000');
-  await click('debrief');
-  const after=await snap();assert.equal(after.s.kp.int,'0');assert.equal(after.s.raw.int,'14760000000000000');
+  await click('debrief');await correct();
+  const first=await snap();assert.equal(first.s.receipt.correct,1);
+  assert.equal(first.s.kp.int,'4');assert.equal(first.s.raw.int,'11396250000000000');
+  await click('pause');await click('tab-0');await p.reload();await p.waitForSelector('main');
+  assert.equal((await snap()).s.receipt.correct,1);
+  await click('tab-1');await click('continue');
+  // Dismissed chips stay hidden. A paused scheduled round is resumable.
+  await click('panel-offers');await click('debrief');
+  for(let j=0;j<3;j++){
+    if((await snap()).n.pending.preview)await click('continue');
+    await correct();await click('continue');
+  }
+  const after=await snap();assert.equal(after.s.kp.int,'4');assert.equal(after.s.raw.int,'14760000000000000');
   await p.reload();await p.waitForSelector('main');
   assert.equal((await snap()).s.raw.int,after.s.raw.int);assert.equal(await el('debrief').count(),0);
   for(const width of [320,390,768,1280]){
     await p.setViewportSize({width,height:840});
     for(let i=0;i<4;i++){await click('tab-'+i);await fit()}
   }
-  await click('tab-1');await click('begin');await correct();await click('continue');
+  await click('tab-1');await click('begin');if((await snap()).n.pending.preview)await click('continue');await correct();await click('continue');
   assert.ok((await snap()).n.pending.questions[0].variant);
   await click('backup');await click('copy');
   const saved=await p.evaluate(()=>window.testClipboard);
