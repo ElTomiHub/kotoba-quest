@@ -79,13 +79,17 @@ try{
    }
    await p.context().close();
  }
- // The return message must allow typing underneath and never steal focus.
+ // The return message must allow a choice underneath and never steal focus.
  const off=await setup(390,844,'light',pack(fresh(time-60000)));
  assert.equal(await off.locator('.arrival').count(),1);
  await click(off,'tab-1');await click(off,'panel-practice');await click(off,'practice-2');
- await off.fill('#reading','fu');assert.equal(await off.locator('.arrival').count(),1);
+ assert.equal(await off.locator('.content input,.content textarea').count(),0);
+ assert.equal(await off.locator('[data-act^="answer-"]').count(),4);
+ assert.equal(await off.locator('.arrival').count(),1);
+ await click(off,'answer-0');assert.equal(await off.locator('.result').count(),1);
+ await off.locator('[data-act="continue"]').focus();
  await off.waitForSelector('.arrival',{state:'detached',timeout:6500});
- assert.equal(await off.inputValue('#reading'),'fu');assert.ok(await off.locator('#reading:focus').count());
+ assert.ok(await off.locator('[data-act="continue"]:focus').count());
  await click(off,'settings');await click(off,'toggleWelcome');await click(off,'close');
  await off.goto(base+'manifest.webmanifest');
  await off.clock.setFixedTime(new Date(time+61000));await off.goto(base);await off.waitForSelector('main');
@@ -122,8 +126,8 @@ try{
  await shot(back,'Return');await click(back,'viewOffer');await shot(back,'Offers');
  await click(back,'debrief');const card=(await snap(back)).n.pending.questions[0];
  const name=vocab.find(v=>v.id===card.id);
- if(card.mode==='kanaToRomaji'){await back.fill('#reading',name.romaji);await back.press('#reading','Enter')}
- else await click(back,'answer-'+card.choices.indexOf(answer(name,card.mode)));
+ assert.equal(await back.locator('.content input,.content textarea').count(),0);
+ await click(back,'answer-'+card.choices.indexOf(answer(name,card.mode)));
  assert.equal((await snap(back)).s.receipt.correct,1);await shot(back,'Debrief-answer');
  await click(back,'tab-0');await shot(back,'Recovery');
  await back.context().close();
@@ -141,8 +145,9 @@ try{
      const file='Quiz-'+String(j+1).padStart(2,'0')+'-'+variant;await shot(p,file);
      examples.push({...entry,file});
    }
-   if(q.mode==='kanaToRomaji'){await p.fill('#reading',item.romaji);await p.press('#reading','Enter')}
-   else await click(p,'answer-'+q.choices.indexOf(answer(item,q.mode)));
+   assert.equal(await p.locator('.content input,.content textarea').count(),0);
+   assert.equal(await p.locator('[data-act^="answer-"]').count(),4);
+   await click(p,'answer-'+q.choices.indexOf(answer(item,q.mode)));
    assert.match(await p.innerText('.result'),/✓ Correct/);
    if(j===0){await p.locator('summary').first().click();await shot(p,'Feedback')}
    await click(p,'continue');

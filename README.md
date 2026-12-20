@@ -2,7 +2,7 @@
 
 **[Play Kotoba Quest](https://eltomihub.github.io/kotoba-quest/)** · v0.3.2
 
-Learn katakana in short study rounds as your research station grows. Read Japanese names, match them to English, then type the sounds in romaji. Check in twice a day or play at your own pace.
+Learn katakana in short study rounds as your research station grows. Read Japanese names, match them to English, then tap the matching romaji reading. All quiz answers are multiple choice, including practice and Debrief. Check in twice a day or play at your own pace.
 
 Progress lives in your browser. To bring a save from Kana Fieldwork v0.3.1, use **Save → Copy save to clipboard** there, then **Save → Restore a backup** here. Existing version-3 saves are upgraded in place.
 
@@ -46,7 +46,7 @@ Hire times are a device preference per save and region. They survive closing and
 
 After a minute away, tap the five-second welcome message to expand it, or turn it off in Settings. Dismissing a Debrief chip only hides that receipt. Find it under **Study → Offers** until the next absence of at least 60 seconds. Start a Debrief for RP, or study normally for KP. A clean Debrief answer pays one share immediately. Stop at any point. A partial recovery survives shorter trips. The next qualifying break replaces the remaining pool. The palette follows the system theme.
 
-Scheduled reviews favor directions without a clean win and avoid repeating the last layout. Image-only prompts require stage 3. Seven layouts mix English, kana, typing and Pokémon sprites. The course has 150 attributed origin notes. Expand **Name origin** in a preview or after an answer. **Dex → Word bank** gathers parts from names you have seen. **Study → Practice → Word parts** is unscored in both directions. See [attribution and reuse](ATTRIBUTION.md).
+Scheduled reviews favor directions without a clean win and avoid repeating the last layout. Image-only prompts require stage 3. Seven layouts mix English, kana, romaji and Pokémon sprites. The course has 150 attributed origin notes. Expand **Name origin** in a preview or after an answer. **Dex → Word bank** gathers parts from names you have seen. **Study → Practice → Word parts** is unscored in both directions. See [attribution and reuse](ATTRIBUTION.md).
 
 **Settings → New names per day** accepts 3–20, initially 6. Once due reviews and today's introductions are done, a **Practice round** button offers unlimited KP rounds on seen names, with extra weight on weaker ones. Practice can shorten the next wait on a miss. It never raises stage or mastery. The three direction-specific drills and Word parts remain unscored. The KP counter records today's earnings with no cap.
 
@@ -77,7 +77,7 @@ node test/browser.mjs
 node test/visual.mjs ../kotoba-captures
 ```
 
-The visual test uses a disposable browser profile, a seeded quiz session, a fixed clock and synthetic saves. It checks phone and desktop layouts in both themes, minimum target sizes, toast behavior while typing, manual and managed cycles, and exports screenshots and session.json. The cycle tests compare summed visible RP labels with the actual per-row wallet delta over eight cycles, allowing half a thousandth of an RP per label.
+The visual test uses a disposable browser profile, a seeded quiz session, a fixed clock and synthetic saves. It checks phone and desktop layouts in both themes, minimum target sizes, answer selection while the return message is visible, manual and managed cycles, and exports screenshots and session.json. The cycle tests compare summed visible RP labels with the actual per-row wallet delta over eight cycles, allowing half a thousandth of an RP per label.
 
 For an optional full historical parameter sweep, run **node src/simulate.ts --write** and **node src/compare.ts --write**. These write to **reports/current/**. To exercise the ZIP reader and offline images, give **test/visual.mjs** the original ZIP path as its second argument after the capture directory.
 

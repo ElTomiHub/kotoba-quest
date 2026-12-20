@@ -1,10 +1,10 @@
-import {begin,items,answer,                                             } from './study.js';
+import {begin,items,answer,readingShuffle,                                             } from './study.js';
 import {                      } from './engine.js';
 
 export const variants                      ={
   kanaToName:['name','chooseMark'],
   nameToKana:['english','mark','both'],
-  kanaToRomaji:['type','recall']
+  kanaToRomaji:['reading','recall']
 };
 const modes=Object.keys(variants)          ;
                     
@@ -36,6 +36,7 @@ export function candidates(item     ,all       ,count       ,rand    =Math.rando
 // The queue, preview, daily limits and timing all come from begin. Only the
 // prompt for each already selected item changes. Keep the simulator reproducible.
 export function openRound(c       ,n         ,sec       ,region       ,previous       ,practice      ,rand    =Math.random,extra                  ){
+  if(previous==='type')previous='reading'; // Last layout saved before tap-only reading.
   const existing=n.pending;
   const r=begin(c,n,sec,region,practice,rand,extra);if(!r||r===existing)return r;
   const all=items(c,region),course=c.quiz.courses.find(x=>x.id===c.quiz.activeCourse) ;
@@ -44,14 +45,15 @@ export function openRound(c       ,n         ,sec       ,region       ,previous 
     const stage=w?.stage??0;
     const eligible=(m     )=>variants[m].filter(v=>v!==previous&&(stage>=3||!['mark','recall'].includes(v)));
     const pool=(practice?[practice]:modes).filter(m=>eligible(m).length);
-    // An early, fixed typing drill alternates full and spaced kana.
+    // An early, fixed reading drill alternates full and spaced kana.
     const weighted=pool.flatMap(m=>Array      (w?.wins.includes(course.rotation.indexOf(m))?1:9).fill(m));
     const mode=weighted.length?choice(weighted,rand):'kanaToRomaji';
     const available=eligible(mode);
     previous=available.length?choice(available,rand):'spaced';
     p.variant=previous;p.mode=mode;
     const item=all.find(x=>x.id===p.id) ;
-    p.choices=mode==='kanaToRomaji'?[]:candidates(item,all,c.quiz.choiceCount,rand).map(x=>answer(x,mode));
+    const order=mode==='kanaToRomaji'?readingShuffle(p.id,sec):rand;
+    p.choices=candidates(item,all,c.quiz.choiceCount,order).map(x=>answer(x,mode));
   }
   return r;
 }

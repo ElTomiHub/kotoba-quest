@@ -1,5 +1,6 @@
 import {Station,config,requireOk,sites,sum,B,UNIT} from './engine.ts';
-import {notebook,refresh,pauseDebrief,items,answer,type Notebook} from './study.ts';
+import {candidates} from './presentation.ts';
+import {readingShuffle,notebook,refresh,pauseDebrief,items,answer,type Notebook} from './study.ts';
 import {achievements} from './progression.ts';
 export const KEY='kana.fieldwork.v3';
 export type Game={s:Station,n:Notebook,stamp:number,created:number,version:number,revision:number,partner?:string,
@@ -87,12 +88,16 @@ function hydrate(x:Game):Game{
       check(ids.has(p.id)&&['kanaToName','nameToKana','kanaToRomaji'].includes(p.mode)&&Array.isArray(p.choices)&&
         (r.practice&&!r.rewarded||n.words.some(w=>w.item===p.id)));
       check((p.result===undefined?j>=r.at:typeof p.result==='boolean'&&j<=r.at));
-      if(p.mode==='kanaToRomaji')check(!p.choices.length);
-      else {
-        const valid=all.map(v=>answer(v,p.mode));
-        check(p.choices.length===q.choiceCount&&new Set(p.choices).size===q.choiceCount&&
-          p.choices.every(v=>valid.includes(v))&&p.choices.includes(answer(all.find(v=>v.id===p.id)!,p.mode)));
+      const target=all.find(v=>v.id===p.id)!;
+      // Older backups used an empty option list for keyboard questions.
+      if(p.mode==='kanaToRomaji'&&!p.choices.length){
+        const order=readingShuffle(p.id,x.stamp/1000);
+        p.choices=candidates(target,all,q.choiceCount,order).map(v=>v.romaji);
+        if(p.variant==='type')p.variant='reading';
       }
+      const valid=all.map(v=>answer(v,p.mode));
+      check(p.choices.length===q.choiceCount&&new Set(p.choices).size===q.choiceCount&&
+        p.choices.every(v=>valid.includes(v))&&p.choices.includes(answer(target,p.mode)));
     }
   }
   x.s=Object.assign(station,s);return x;

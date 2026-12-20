@@ -28,9 +28,7 @@ test('Random delivery keeps the legacy due queue, answer timers, clean direction
      const v=layout(p,w.stage);assert.notEqual(v,last);last=v;layouts.add(v);
      assert.ok(w.stage>=3||!['mark','recall'].includes(v));
      const item=all.find(x=>x.id===p.id)!;
-     if(p.mode!=='kanaToRomaji'){
-       assert.equal(new Set(p.choices).size,4);assert.ok(p.choices.includes(answer(item,p.mode)));
-     }
+     assert.equal(new Set(p.choices).size,4);assert.ok(p.choices.includes(answer(item,p.mode)));
      submit(c,n,at,answer(item,p.mode));assert.throws(()=>submit(c,n,at,'x'));
      assert.ok(w.wins.includes(c.quiz.courses[0].rotation.indexOf(p.mode)));
      assert.equal(w.due,at+c.quiz.review.delayAfterSuccessSec[w.stage-1]);advance(n);
@@ -53,7 +51,7 @@ test('Seen prompts prefer untested skills, never expose a lone visual below stag
  }
  assert.ok(third>65);
 });
-test('Spelling variants for ニドラン♂ work for scheduled typing, without accepting female endings',()=>{
+test('Spelling variants for ニドラン♂ remain valid for older clients, without accepting female endings',()=>{
  for(const value of ["nidoran'osu","nidoran’osu","nidoranosu",'nidoranmesu']){
    const n=notebook(),w=preview('jpNames','dex0032',0);w.mode=2;n.words=[w];n.introduced=6;n.day=0;
    const r=begin(c,n,0,1)!;
@@ -74,4 +72,29 @@ test('Practice parts use seen names and run both ways without touching the game'
 });
 test('Anonymous field marks carry neither the reading nor the answer',()=>{
  for(const i of all){const html=mark(i,'art',true);assert.ok(!html.includes(i.kana)&&!html.includes(i.meaning))}
+});
+test('Legacy reading questions reopen with four stable options, preserving answers and Debrief progress',()=>{
+ const g=fresh(12345);
+ g.s.buy(0);g.s.gain(15000000000000n);g.s.hire(0);g.s.settle(3600000,true);
+ const r=openRound(c,g.n,3600,0,'',undefined,seed(4),g.s.receipt)!;
+ advance(g.n);
+ for(const [i,p] of r.questions.entries()){
+   p.mode='kanaToRomaji';p.variant=['type','spaced','recall'][i];p.choices=[];
+ }
+ const first=r.questions[0];
+ assert.equal(submit(c,g.n,3600,all.find(i=>i.id===first.id)!.romaji,false,g.s),0);
+ advance(g.n);
+ const old=pack(g),loaded=unpack(old),pending=loaded.n.pending!;
+ assert.equal(pending.at,1);assert.equal(pending.questions[0].result,true);
+ assert.deepEqual(loaded.s.receipt,g.s.receipt);assert.equal(loaded.s.receipt?.correct,1);
+ assert.equal(loaded.s.raw,g.s.raw);assert.deepEqual(loaded.n.words,g.n.words);
+ for(const p of pending.questions){
+   assert.equal(new Set(p.choices).size,4);
+   assert.ok(p.choices.includes(all.find(i=>i.id===p.id)!.romaji));
+   assert.notEqual(layout(p,4),'type');
+ }
+ assert.deepEqual(unpack(pack(loaded)).n.pending,pending);
+ assert.deepEqual(unpack(old).n.pending,pending);
+ pending.questions[1].choices[0]='<b>invalid</b>';
+ assert.throws(()=>unpack(pack(loaded)));
 });

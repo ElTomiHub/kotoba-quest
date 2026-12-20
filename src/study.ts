@@ -52,6 +52,13 @@ const shuffle=<T>(xs:T[],rand:()=>number)=>{for(let i=xs.length-1;i>0;i--){
   const j=Math.floor(rand()*(i+1));[xs[i],xs[j]]=[xs[j],xs[i]];
 }return xs};
 export const answer=(i:Item,m:Mode)=>m==='kanaToName'?i.meaning:m==='nameToKana'?i.kana:i.romaji;
+// Reading buttons have their own shuffle so drawing the extra choices never
+// changes the sequence of scheduled directions or the seeded balance replay.
+export function readingShuffle(id:string,sec:number){
+  let seed=Math.floor(sec)>>>0;
+  for(const ch of id)seed=(Math.imul(seed,31)+ch.charCodeAt(0))>>>0;
+  return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+}
 export function begin(c:Config,n:Notebook,sec:number,region=0,practice?:Mode,rand=Math.random,extra?:'practice'|Offer){
   refresh(n,sec);
   const offer=typeof extra==='object'?extra:undefined;
@@ -75,7 +82,8 @@ export function begin(c:Config,n:Notebook,sec:number,region=0,practice?:Mode,ran
     const i=all.find(x=>x.id===w.item)!,mode=practice??course.rotation[w.mode] as Mode;
     const distractors=shuffle(all.filter(x=>x.id!==w.item),rand).sort((a,b)=>
       Math.abs(a.kana.length-i.kana.length)-Math.abs(b.kana.length-i.kana.length));
-    const choices=mode==='kanaToRomaji'?[]:shuffle([i,...distractors.slice(0,q.choiceCount-1)].map(x=>answer(x,mode)),rand);
+    const order=mode==='kanaToRomaji'?readingShuffle(i.id,sec):rand;
+    const choices=shuffle([i,...distractors.slice(0,q.choiceCount-1)].map(x=>answer(x,mode)),order);
     return {id:w.item,mode,choices};
   });
   n.pending={questions,at:0,paid:0,practice:!!practice||earnedPractice,preview:introduced,...(earnedPractice?{rewarded:true}:{}),...(offer?{debrief:offer.id}:{})};

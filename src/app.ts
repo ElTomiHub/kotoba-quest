@@ -14,7 +14,7 @@ const paths:Record<string,string>={
  save:'M5 3h11l4 4v14H4V3h1M8 3v6h8V3M8 21v-8h8v8',
  info:'M21 12a9 9 0 11-18 0 9 9 0 0118 0M12 11v5M12 8v.4',
  settings:'M4 7h9m4 0h3M4 17h3m4 0h9M17 7a2 2 0 11-4 0 2 2 0 014 0M11 17a2 2 0 11-4 0 2 2 0 014 0',
- edit:'M4 17L17 4l3 3-13 13H4ZM14 7l3 3',
+ reading:'M4 6h16M4 12h16M4 18h8m3 0 2 2 4-5',
  station:'M3 20h18M5 20V10l7-6 7 6v10M2 12l10-9 10 9M10 20v-6h4v6',
  study:'M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14',
  dex:'M4 5a2 2 0 012-2h14v18H6a2 2 0 01-2-2zM8 3v18M11 15c6 0 6-4 6-7-4 0-7 2-6 7z',
@@ -47,7 +47,7 @@ const delay=(sec:number)=>sec>=86400?Math.ceil(sec/86400)+'d':sec>=3600?Math.cei
 const btn=(key:string,label:string,disabled=false,classes='')=>'<button type="button" data-act="'+key+'" class="'+classes+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
 const bar=(n:number,d:number)=>'<progress value="'+Math.min(n,d)+'" max="'+d+'"></progress>';
 const tabs=['Station','Study','Dex','Atlas'],modes:Mode[]=['kanaToName','nameToKana','kanaToRomaji'];
-const modeLabels=['Kana → English','English → Kana','Kana → Romaji'];
+const modeLabels=['Kana → English','English → Kana','Choose the romaji'];
 let tab=0,qty=1,overlay='',ledgerIndex=0,tipTimer=0,blocked='',selected='',savedAt=0,bg=document.hidden;
 let g:Game;
 try{const raw=localStorage.getItem(KEY);g=raw?unpack(raw):fresh();elapse(g,Date.now(),true);updateMastery(g)}
@@ -172,7 +172,7 @@ function session(){
   const r=n.pending!;
   if(r.preview)return recoveryHeader()+'<div class="section"><h2>Meet the names</h2><small>'+r.questions.length+' names</small></div>'+
     r.questions.map(q=>vocabulary(byId(q.id))).join('')+'<div class="actionDock">'+btn('continue','Ready to review '+icon('next'),false,'wide')+(s.receipt&&!r.debrief?btn('panel-offers','Debrief available',false,'textbtn'):'')+'</div>';
-  const q=r.questions[r.at],item=byId(q.id),variant=layout(q,word(q.id)?.stage??0),typing=q.mode==='kanaToRomaji';
+  const q=r.questions[r.at],item=byId(q.id),variant=layout(q,word(q.id)?.stage??0);
   const recovering=!!r.debrief||q.released!==undefined;
   const title=recoveryHeader()+'<div class="section"><h2>'+(recovering?'Debrief':r.practice?'Practice':'Review')+'</h2><small>'+(r.at+1)+' / '+r.questions.length+(recovering||r.practice&&!r.rewarded?'':' · +'+r.paid+' KP')+'</small></div>'+bar(r.at+1,r.questions.length);
   const leave=r.practice&&!recovering?btn('leave','Leave practice',false,'textbtn'):s.receipt&&!recovering?btn('panel-offers','Debrief available',false,'textbtn'):'';
@@ -181,15 +181,13 @@ function session(){
     '<div class="actionDock">'+btn('continue',r.debrief?'Continue Debrief':r.at+1===r.questions.length?'Finish round':'Next name',false,'wide')+leave+'</div>';
   const prompt=variant==='mark'||variant==='recall'?mark(item,'art',true):variant==='both'?mark(item,'art',true)+'<h1>'+item.meaning+'</h1>':
     variant==='english'?'<h1>'+item.meaning+'</h1>':'<h1 lang="ja" class="'+(variant==='spaced'?'spaced':'')+'">'+item.kana+'</h1>';
-  const cue=variant==='chooseMark'?'Choose the Pokémon':typing?'Type the Japanese reading in romaji':q.mode==='nameToKana'?'Choose the kana':'Choose the English name';
+  const cue=variant==='chooseMark'?'Choose the Pokémon':q.mode==='kanaToRomaji'?'Choose the romaji reading':q.mode==='nameToKana'?'Choose the kana':'Choose the English name';
   return title+'<article class="lesson question" data-variant="'+variant+'"><p>'+cue+'</p>'+prompt+'</article>'+
-    (typing?'<form id="typing"><input id="reading" aria-label="Romaji reading" autocomplete="off" placeholder="Your reading" spellcheck="false" autocapitalize="off">'+
-    '<p>Double long vowels, such as aa for ā.</p><button class="wide">Check reading</button></form>':
     '<div class="choices '+(q.mode==='nameToKana'?'japanese':'')+'">'+q.choices.map((x,j)=>{
       const opt=vocab.find(i=>answer(i,q.mode)===x)!;
       const label=variant==='chooseMark'?mark(opt,'art',true):q.mode==='nameToKana'?'<span lang="ja">'+x+'</span>':x;
       return btn('answer-'+j,label,false,'option')
-    }).join('')+'</div>')+btn('hint','Show answer',false,'textbtn')+leave;
+    }).join('')+'</div>'+btn('hint','Show answer',false,'textbtn')+leave;
 }
 function study(){
   if(panel==='review'&&n.pending)return session();
@@ -199,7 +197,7 @@ function study(){
   if(panel==='offers')return nav+'<div id="offers">'+notice()+offers()+'</div>';
   const extra=!v.due&&!v.fresh&&v.seen&&!n.pending?btn('extra','Practice round · Earn KP',false,'wide')+'<p class="extraHint">Revisit weaker names. A miss can bring a review forward. Practice never raises mastery.</p>':'';
   if(panel==='practice')return nav+extra+'<p>Free drills · No KP or review changes</p>'+
-    modes.map((m,i)=>btn('practice-'+i,icon(i===0?'study':i===1?'dex':'edit')+modeLabels[i]+icon('next'),!!n.pending,'mode')).join('')+
+    modes.map((m,i)=>btn('practice-'+i,icon(i===0?'study':i===1?'dex':'reading')+modeLabels[i]+icon('next'),!!n.pending,'mode')).join('')+
     btn('parts',icon('leaf')+'Word parts'+icon('next'),partList().length<2,'mode')+
     (partList().length<2?'<p>Meet names to collect at least two parts.</p>':'')+
     (n.pending?btn('panel-review','Resume your unfinished round',false,'wide'):'');
@@ -346,7 +344,6 @@ async function copyBackup(){
   catch{area.hidden=false;area.value=text;area.focus();area.select();status.textContent='Clipboard unavailable. Copy the selected text below.'}
 }
 function render(){
-  const typed=$('reading') as HTMLInputElement|null;
   const active=tab===1&&(panel==='review'&&n.pending||part);
   document.body.classList.toggle('studying',!!active);
   if(blocked){$('app').innerHTML='<div class="dialog"><h2>Save paused</h2><p id="error"></p><button data-act="reload">Reload</button></div>';$('error').textContent=blocked;return}
@@ -364,8 +361,6 @@ function render(){
   if(tab===1&&panel==='review'&&n.pending&&!n.pending.preview){
     const r=n.pending,p=r.questions[r.at];lastVariant=layout(p,word(p.id)?.stage??0);pref('last',lastVariant);
   }
-  const field=$('reading') as HTMLInputElement|null;
-  if(typed&&field)field.value=typed.value;
   decorate();refreshCounters();
   if(tab!==0||overlay)endings.length=0;else paintCycles();
 }
@@ -460,7 +455,7 @@ function liveTick(){
     if(!document.querySelector('button:focus-visible')&&(tab===3||s.now%5000<1000))render();
   }
 }
-function act(action:string,input=''){
+function act(action:string){
   if(action==='reload'){location.reload();return}
   if(blocked||bg)return;
   elapse(g,Date.now());const before=s.rp;
@@ -531,10 +526,9 @@ function act(action:string,input=''){
       else if(round.practice&&!round.rewarded){panel='practice';tip('Practice complete')}
       else tip('Round complete · +'+round.paid+' KP');
     }
-  }else if(k==='answer'||k==='typed'||k==='hint'){
+  }else if(k==='answer'||k==='hint'){
     const r=n.pending!,q=r.questions[r.at];
-    if(k==='typed'&&!input.trim())return;
-    s.kp+=B(submit(c,n,now(),k==='answer'?q.choices[i]:input,k==='hint',s));updateMastery(g);
+    s.kp+=B(submit(c,n,now(),k==='answer'?q.choices[i]:'',k==='hint',s));updateMastery(g);
   }
   save();render();
   if(['start','buy','hire'].includes(k))document.querySelector('[data-row="'+(k==='start'?0:i)+'"]')?.classList.add('bought');
@@ -543,8 +537,8 @@ function act(action:string,input=''){
   if(s.rp>before)burst(s.rp-before);
   if(tab===1&&n.pending&&k!=='tab'&&k!=='less'&&k!=='more')window.scrollTo(0,0);
 }
-function safe(action:string,input=''){
-  try{act(action,input)}catch(e){tip((e as Error).message);render()}
+function safe(action:string){
+  try{act(action)}catch(e){tip((e as Error).message);render()}
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay)safe('close')});
 document.addEventListener('input',e=>{if((e.target as Element).id==='paste')pasted=(e.target as HTMLTextAreaElement).value});
@@ -556,7 +550,6 @@ document.addEventListener('change',async e=>{
   try{await installPack(input.files[0]);render();tip('151 sprites installed')}
   catch{status.textContent='Could not install this pack. Choose the original PKMN.NETSR4.zip.'}
 });
-document.addEventListener('submit',e=>{e.preventDefault();safe('typed',($('reading') as HTMLInputElement).value)});
 function hide(){if(bg||blocked)return;elapse(g,Date.now());bg=true;endings.length=0;save()}
 function resume(){
   if(!bg||document.hidden||blocked)return;

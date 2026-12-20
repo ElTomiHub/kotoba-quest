@@ -139,7 +139,7 @@ nav .current{color:var(--active);background:var(--soft)}
 .choices.japanese{grid-template-columns:1fr}.japanese .option{min-height:66px;padding:7px}
 .option:hover{border-color:var(--active)}
 .result{font-weight:700;background:color-mix(in srgb,var(--color) 14%,var(--card));border-left:5px solid var(--color);border-radius:12px;padding:14px;margin:12px 0}
-.right{--color:var(--right)}.wrong{--color:var(--wrong)}#typing p{margin-top:8px}
+.right{--color:var(--right)}.wrong{--color:var(--wrong)}
 .mark{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:87px;flex:none;padding:0;aspect-ratio:auto;background:transparent}
 .mark img,.mark .seal{width:100%;max-height:105px;object-fit:contain}
 .mark.front{width:58px}.mark small{color:var(--muted);font-size:.68rem;font-variant-numeric:tabular-nums}
@@ -816,6 +816,13 @@ const shuffle=   (xs    ,rand           )=>{for(let i=xs.length-1;i>0;i--){
   const j=Math.floor(rand()*(i+1));[xs[i],xs[j]]=[xs[j],xs[i]];
 }return xs};
 const answer=(i     ,m     )=>m==='kanaToName'?i.meaning:m==='nameToKana'?i.kana:i.romaji;
+// Reading buttons have their own shuffle so drawing the extra choices never
+// changes the sequence of scheduled directions or the seeded balance replay.
+function readingShuffle(id       ,sec       ){
+  let seed=Math.floor(sec)>>>0;
+  for(const ch of id)seed=(Math.imul(seed,31)+ch.charCodeAt(0))>>>0;
+  return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+}
 function begin(c       ,n         ,sec       ,region=0,practice      ,rand=Math.random,extra                  ){
   refresh(n,sec);
   const offer=typeof extra==='object'?extra:undefined;
@@ -839,7 +846,8 @@ function begin(c       ,n         ,sec       ,region=0,practice      ,rand=Math.
     const i=all.find(x=>x.id===w.item) ,mode=practice??course.rotation[w.mode]        ;
     const distractors=shuffle(all.filter(x=>x.id!==w.item),rand).sort((a,b)=>
       Math.abs(a.kana.length-i.kana.length)-Math.abs(b.kana.length-i.kana.length));
-    const choices=mode==='kanaToRomaji'?[]:shuffle([i,...distractors.slice(0,q.choiceCount-1)].map(x=>answer(x,mode)),rand);
+    const order=mode==='kanaToRomaji'?readingShuffle(i.id,sec):rand;
+    const choices=shuffle([i,...distractors.slice(0,q.choiceCount-1)].map(x=>answer(x,mode)),order);
     return {id:w.item,mode,choices};
   });
   n.pending={questions,at:0,paid:0,practice:!!practice||earnedPractice,preview:introduced,...(earnedPractice?{rewarded:true}:{}),...(offer?{debrief:offer.id}:{})};
@@ -882,14 +890,14 @@ function advance(n         ){
   if(++r.at===r.questions.length)delete n.pending;
 }
 
-return {notebook,setLimit,pauseDebrief,weakSample,refresh,items,visit,answer,begin,submit,advance}})();
-const M_presentation=(()=>{const {begin,items,answer,                                             }=M_study;
+return {notebook,setLimit,pauseDebrief,weakSample,refresh,items,visit,answer,readingShuffle,begin,submit,advance}})();
+const M_presentation=(()=>{const {begin,items,answer,readingShuffle,                                             }=M_study;
 const {                      }=M_engine;
 
 const variants                      ={
   kanaToName:['name','chooseMark'],
   nameToKana:['english','mark','both'],
-  kanaToRomaji:['type','recall']
+  kanaToRomaji:['reading','recall']
 };
 const modes=Object.keys(variants)          ;
                     
@@ -921,6 +929,7 @@ function candidates(item     ,all       ,count       ,rand    =Math.random){
 // The queue, preview, daily limits and timing all come from begin. Only the
 // prompt for each already selected item changes. Keep the simulator reproducible.
 function openRound(c       ,n         ,sec       ,region       ,previous       ,practice      ,rand    =Math.random,extra                  ){
+  if(previous==='type')previous='reading'; // Last layout saved before tap-only reading.
   const existing=n.pending;
   const r=begin(c,n,sec,region,practice,rand,extra);if(!r||r===existing)return r;
   const all=items(c,region),course=c.quiz.courses.find(x=>x.id===c.quiz.activeCourse) ;
@@ -929,14 +938,15 @@ function openRound(c       ,n         ,sec       ,region       ,previous       ,
     const stage=w?.stage??0;
     const eligible=(m     )=>variants[m].filter(v=>v!==previous&&(stage>=3||!['mark','recall'].includes(v)));
     const pool=(practice?[practice]:modes).filter(m=>eligible(m).length);
-    // An early, fixed typing drill alternates full and spaced kana.
+    // An early, fixed reading drill alternates full and spaced kana.
     const weighted=pool.flatMap(m=>Array      (w?.wins.includes(course.rotation.indexOf(m))?1:9).fill(m));
     const mode=weighted.length?choice(weighted,rand):'kanaToRomaji';
     const available=eligible(mode);
     previous=available.length?choice(available,rand):'spaced';
     p.variant=previous;p.mode=mode;
     const item=all.find(x=>x.id===p.id) ;
-    p.choices=mode==='kanaToRomaji'?[]:candidates(item,all,c.quiz.choiceCount,rand).map(x=>answer(x,mode));
+    const order=mode==='kanaToRomaji'?readingShuffle(p.id,sec):rand;
+    p.choices=candidates(item,all,c.quiz.choiceCount,order).map(x=>answer(x,mode));
   }
   return r;
 }
@@ -1059,7 +1069,8 @@ function mark(item     ,kind              ='art',secret=false,silhouette=false){
 
 return {spriteSource,spriteURL,installPack,mark}})();
 const M_save=(()=>{const {Station,config,requireOk,sites,sum,B,UNIT}=M_engine;
-const {notebook,refresh,pauseDebrief,items,answer,             }=M_study;
+const {candidates}=M_presentation;
+const {readingShuffle,notebook,refresh,pauseDebrief,items,answer,             }=M_study;
 const {achievements}=M_progression;
 const KEY='kana.fieldwork.v3';
                                                                                                                   
@@ -1147,12 +1158,16 @@ function hydrate(x     )     {
       check(ids.has(p.id)&&['kanaToName','nameToKana','kanaToRomaji'].includes(p.mode)&&Array.isArray(p.choices)&&
         (r.practice&&!r.rewarded||n.words.some(w=>w.item===p.id)));
       check((p.result===undefined?j>=r.at:typeof p.result==='boolean'&&j<=r.at));
-      if(p.mode==='kanaToRomaji')check(!p.choices.length);
-      else {
-        const valid=all.map(v=>answer(v,p.mode));
-        check(p.choices.length===q.choiceCount&&new Set(p.choices).size===q.choiceCount&&
-          p.choices.every(v=>valid.includes(v))&&p.choices.includes(answer(all.find(v=>v.id===p.id) ,p.mode)));
+      const target=all.find(v=>v.id===p.id) ;
+      // Older backups used an empty option list for keyboard questions.
+      if(p.mode==='kanaToRomaji'&&!p.choices.length){
+        const order=readingShuffle(p.id,x.stamp/1000);
+        p.choices=candidates(target,all,q.choiceCount,order).map(v=>v.romaji);
+        if(p.variant==='type')p.variant='reading';
       }
+      const valid=all.map(v=>answer(v,p.mode));
+      check(p.choices.length===q.choiceCount&&new Set(p.choices).size===q.choiceCount&&
+        p.choices.every(v=>valid.includes(v))&&p.choices.includes(answer(target,p.mode)));
     }
   }
   x.s=Object.assign(station,s);return x;
@@ -1223,7 +1238,7 @@ const paths                      ={
  save:'M5 3h11l4 4v14H4V3h1M8 3v6h8V3M8 21v-8h8v8',
  info:'M21 12a9 9 0 11-18 0 9 9 0 0118 0M12 11v5M12 8v.4',
  settings:'M4 7h9m4 0h3M4 17h3m4 0h9M17 7a2 2 0 11-4 0 2 2 0 014 0M11 17a2 2 0 11-4 0 2 2 0 014 0',
- edit:'M4 17L17 4l3 3-13 13H4ZM14 7l3 3',
+ reading:'M4 6h16M4 12h16M4 18h8m3 0 2 2 4-5',
  station:'M3 20h18M5 20V10l7-6 7 6v10M2 12l10-9 10 9M10 20v-6h4v6',
  study:'M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14',
  dex:'M4 5a2 2 0 012-2h14v18H6a2 2 0 01-2-2zM8 3v18M11 15c6 0 6-4 6-7-4 0-7 2-6 7z',
@@ -1256,7 +1271,7 @@ const delay=(sec       )=>sec>=86400?Math.ceil(sec/86400)+'d':sec>=3600?Math.cei
 const btn=(key       ,label       ,disabled=false,classes='')=>'<button type="button" data-act="'+key+'" class="'+classes+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
 const bar=(n       ,d       )=>'<progress value="'+Math.min(n,d)+'" max="'+d+'"></progress>';
 const tabs=['Station','Study','Dex','Atlas'],modes       =['kanaToName','nameToKana','kanaToRomaji'];
-const modeLabels=['Kana → English','English → Kana','Kana → Romaji'];
+const modeLabels=['Kana → English','English → Kana','Choose the romaji'];
 let tab=0,qty=1,overlay='',ledgerIndex=0,tipTimer=0,blocked='',selected='',savedAt=0,bg=document.hidden;
 let g     ;
 try{const raw=localStorage.getItem(KEY);g=raw?unpack(raw):fresh();elapse(g,Date.now(),true);updateMastery(g)}
@@ -1381,7 +1396,7 @@ function session(){
   const r=n.pending ;
   if(r.preview)return recoveryHeader()+'<div class="section"><h2>Meet the names</h2><small>'+r.questions.length+' names</small></div>'+
     r.questions.map(q=>vocabulary(byId(q.id))).join('')+'<div class="actionDock">'+btn('continue','Ready to review '+icon('next'),false,'wide')+(s.receipt&&!r.debrief?btn('panel-offers','Debrief available',false,'textbtn'):'')+'</div>';
-  const q=r.questions[r.at],item=byId(q.id),variant=layout(q,word(q.id)?.stage??0),typing=q.mode==='kanaToRomaji';
+  const q=r.questions[r.at],item=byId(q.id),variant=layout(q,word(q.id)?.stage??0);
   const recovering=!!r.debrief||q.released!==undefined;
   const title=recoveryHeader()+'<div class="section"><h2>'+(recovering?'Debrief':r.practice?'Practice':'Review')+'</h2><small>'+(r.at+1)+' / '+r.questions.length+(recovering||r.practice&&!r.rewarded?'':' · +'+r.paid+' KP')+'</small></div>'+bar(r.at+1,r.questions.length);
   const leave=r.practice&&!recovering?btn('leave','Leave practice',false,'textbtn'):s.receipt&&!recovering?btn('panel-offers','Debrief available',false,'textbtn'):'';
@@ -1390,15 +1405,13 @@ function session(){
     '<div class="actionDock">'+btn('continue',r.debrief?'Continue Debrief':r.at+1===r.questions.length?'Finish round':'Next name',false,'wide')+leave+'</div>';
   const prompt=variant==='mark'||variant==='recall'?mark(item,'art',true):variant==='both'?mark(item,'art',true)+'<h1>'+item.meaning+'</h1>':
     variant==='english'?'<h1>'+item.meaning+'</h1>':'<h1 lang="ja" class="'+(variant==='spaced'?'spaced':'')+'">'+item.kana+'</h1>';
-  const cue=variant==='chooseMark'?'Choose the Pokémon':typing?'Type the Japanese reading in romaji':q.mode==='nameToKana'?'Choose the kana':'Choose the English name';
+  const cue=variant==='chooseMark'?'Choose the Pokémon':q.mode==='kanaToRomaji'?'Choose the romaji reading':q.mode==='nameToKana'?'Choose the kana':'Choose the English name';
   return title+'<article class="lesson question" data-variant="'+variant+'"><p>'+cue+'</p>'+prompt+'</article>'+
-    (typing?'<form id="typing"><input id="reading" aria-label="Romaji reading" autocomplete="off" placeholder="Your reading" spellcheck="false" autocapitalize="off">'+
-    '<p>Double long vowels, such as aa for ā.</p><button class="wide">Check reading</button></form>':
     '<div class="choices '+(q.mode==='nameToKana'?'japanese':'')+'">'+q.choices.map((x,j)=>{
       const opt=vocab.find(i=>answer(i,q.mode)===x) ;
       const label=variant==='chooseMark'?mark(opt,'art',true):q.mode==='nameToKana'?'<span lang="ja">'+x+'</span>':x;
       return btn('answer-'+j,label,false,'option')
-    }).join('')+'</div>')+btn('hint','Show answer',false,'textbtn')+leave;
+    }).join('')+'</div>'+btn('hint','Show answer',false,'textbtn')+leave;
 }
 function study(){
   if(panel==='review'&&n.pending)return session();
@@ -1408,7 +1421,7 @@ function study(){
   if(panel==='offers')return nav+'<div id="offers">'+notice()+offers()+'</div>';
   const extra=!v.due&&!v.fresh&&v.seen&&!n.pending?btn('extra','Practice round · Earn KP',false,'wide')+'<p class="extraHint">Revisit weaker names. A miss can bring a review forward. Practice never raises mastery.</p>':'';
   if(panel==='practice')return nav+extra+'<p>Free drills · No KP or review changes</p>'+
-    modes.map((m,i)=>btn('practice-'+i,icon(i===0?'study':i===1?'dex':'edit')+modeLabels[i]+icon('next'),!!n.pending,'mode')).join('')+
+    modes.map((m,i)=>btn('practice-'+i,icon(i===0?'study':i===1?'dex':'reading')+modeLabels[i]+icon('next'),!!n.pending,'mode')).join('')+
     btn('parts',icon('leaf')+'Word parts'+icon('next'),partList().length<2,'mode')+
     (partList().length<2?'<p>Meet names to collect at least two parts.</p>':'')+
     (n.pending?btn('panel-review','Resume your unfinished round',false,'wide'):'');
@@ -1555,7 +1568,6 @@ async function copyBackup(){
   catch{area.hidden=false;area.value=text;area.focus();area.select();status.textContent='Clipboard unavailable. Copy the selected text below.'}
 }
 function render(){
-  const typed=$('reading')                         ;
   const active=tab===1&&(panel==='review'&&n.pending||part);
   document.body.classList.toggle('studying',!!active);
   if(blocked){$('app').innerHTML='<div class="dialog"><h2>Save paused</h2><p id="error"></p><button data-act="reload">Reload</button></div>';$('error').textContent=blocked;return}
@@ -1573,8 +1585,6 @@ function render(){
   if(tab===1&&panel==='review'&&n.pending&&!n.pending.preview){
     const r=n.pending,p=r.questions[r.at];lastVariant=layout(p,word(p.id)?.stage??0);pref('last',lastVariant);
   }
-  const field=$('reading')                         ;
-  if(typed&&field)field.value=typed.value;
   decorate();refreshCounters();
   if(tab!==0||overlay)endings.length=0;else paintCycles();
 }
@@ -1669,7 +1679,7 @@ function liveTick(){
     if(!document.querySelector('button:focus-visible')&&(tab===3||s.now%5000<1000))render();
   }
 }
-function act(action       ,input=''){
+function act(action       ){
   if(action==='reload'){location.reload();return}
   if(blocked||bg)return;
   elapse(g,Date.now());const before=s.rp;
@@ -1740,10 +1750,9 @@ function act(action       ,input=''){
       else if(round.practice&&!round.rewarded){panel='practice';tip('Practice complete')}
       else tip('Round complete · +'+round.paid+' KP');
     }
-  }else if(k==='answer'||k==='typed'||k==='hint'){
+  }else if(k==='answer'||k==='hint'){
     const r=n.pending ,q=r.questions[r.at];
-    if(k==='typed'&&!input.trim())return;
-    s.kp+=B(submit(c,n,now(),k==='answer'?q.choices[i]:input,k==='hint',s));updateMastery(g);
+    s.kp+=B(submit(c,n,now(),k==='answer'?q.choices[i]:'',k==='hint',s));updateMastery(g);
   }
   save();render();
   if(['start','buy','hire'].includes(k))document.querySelector('[data-row="'+(k==='start'?0:i)+'"]')?.classList.add('bought');
@@ -1752,8 +1761,8 @@ function act(action       ,input=''){
   if(s.rp>before)burst(s.rp-before);
   if(tab===1&&n.pending&&k!=='tab'&&k!=='less'&&k!=='more')window.scrollTo(0,0);
 }
-function safe(action       ,input=''){
-  try{act(action,input)}catch(e){tip((e         ).message);render()}
+function safe(action       ){
+  try{act(action)}catch(e){tip((e         ).message);render()}
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay)safe('close')});
 document.addEventListener('input',e=>{if((e.target           ).id==='paste')pasted=(e.target                       ).value});
@@ -1765,7 +1774,6 @@ document.addEventListener('change',async e=>{
   try{await installPack(input.files[0]);render();tip('151 sprites installed')}
   catch{status.textContent='Could not install this pack. Choose the original PKMN.NETSR4.zip.'}
 });
-document.addEventListener('submit',e=>{e.preventDefault();safe('typed',($('reading')                    ).value)});
 function hide(){if(bg||blocked)return;elapse(g,Date.now());bg=true;endings.length=0;save()}
 function resume(){
   if(!bg||document.hidden||blocked)return;

@@ -23,9 +23,10 @@ const fit=async()=>assert.equal(await p.evaluate(()=>document.documentElement.sc
 async function correct(){
   const {n}=await snap(),q=n.pending.questions[n.pending.at];
   const item=course.find(i=>i.id===q.id);
-  if(q.mode==='kanaToRomaji'){
-    await p.fill('#reading',item.aliases[0]??item.romaji);await p.press('#reading','Enter');
-  }else await click('answer-'+q.choices.indexOf(q.mode==='nameToKana'?item.kana:item.meaning));
+  assert.equal(await p.locator('.content input,.content textarea').count(),0);
+  assert.equal(await p.locator('[data-act^="answer-"]').count(),4);
+  const choice=q.mode==='nameToKana'?item.kana:q.mode==='kanaToRomaji'?item.romaji:item.meaning;
+  await click('answer-'+q.choices.indexOf(choice));
   assert.equal((await snap()).n.pending.questions[n.pending.at].result,true);
 }
 try{
@@ -122,7 +123,7 @@ try{
   }
   await restore(saved);assert.deepEqual((await snap()).n,obj.game.n);
   await click('summary');
-  assert.equal(await p.locator('[data-act="answer-0"],#reading').count(),1);
+  assert.equal(await p.locator('[data-act="answer-0"]').count(),1);
   const lab=fresh(clock);lab.s=ledger(config());lab.s.gain(10000000000n*UNIT);
   lab.s.buy(0,50);lab.s.open('lab');const offer=lab.s.maxTrade;
   await p.setViewportSize({width:320,height:780});
@@ -137,5 +138,5 @@ try{
   await p.goto(pathToFileURL('Kotoba-Quest-v0.3.1.html').href);
   await click('start');await click('tab-1');await click('panel-practice');await click('practice-2');await correct();
   assert.deepEqual(errs,[]);
-  console.log('Chrome OK · ledger, manual to hire, 3 modes, resume, offline shell, 8h, Debrief, summary, clipboard stub + denial, invalid version, offline restore, Lab cancel + confirm, 4 widths, standalone');
+  console.log('Chrome OK · ledger, manual to hire, all 3 tap-only modes, resume, offline shell, 8h, Debrief, summary, clipboard stub + denial, invalid version, offline restore, Lab cancel + confirm, 4 widths, standalone');
 } finally {await b.close();server.close()}
