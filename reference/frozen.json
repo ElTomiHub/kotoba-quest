@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 3,
+  "balanceVersion": "0.3.0",
+  "title": "Kana Fieldwork",
+  "economy": {
+    "startPD": 0,
+    "startKP": 0,
+    "baseOfflineSec": 7200,
+    "priceGrowth": 1.15,
+    "priceRounding": "ceilEach",
+    "maxUnitsPerRow": 100,
+    "previousRowManagedUnits": 10,
+    "offline": {
+      "reservoirSec": 300,
+      "refillPerForegroundSec": 2,
+      "tailBps": 3500,
+      "rpCapSec": 86400
+    }
+  },
+  "quiz": {
+    "activeCourse": "jpNames",
+    "roundSize": 3,
+    "choiceCount": 4,
+    "newItemsPerDay": 6,
+    "kpPerFirstTry": 1,
+    "kpFullRound": 1,
+    "kpDailyLimit": 16,
+    "dayBoundary": "Asia/Tokyo",
+    "review": {
+      "delayAfterSuccessSec": [
+        600,
+        86400,
+        259200,
+        604800,
+        1209600,
+        2592000
+      ],
+      "retrySec": 120,
+      "dropStages": 1
+    },
+    "courses": [
+      {
+        "id": "jpNames",
+        "label": "Pokémon names · Katakana",
+        "rotation": [
+          "kanaToName",
+          "nameToKana",
+          "kanaToRomaji"
+        ]
+      }
+    ]
+  },
+  "template": {
+    "industries": {
+      "survey": {
+        "role": "dataCollection",
+        "managedSecondsPerPD": 180,
+        "generators": [
+          {
+            "id": "G1",
+            "baseRP": 10,
+            "cycleSec": 5,
+            "cycleRP": 5,
+            "managerRP": 15,
+            "managerPD": 0
+          },
+          {
+            "id": "G2",
+            "baseRP": 300,
+            "cycleSec": 10,
+            "cycleRP": 50,
+            "managerRP": 150,
+            "managerPD": 1
+          },
+          {
+            "id": "G3",
+            "baseRP": 6000,
+            "cycleSec": 15,
+            "cycleRP": 600,
+            "managerRP": 3000,
+            "managerPD": 3
+          },
+          {
+            "id": "G4",
+            "baseRP": 120000,
+            "cycleSec": 30,
+            "cycleRP": 9000,
+            "managerRP": 60000,
+            "managerPD": 6
+          },
+          {
+            "id": "G5",
+            "baseRP": 2000000,
+            "cycleSec": 60,
+            "cycleRP": 144000,
+            "managerRP": 1000000,
+            "managerPD": 10
+          }
+        ],
+        "milestones": [
+          {
+            "units": 5,
+            "multiplier": 2,
+            "awardPD": 2
+          },
+          {
+            "units": 10,
+            "multiplier": 2,
+            "awardPD": 3
+          },
+          {
+            "units": 25,
+            "multiplier": 2,
+            "awardPD": 5
+          },
+          {
+            "units": 50,
+            "multiplier": 3,
+            "awardPD": 8
+          },
+          {
+            "units": 100,
+            "multiplier": 5,
+            "awardPD": 13
+          }
+        ],
+        "clock": {
+          "introTicks": 10,
+          "steadySec": 1800
+        },
+        "orders": {
+          "pageThresholdPD": 12,
+          "stretchPD": 8
+        }
+      },
+      "camp": {
+        "role": "offlineStorage",
+        "priceRP": 30000,
+        "pricePD": 8,
+        "autoRPPerSec": 100,
+        "firstSiteRequires": "G3",
+        "secondSiteRequires": "G4",
+        "offlineCapSec": 28800,
+        "managedG5CapSec": 86400
+      },
+      "garden": {
+        "role": "focusRow",
+        "priceRP": 30000,
+        "pricePD": 8,
+        "autoRPPerSec": 100,
+        "firstSiteRequires": "G3",
+        "secondSiteRequires": "G4",
+        "rowMultiplier": 1.5,
+        "retargetCooldownSec": 600
+      },
+      "nursery": {
+        "role": "hatchUnit",
+        "priceRP": 1000000,
+        "pricePD": 12,
+        "autoRPPerSec": 750,
+        "requiresManager": "G4",
+        "requiresAnySite": [
+          "camp",
+          "garden"
+        ],
+        "hatchSec": 3600,
+        "maxTargetUnitsBeforeHatch": 24
+      },
+      "lab": {
+        "role": "analyzeFossils",
+        "priceRP": 30000000,
+        "pricePD": 25,
+        "autoRPPerSec": 5000,
+        "requiresManager": "G5",
+        "requiresSites": [
+          "camp",
+          "garden",
+          "nursery"
+        ],
+        "priceInBaseSeconds": 7200,
+        "awardPD": 12,
+        "cooldownSec": 0
+      },
+      "museum": {
+        "role": "bindAtlas",
+        "priceRP": 125000000,
+        "pricePD": 40,
+        "autoRPPerSec": 20000,
+        "requiresSite": "lab"
+      }
+    },
+    "pagePD": [
+      120,
+      210,
+      280,
+      370,
+      470
+    ]
+  },
+  "regions": [
+    {
+      "id": "R1",
+      "label": "Greenbelt",
+      "volume": "Habitat Archivist",
+      "pages": [
+        "Meadow",
+        "Wetland",
+        "Echo Cave",
+        "Canopy",
+        "High Ridge"
+      ],
+      "rows": [
+        "Trail notebook",
+        "Camera trap",
+        "Acoustic array",
+        "Canopy drone",
+        "Survey airship"
+      ],
+      "costScale": 1,
+      "yieldScale": 1,
+      "startRP": 10,
+      "goals": [
+        75,
+        50,
+        35,
+        25,
+        10
+      ],
+      "stretch": [
+        100,
+        75,
+        50,
+        40,
+        25
+      ],
+      "pageCostPct": 100
+    },
+    {
+      "id": "R2",
+      "label": "Tideglass Coast",
+      "volume": "Tidal Cartographer",
+      "pages": [
+        "Salt Marsh",
+        "Fringing Reef",
+        "Kelp Forest",
+        "Open Current",
+        "Midnight Trench"
+      ],
+      "rows": [
+        "Tide gauge",
+        "Reef camera",
+        "Hydrophone",
+        "Pelagic glider",
+        "Deep-sea buoy"
+      ],
+      "costScale": 10,
+      "yieldScale": 8,
+      "startRP": 250,
+      "goals": [
+        85,
+        60,
+        45,
+        30,
+        15
+      ],
+      "stretch": [
+        100,
+        80,
+        55,
+        45,
+        25
+      ],
+      "pageCostPct": 115
+    }
+  ],
+  "bonuses": {
+    "focus": {
+      "costKP": 3,
+      "multiplier": 2,
+      "durationSec": 300,
+      "cooldownSec": 600
+    },
+    "supplyDrop": {
+      "costKP": 1,
+      "baseSeconds": 45,
+      "cooldownSec": 900
+    },
+    "dataCache": {
+      "costKP": 2,
+      "awardPD": 2,
+      "cooldownSec": 3600
+    },
+    "hatchAssist": {
+      "costKP": 2,
+      "reduceSec": 900,
+      "maxUsesPerHatch": 1
+    },
+    "debrief": {
+      "costKP": 4,
+      "minimumAwaySec": 60,
+      "restoreSec": 7200,
+      "offerSec": 600
+    }
+  },
+  "bonusTiers": [
+    {
+      "requires": "lab",
+      "focusSec": 420,
+      "supplySec": 120,
+      "cachePD": 5,
+      "hatchSec": 1200,
+      "restoreSec": 14400,
+      "debriefKP": 8
+    },
+    {
+      "requires": "museum",
+      "focusSec": 540,
+      "supplySec": 240,
+      "cachePD": 8,
+      "hatchSec": 1800,
+      "restoreSec": 28800,
+      "debriefKP": 16
+    }
+  ],
+  "mastery": {
+    "knownStage": 2,
+    "masteredStage": 3,
+    "goldStage": 6,
+    "fullDexBps": 2000
+  },
+  "prestige": {
+    "baseGP": 5,
+    "stretchRowsPerGP": 2,
+    "permitSec": 129600,
+    "floorSec": 43200,
+    "lessPerMasteredSec": 7200,
+    "lessPerGoldSec": 3600,
+    "grantOptions": [
+      {
+        "id": "instruments",
+        "costGP": 4,
+        "stepGP": 1,
+        "rpBps": 1500
+      },
+      {
+        "id": "archives",
+        "costGP": 3,
+        "stepGP": 1,
+        "discountBps": 800
+      },
+      {
+        "id": "solar",
+        "costGP": 4,
+        "stepGP": 1,
+        "offlineBps": 900
+      }
+    ],
+    "awardStepGP": 1
+  }
+}

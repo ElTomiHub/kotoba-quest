@@ -1,0 +1,7812 @@
+[
+  {
+    "profile": "active",
+    "plan": "plain",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 0,
+    "masteryBps": 0,
+    "questionCount": 0,
+    "quizMinPerDay": 0,
+    "peakTokyoDayMin": 0,
+    "tokyoDays": 9,
+    "dailyAnswers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      }
+    ],
+    "finish": "203:31:00",
+    "finishSec": 732660,
+    "days": 8.4799,
+    "visits": 9,
+    "attentionMin": 8371.25,
+    "studyMin": 0,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 0.1905,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "74880090000",
+    "studyRounds": 0,
+    "kpEarned": 0,
+    "kpSpent": 0,
+    "kpLeft": "0",
+    "mastered": 0,
+    "clock": "416",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "960",
+    "cache": "0",
+    "clockPct": 26.6155,
+    "milestonesPct": 5.5662,
+    "ordersPct": 6.398,
+    "labPct": 61.4203,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "0",
+    "analyses": 80,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "06:30:15",
+      "36:28:00",
+      "78:46:00",
+      "133:03:00",
+      "203:31:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "49135860780",
+      "rp": "9360011250",
+      "pd": "16",
+      "multiple": 0.1905,
+      "effectiveRatio": 2.8029,
+      "debrief": "16875348750",
+      "restoredMultiple": 0.5339
+    },
+    "labAt": "01:04:00",
+    "pdAfterLab": "104",
+    "policy": "one"
+  },
+  {
+    "profile": "active",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 9,
+    "masteryBps": 157,
+    "questionCount": 27,
+    "quizMinPerDay": 0.5313,
+    "peakTokyoDayMin": 0.5,
+    "tokyoDays": 9,
+    "dailyAnswers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      }
+    ],
+    "finish": "203:17:30",
+    "finishSec": 731850,
+    "days": 8.4705,
+    "visits": 9,
+    "attentionMin": 8357.75,
+    "studyMin": 4.5,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 0.1905,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "75393018616.5",
+    "studyRounds": 9,
+    "kpEarned": 36,
+    "kpSpent": 0,
+    "kpLeft": "36",
+    "mastered": 6,
+    "clock": "415",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "972",
+    "cache": "0",
+    "clockPct": 26.3659,
+    "milestonesPct": 5.5273,
+    "ordersPct": 6.3532,
+    "labPct": 61.7535,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "11",
+    "analyses": 81,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "06:30:15",
+      "36:28:30",
+      "78:42:30",
+      "132:39:30",
+      "203:17:30"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "49135860780",
+      "rp": "9360011250",
+      "pd": "16",
+      "multiple": 0.1905,
+      "effectiveRatio": 2.8029,
+      "debrief": "16875348750",
+      "restoredMultiple": 0.5339
+    },
+    "labAt": "01:04:00",
+    "pdAfterLab": "104",
+    "policy": "one"
+  },
+  {
+    "profile": "active",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 9,
+    "masteryBps": 157,
+    "questionCount": 27,
+    "quizMinPerDay": 0.5537,
+    "peakTokyoDayMin": 0.5,
+    "tokyoDays": 9,
+    "dailyAnswers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      }
+    ],
+    "finish": "195:02:30",
+    "finishSec": 702150,
+    "days": 8.1267,
+    "visits": 9,
+    "attentionMin": 7862.75,
+    "studyMin": 4.5,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 0.1905,
+    "claims": 2,
+    "claimedRP": "34015640475.375",
+    "awayRP": "75393018616.5",
+    "studyRounds": 9,
+    "kpEarned": 36,
+    "kpSpent": 32,
+    "kpLeft": "4",
+    "mastered": 6,
+    "clock": "399",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "984",
+    "cache": "0",
+    "clockPct": 25.414,
+    "milestonesPct": 5.5414,
+    "ordersPct": 6.3694,
+    "labPct": 62.6752,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "7",
+    "analyses": 82,
+    "byTier": [
+      0,
+      0,
+      2
+    ],
+    "pageAt": [
+      "06:30:15",
+      "36:28:30",
+      "75:35:30",
+      "129:32:30",
+      "195:02:30"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "49135860780",
+      "rp": "9360011250",
+      "pd": "16",
+      "multiple": 0.1905,
+      "effectiveRatio": 2.8029,
+      "debrief": "16875348750",
+      "restoredMultiple": 0.5339
+    },
+    "labAt": "01:04:00",
+    "pdAfterLab": "104",
+    "policy": "one"
+  },
+  {
+    "profile": "twice",
+    "plan": "plain",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 0,
+    "masteryBps": 0,
+    "questionCount": 0,
+    "quizMinPerDay": 0,
+    "peakTokyoDayMin": 0,
+    "tokyoDays": 16,
+    "dailyAnswers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      }
+    ],
+    "finish": "360:00:00",
+    "finishSec": 1296000,
+    "days": 15,
+    "visits": 31,
+    "attentionMin": 150.25,
+    "studyMin": 0,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 126.3667,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "379891226520",
+    "studyRounds": 0,
+    "kpEarned": 0,
+    "kpSpent": 0,
+    "kpLeft": "0",
+    "mastered": 0,
+    "clock": "709",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "672",
+    "cache": "0",
+    "clockPct": 45.2168,
+    "milestonesPct": 5.5485,
+    "ordersPct": 6.3776,
+    "labPct": 42.8571,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "5",
+    "analyses": 56,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "36:00:00",
+      "84:00:00",
+      "156:00:00",
+      "240:00:00",
+      "360:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "53340",
+      "rp": "6740400",
+      "pd": "12",
+      "multiple": 126.3667,
+      "effectiveRatio": 2.8029,
+      "debrief": "2942160",
+      "restoredMultiple": 181.5253
+    },
+    "labAt": "24:00:00",
+    "pdAfterLab": "85",
+    "policy": "one"
+  },
+  {
+    "profile": "twice",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 24,
+    "masteryBps": 552,
+    "questionCount": 87,
+    "quizMinPerDay": 1,
+    "peakTokyoDayMin": 1,
+    "tokyoDays": 15,
+    "dailyAnswers": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      3
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 15,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 21,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 20,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 21,
+        "gold": 0
+      }
+    ],
+    "finish": "348:00:00",
+    "finishSec": 1252800,
+    "days": 14.5,
+    "visits": 30,
+    "attentionMin": 145.25,
+    "studyMin": 14.5,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 126.3667,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "377386143170.4",
+    "studyRounds": 30,
+    "kpEarned": 116,
+    "kpSpent": 0,
+    "kpLeft": "116",
+    "mastered": 21,
+    "clock": "685",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "696",
+    "cache": "0",
+    "clockPct": 43.6862,
+    "milestonesPct": 5.5485,
+    "ordersPct": 6.3776,
+    "labPct": 44.3878,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "5",
+    "analyses": 58,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "36:00:00",
+      "84:00:00",
+      "156:00:00",
+      "240:00:00",
+      "348:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "53340",
+      "rp": "6740400",
+      "pd": "12",
+      "multiple": 126.3667,
+      "effectiveRatio": 2.8029,
+      "debrief": "2942160",
+      "restoredMultiple": 181.5253
+    },
+    "labAt": "24:00:00",
+    "pdAfterLab": "85",
+    "policy": "one"
+  },
+  {
+    "profile": "twice",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 24,
+    "masteryBps": 473,
+    "questionCount": 78,
+    "quizMinPerDay": 1.04,
+    "peakTokyoDayMin": 1,
+    "tokyoDays": 13,
+    "dailyAnswers": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 15,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 21,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      }
+    ],
+    "finish": "300:00:30",
+    "finishSec": 1080030,
+    "days": 12.5003,
+    "visits": 26,
+    "attentionMin": 125.75,
+    "studyMin": 13,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 126.3667,
+    "claims": 8,
+    "claimedRP": "104369605723.5",
+    "awayRP": "327846627967.95",
+    "studyRounds": 26,
+    "kpEarned": 104,
+    "kpSpent": 104,
+    "kpLeft": "0",
+    "mastered": 18,
+    "clock": "589",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "792",
+    "cache": "0",
+    "clockPct": 37.5638,
+    "milestonesPct": 5.5485,
+    "ordersPct": 6.3776,
+    "labPct": 50.5102,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "5",
+    "analyses": 66,
+    "byTier": [
+      2,
+      0,
+      6
+    ],
+    "pageAt": [
+      "36:00:00",
+      "72:00:00",
+      "132:00:00",
+      "204:00:30",
+      "300:00:30"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "53340",
+      "rp": "6740400",
+      "pd": "12",
+      "multiple": 126.3667,
+      "effectiveRatio": 2.8029,
+      "debrief": "2942160",
+      "restoredMultiple": 181.5253
+    },
+    "labAt": "24:00:00",
+    "pdAfterLab": "85",
+    "policy": "one"
+  },
+  {
+    "profile": "three",
+    "plan": "plain",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 0,
+    "masteryBps": 0,
+    "questionCount": 0,
+    "quizMinPerDay": 0,
+    "peakTokyoDayMin": 0,
+    "tokyoDays": 15,
+    "dailyAnswers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      }
+    ],
+    "finish": "344:00:00",
+    "finishSec": 1238400,
+    "days": 14.3333,
+    "visits": 44,
+    "attentionMin": 215.25,
+    "studyMin": 0,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 126.3667,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "373926105540",
+    "studyRounds": 0,
+    "kpEarned": 0,
+    "kpSpent": 0,
+    "kpLeft": "0",
+    "mastered": 0,
+    "clock": "685",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "696",
+    "cache": "0",
+    "clockPct": 43.6862,
+    "milestonesPct": 5.5485,
+    "ordersPct": 6.3776,
+    "labPct": 44.3878,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "5",
+    "analyses": 58,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "32:00:00",
+      "80:00:00",
+      "144:00:00",
+      "232:00:00",
+      "344:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "53340",
+      "rp": "6740400",
+      "pd": "12",
+      "multiple": 126.3667,
+      "effectiveRatio": 2.8029,
+      "debrief": "2942160",
+      "restoredMultiple": 181.5253
+    },
+    "labAt": "16:00:00",
+    "pdAfterLab": "77",
+    "policy": "one"
+  },
+  {
+    "profile": "three",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 33,
+    "masteryBps": 789,
+    "questionCount": 126,
+    "quizMinPerDay": 1.5,
+    "peakTokyoDayMin": 1.5,
+    "tokyoDays": 15,
+    "dailyAnswers": [
+      6,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      3
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 21,
+        "mastered": 15,
+        "gold": 0
+      },
+      {
+        "seen": 21,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 27,
+        "mastered": 21,
+        "gold": 0
+      },
+      {
+        "seen": 27,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 27,
+        "gold": 0
+      },
+      {
+        "seen": 33,
+        "mastered": 27,
+        "gold": 0
+      },
+      {
+        "seen": 33,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 33,
+        "mastered": 30,
+        "gold": 0
+      }
+    ],
+    "finish": "336:00:00",
+    "finishSec": 1209600,
+    "days": 14,
+    "visits": 43,
+    "attentionMin": 210.25,
+    "studyMin": 21,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 126.3667,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "380753939965.5",
+    "studyRounds": 43,
+    "kpEarned": 168,
+    "kpSpent": 0,
+    "kpLeft": "168",
+    "mastered": 30,
+    "clock": "669",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "708",
+    "cache": "0",
+    "clockPct": 42.7749,
+    "milestonesPct": 5.5627,
+    "ordersPct": 6.3939,
+    "labPct": 45.2685,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "1",
+    "analyses": 59,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "32:00:00",
+      "80:00:00",
+      "144:00:00",
+      "232:00:00",
+      "336:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "53340",
+      "rp": "6740400",
+      "pd": "12",
+      "multiple": 126.3667,
+      "effectiveRatio": 2.8029,
+      "debrief": "2942160",
+      "restoredMultiple": 181.5253
+    },
+    "labAt": "16:00:00",
+    "pdAfterLab": "77",
+    "policy": "one"
+  },
+  {
+    "profile": "three",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 33,
+    "masteryBps": 710,
+    "questionCount": 105,
+    "quizMinPerDay": 1.5,
+    "peakTokyoDayMin": 1.5,
+    "tokyoDays": 13,
+    "dailyAnswers": [
+      6,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 21,
+        "mastered": 15,
+        "gold": 0
+      },
+      {
+        "seen": 21,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 27,
+        "mastered": 21,
+        "gold": 0
+      },
+      {
+        "seen": 27,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 27,
+        "gold": 0
+      },
+      {
+        "seen": 33,
+        "mastered": 27,
+        "gold": 0
+      }
+    ],
+    "finish": "280:00:00",
+    "finishSec": 1008000,
+    "days": 11.6667,
+    "visits": 36,
+    "attentionMin": 175.25,
+    "studyMin": 17.5,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 126.3667,
+    "claims": 10,
+    "claimedRP": "138384026084.85",
+    "awayRP": "311404611316.5",
+    "studyRounds": 36,
+    "kpEarned": 140,
+    "kpSpent": 136,
+    "kpLeft": "4",
+    "mastered": 27,
+    "clock": "557",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "828",
+    "cache": "0",
+    "clockPct": 35.4326,
+    "milestonesPct": 5.5344,
+    "ordersPct": 6.3613,
+    "labPct": 52.6718,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "9",
+    "analyses": 69,
+    "byTier": [
+      2,
+      0,
+      8
+    ],
+    "pageAt": [
+      "32:00:00",
+      "72:00:00",
+      "120:00:00",
+      "192:00:00",
+      "280:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "53340",
+      "rp": "6740400",
+      "pd": "12",
+      "multiple": 126.3667,
+      "effectiveRatio": 2.8029,
+      "debrief": "2942160",
+      "restoredMultiple": 181.5253
+    },
+    "labAt": "16:00:00",
+    "pdAfterLab": "77",
+    "policy": "one"
+  },
+  {
+    "profile": "overnight",
+    "plan": "plain",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 0,
+    "masteryBps": 0,
+    "questionCount": 0,
+    "quizMinPerDay": 0,
+    "peakTokyoDayMin": 0,
+    "tokyoDays": 17,
+    "dailyAnswers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      }
+    ],
+    "finish": "384:00:00",
+    "finishSec": 1382400,
+    "days": 16,
+    "visits": 17,
+    "attentionMin": 80.25,
+    "studyMin": 0,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 126.3667,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "388415442960",
+    "studyRounds": 0,
+    "kpEarned": 0,
+    "kpSpent": 0,
+    "kpLeft": "0",
+    "mastered": 0,
+    "clock": "733",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "660",
+    "cache": "0",
+    "clockPct": 46.3924,
+    "milestonesPct": 5.5063,
+    "ordersPct": 6.3291,
+    "labPct": 41.7722,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "17",
+    "analyses": 55,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "48:00:00",
+      "120:00:00",
+      "168:00:00",
+      "264:00:00",
+      "384:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "53340",
+      "rp": "6740400",
+      "pd": "12",
+      "multiple": 126.3667,
+      "effectiveRatio": 2.8029,
+      "debrief": "2942160",
+      "restoredMultiple": 181.5253
+    },
+    "labAt": "48:00:00",
+    "pdAfterLab": "109",
+    "policy": "one"
+  },
+  {
+    "profile": "overnight",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 15,
+    "masteryBps": 315,
+    "questionCount": 48,
+    "quizMinPerDay": 0.5,
+    "peakTokyoDayMin": 0.5,
+    "tokyoDays": 17,
+    "dailyAnswers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      }
+    ],
+    "finish": "384:00:00",
+    "finishSec": 1382400,
+    "days": 16,
+    "visits": 17,
+    "attentionMin": 80.25,
+    "studyMin": 8,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 126.3667,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "395364165005.25",
+    "studyRounds": 17,
+    "kpEarned": 64,
+    "kpSpent": 0,
+    "kpLeft": "64",
+    "mastered": 12,
+    "clock": "733",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "672",
+    "cache": "0",
+    "clockPct": 46.0427,
+    "milestonesPct": 5.4648,
+    "ordersPct": 6.2814,
+    "labPct": 42.2111,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "29",
+    "analyses": 56,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "48:00:00",
+      "120:00:00",
+      "168:00:00",
+      "264:00:00",
+      "384:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "53340",
+      "rp": "6740400",
+      "pd": "12",
+      "multiple": 126.3667,
+      "effectiveRatio": 2.8029,
+      "debrief": "2942160",
+      "restoredMultiple": 181.5253
+    },
+    "labAt": "48:00:00",
+    "pdAfterLab": "109",
+    "policy": "one"
+  },
+  {
+    "profile": "overnight",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 15,
+    "masteryBps": 315,
+    "questionCount": 45,
+    "quizMinPerDay": 0.5,
+    "peakTokyoDayMin": 0.5,
+    "tokyoDays": 16,
+    "dailyAnswers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      }
+    ],
+    "finish": "360:00:00",
+    "finishSec": 1296000,
+    "days": 15,
+    "visits": 16,
+    "attentionMin": 75.25,
+    "studyMin": 7.5,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 126.3667,
+    "claims": 5,
+    "claimedRP": "51680161996.125",
+    "awayRP": "367010318430",
+    "studyRounds": 16,
+    "kpEarned": 60,
+    "kpSpent": 56,
+    "kpLeft": "4",
+    "mastered": 12,
+    "clock": "685",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "708",
+    "cache": "0",
+    "clockPct": 43.3544,
+    "milestonesPct": 5.5063,
+    "ordersPct": 6.3291,
+    "labPct": 44.8101,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "17",
+    "analyses": 59,
+    "byTier": [
+      2,
+      0,
+      3
+    ],
+    "pageAt": [
+      "48:00:00",
+      "120:00:00",
+      "168:00:00",
+      "240:00:00",
+      "360:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "53340",
+      "rp": "6740400",
+      "pd": "12",
+      "multiple": 126.3667,
+      "effectiveRatio": 2.8029,
+      "debrief": "2942160",
+      "restoredMultiple": 181.5253
+    },
+    "labAt": "48:00:00",
+    "pdAfterLab": "109",
+    "policy": "one"
+  },
+  {
+    "profile": "scroll",
+    "plan": "plain",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 0,
+    "masteryBps": 0,
+    "questionCount": 0,
+    "quizMinPerDay": 0,
+    "peakTokyoDayMin": 0,
+    "tokyoDays": 15,
+    "dailyAnswers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      }
+    ],
+    "finish": "336:00:00",
+    "finishSec": 1209600,
+    "days": 14,
+    "visits": 85,
+    "attentionMin": 252.25,
+    "studyMin": 0,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 211.7874,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "383009937936",
+    "studyRounds": 0,
+    "kpEarned": 0,
+    "kpSpent": 0,
+    "kpLeft": "0",
+    "mastered": 0,
+    "clock": "677",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "708",
+    "cache": "0",
+    "clockPct": 43.0662,
+    "milestonesPct": 5.5344,
+    "ordersPct": 6.3613,
+    "labPct": 45.0382,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "9",
+    "analyses": 59,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "24:00:00",
+      "72:00:00",
+      "135:00:00",
+      "222:00:00",
+      "336:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "12420",
+      "rp": "2630400",
+      "pd": "13",
+      "multiple": 211.7874,
+      "effectiveRatio": 2.8029,
+      "debrief": "1148160",
+      "restoredMultiple": 304.2319
+    },
+    "labAt": "09:00:00",
+    "pdAfterLab": "71",
+    "policy": "one"
+  },
+  {
+    "profile": "scroll",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 63,
+    "masteryBps": 1552,
+    "questionCount": 240,
+    "quizMinPerDay": 2.9907,
+    "peakTokyoDayMin": 3,
+    "tokyoDays": 14,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      12
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 21,
+        "gold": 0
+      },
+      {
+        "seen": 33,
+        "mastered": 27,
+        "gold": 0
+      },
+      {
+        "seen": 39,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 45,
+        "mastered": 39,
+        "gold": 0
+      },
+      {
+        "seen": 51,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 57,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 59,
+        "mastered": 53,
+        "gold": 0
+      },
+      {
+        "seen": 61,
+        "mastered": 57,
+        "gold": 0
+      },
+      {
+        "seen": 63,
+        "mastered": 59,
+        "gold": 0
+      }
+    ],
+    "finish": "321:00:00",
+    "finishSec": 1155600,
+    "days": 13.375,
+    "visits": 82,
+    "attentionMin": 243.25,
+    "studyMin": 40,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 211.7874,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "395414986852.32",
+    "studyRounds": 81,
+    "kpEarned": 224,
+    "kpSpent": 0,
+    "kpLeft": "224",
+    "mastered": 59,
+    "clock": "647",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "732",
+    "cache": "0",
+    "clockPct": 41.3155,
+    "milestonesPct": 5.5556,
+    "ordersPct": 6.3857,
+    "labPct": 46.7433,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "3",
+    "analyses": 61,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "24:00:00",
+      "72:00:00",
+      "132:00:00",
+      "216:00:00",
+      "321:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "12420",
+      "rp": "2630400",
+      "pd": "13",
+      "multiple": 211.7874,
+      "effectiveRatio": 2.8029,
+      "debrief": "1148160",
+      "restoredMultiple": 304.2319
+    },
+    "labAt": "09:00:00",
+    "pdAfterLab": "71",
+    "policy": "one"
+  },
+  {
+    "profile": "scroll",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 61,
+    "masteryBps": 1421,
+    "questionCount": 216,
+    "quizMinPerDay": 2.9691,
+    "peakTokyoDayMin": 3,
+    "tokyoDays": 13,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      6
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 21,
+        "gold": 0
+      },
+      {
+        "seen": 33,
+        "mastered": 27,
+        "gold": 0
+      },
+      {
+        "seen": 39,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 45,
+        "mastered": 39,
+        "gold": 0
+      },
+      {
+        "seen": 51,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 57,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 59,
+        "mastered": 53,
+        "gold": 0
+      },
+      {
+        "seen": 61,
+        "mastered": 54,
+        "gold": 0
+      }
+    ],
+    "finish": "291:00:00",
+    "finishSec": 1047600,
+    "days": 12.125,
+    "visits": 74,
+    "attentionMin": 219.25,
+    "studyMin": 36,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 211.7874,
+    "claims": 14,
+    "claimedRP": "73785936712.02",
+    "awayRP": "357714644128.68",
+    "studyRounds": 73,
+    "kpEarned": 200,
+    "kpSpent": 192,
+    "kpLeft": "8",
+    "mastered": 54,
+    "clock": "587",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "792",
+    "cache": "0",
+    "clockPct": 37.484,
+    "milestonesPct": 5.5556,
+    "ordersPct": 6.3857,
+    "labPct": 50.5747,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "3",
+    "analyses": 66,
+    "byTier": [
+      2,
+      1,
+      11
+    ],
+    "pageAt": [
+      "15:00:00",
+      "60:00:00",
+      "120:00:00",
+      "195:00:00",
+      "291:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "12420",
+      "rp": "2630400",
+      "pd": "13",
+      "multiple": 211.7874,
+      "effectiveRatio": 2.8029,
+      "debrief": "1148160",
+      "restoredMultiple": 304.2319
+    },
+    "labAt": "06:00:00",
+    "pdAfterLab": "65",
+    "policy": "one"
+  },
+  {
+    "profile": "twice",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 76,
+    "masteryBps": 2000,
+    "questionCount": 306,
+    "quizMinPerDay": 3.6429,
+    "peakTokyoDayMin": 5,
+    "tokyoDays": 15,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      30,
+      26,
+      16,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 72,
+        "mastered": 66,
+        "gold": 0
+      },
+      {
+        "seen": 76,
+        "mastered": 72,
+        "gold": 0
+      },
+      {
+        "seen": 76,
+        "mastered": 76,
+        "gold": 0
+      },
+      {
+        "seen": 76,
+        "mastered": 76,
+        "gold": 0
+      }
+    ],
+    "finish": "336:00:00",
+    "finishSec": 1209600,
+    "days": 14,
+    "visits": 29,
+    "attentionMin": 140.25,
+    "studyMin": 51,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 110.4606,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "389061072539.1",
+    "studyRounds": 104,
+    "kpEarned": 224,
+    "kpSpent": 0,
+    "kpLeft": "224",
+    "mastered": 76,
+    "clock": "661",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "720",
+    "cache": "0",
+    "clockPct": 42.1556,
+    "milestonesPct": 5.5485,
+    "ordersPct": 6.3776,
+    "labPct": 45.9184,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "5",
+    "analyses": 60,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "36:00:00",
+      "84:00:00",
+      "156:00:00",
+      "240:00:00",
+      "336:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "61765",
+      "rp": "6822600",
+      "pd": "12",
+      "multiple": 110.4606,
+      "effectiveRatio": 2.8029,
+      "debrief": "2978040",
+      "restoredMultiple": 158.6763
+    },
+    "labAt": "24:00:00",
+    "pdAfterLab": "85",
+    "policy": "queue"
+  },
+  {
+    "profile": "twice",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 69,
+    "masteryBps": 1578,
+    "questionCount": 234,
+    "quizMinPerDay": 3.5455,
+    "peakTokyoDayMin": 4,
+    "tokyoDays": 12,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 69,
+        "mastered": 60,
+        "gold": 0
+      }
+    ],
+    "finish": "264:00:00",
+    "finishSec": 950400,
+    "days": 11,
+    "visits": 23,
+    "attentionMin": 110.25,
+    "studyMin": 39,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 110.4606,
+    "claims": 12,
+    "claimedRP": "180931447227.375",
+    "awayRP": "299635586991",
+    "studyRounds": 79,
+    "kpEarned": 176,
+    "kpSpent": 168,
+    "kpLeft": "8",
+    "mastered": 60,
+    "clock": "517",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "864",
+    "cache": "0",
+    "clockPct": 32.9719,
+    "milestonesPct": 5.5485,
+    "ordersPct": 6.3776,
+    "labPct": 55.102,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "5",
+    "analyses": 72,
+    "byTier": [
+      2,
+      0,
+      10
+    ],
+    "pageAt": [
+      "36:00:00",
+      "72:00:00",
+      "120:00:00",
+      "180:00:00",
+      "264:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "61765",
+      "rp": "6822600",
+      "pd": "12",
+      "multiple": 110.4606,
+      "effectiveRatio": 2.8029,
+      "debrief": "2978040",
+      "restoredMultiple": 158.6763
+    },
+    "labAt": "24:00:00",
+    "pdAfterLab": "85",
+    "policy": "queue"
+  },
+  {
+    "profile": "three",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 76,
+    "masteryBps": 2000,
+    "questionCount": 306,
+    "quizMinPerDay": 3.7317,
+    "peakTokyoDayMin": 5,
+    "tokyoDays": 15,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      30,
+      26,
+      16,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 72,
+        "mastered": 66,
+        "gold": 0
+      },
+      {
+        "seen": 76,
+        "mastered": 72,
+        "gold": 0
+      },
+      {
+        "seen": 76,
+        "mastered": 76,
+        "gold": 0
+      },
+      {
+        "seen": 76,
+        "mastered": 76,
+        "gold": 0
+      }
+    ],
+    "finish": "328:00:00",
+    "finishSec": 1180800,
+    "days": 13.6667,
+    "visits": 42,
+    "attentionMin": 205.25,
+    "studyMin": 51,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 110.4606,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "393168347095.5",
+    "studyRounds": 104,
+    "kpEarned": 224,
+    "kpSpent": 0,
+    "kpLeft": "224",
+    "mastered": 76,
+    "clock": "653",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "732",
+    "cache": "0",
+    "clockPct": 41.5394,
+    "milestonesPct": 5.5344,
+    "ordersPct": 6.3613,
+    "labPct": 46.5649,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "9",
+    "analyses": 61,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "32:00:00",
+      "80:00:00",
+      "144:00:00",
+      "224:00:00",
+      "328:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "61765",
+      "rp": "6822600",
+      "pd": "12",
+      "multiple": 110.4606,
+      "effectiveRatio": 2.8029,
+      "debrief": "2978040",
+      "restoredMultiple": 158.6763
+    },
+    "labAt": "16:00:00",
+    "pdAfterLab": "77",
+    "policy": "queue"
+  },
+  {
+    "profile": "three",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 72,
+    "masteryBps": 1578,
+    "questionCount": 240,
+    "quizMinPerDay": 3.7498,
+    "peakTokyoDayMin": 4,
+    "tokyoDays": 12,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      6
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 72,
+        "mastered": 60,
+        "gold": 0
+      }
+    ],
+    "finish": "256:01:00",
+    "finishSec": 921660,
+    "days": 10.6674,
+    "visits": 33,
+    "attentionMin": 161.25,
+    "studyMin": 40,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 110.4606,
+    "claims": 13,
+    "claimedRP": "187849352626.65",
+    "awayRP": "294906799077.3",
+    "studyRounds": 80,
+    "kpEarned": 184,
+    "kpSpent": 184,
+    "kpLeft": "0",
+    "mastered": 60,
+    "clock": "509",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "876",
+    "cache": "0",
+    "clockPct": 32.3791,
+    "milestonesPct": 5.5344,
+    "ordersPct": 6.3613,
+    "labPct": 55.7252,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "9",
+    "analyses": 73,
+    "byTier": [
+      2,
+      0,
+      11
+    ],
+    "pageAt": [
+      "24:00:00",
+      "64:00:00",
+      "112:01:00",
+      "184:00:00",
+      "256:01:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "61765",
+      "rp": "6822600",
+      "pd": "12",
+      "multiple": 110.4606,
+      "effectiveRatio": 2.8029,
+      "debrief": "2978040",
+      "restoredMultiple": 158.6763
+    },
+    "labAt": "16:00:00",
+    "pdAfterLab": "77",
+    "policy": "queue"
+  },
+  {
+    "profile": "overnight",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 76,
+    "masteryBps": 2000,
+    "questionCount": 306,
+    "quizMinPerDay": 3.4,
+    "peakTokyoDayMin": 4.6667,
+    "tokyoDays": 16,
+    "dailyAnswers": [
+      6,
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      28,
+      22,
+      16,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 72,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 76,
+        "mastered": 66,
+        "gold": 0
+      },
+      {
+        "seen": 76,
+        "mastered": 72,
+        "gold": 0
+      },
+      {
+        "seen": 76,
+        "mastered": 76,
+        "gold": 0
+      },
+      {
+        "seen": 76,
+        "mastered": 76,
+        "gold": 0
+      }
+    ],
+    "finish": "360:00:00",
+    "finishSec": 1296000,
+    "days": 15,
+    "visits": 16,
+    "attentionMin": 75.25,
+    "studyMin": 51,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 110.4606,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "400321313247.15",
+    "studyRounds": 104,
+    "kpEarned": 232,
+    "kpSpent": 0,
+    "kpLeft": "232",
+    "mastered": 76,
+    "clock": "685",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "696",
+    "cache": "0",
+    "clockPct": 43.6862,
+    "milestonesPct": 5.5485,
+    "ordersPct": 6.3776,
+    "labPct": 44.3878,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "5",
+    "analyses": 58,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "48:00:00",
+      "120:00:00",
+      "168:00:00",
+      "264:00:00",
+      "360:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "61765",
+      "rp": "6822600",
+      "pd": "12",
+      "multiple": 110.4606,
+      "effectiveRatio": 2.8029,
+      "debrief": "2978040",
+      "restoredMultiple": 158.6763
+    },
+    "labAt": "48:00:00",
+    "pdAfterLab": "109",
+    "policy": "queue"
+  },
+  {
+    "profile": "overnight",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 72,
+    "masteryBps": 1578,
+    "questionCount": 240,
+    "quizMinPerDay": 3.3333,
+    "peakTokyoDayMin": 4,
+    "tokyoDays": 13,
+    "dailyAnswers": [
+      6,
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 72,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 72,
+        "mastered": 60,
+        "gold": 0
+      }
+    ],
+    "finish": "288:00:00",
+    "finishSec": 1036800,
+    "days": 12,
+    "visits": 13,
+    "attentionMin": 60.25,
+    "studyMin": 40,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 110.4606,
+    "claims": 12,
+    "claimedRP": "183658961260.125",
+    "awayRP": "302024365846.65",
+    "studyRounds": 81,
+    "kpEarned": 184,
+    "kpSpent": 168,
+    "kpLeft": "16",
+    "mastered": 60,
+    "clock": "541",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "840",
+    "cache": "0",
+    "clockPct": 34.5026,
+    "milestonesPct": 5.5485,
+    "ordersPct": 6.3776,
+    "labPct": 53.5714,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "5",
+    "analyses": 70,
+    "byTier": [
+      2,
+      0,
+      10
+    ],
+    "pageAt": [
+      "48:00:00",
+      "96:00:00",
+      "144:00:00",
+      "216:00:00",
+      "288:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "61765",
+      "rp": "6822600",
+      "pd": "12",
+      "multiple": 110.4606,
+      "effectiveRatio": 2.8029,
+      "debrief": "2978040",
+      "restoredMultiple": 158.6763
+    },
+    "labAt": "48:00:00",
+    "pdAfterLab": "109",
+    "policy": "queue"
+  },
+  {
+    "profile": "scroll",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 76,
+    "masteryBps": 2000,
+    "questionCount": 306,
+    "quizMinPerDay": 3.8491,
+    "peakTokyoDayMin": 5,
+    "tokyoDays": 14,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      30,
+      26,
+      16
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 72,
+        "mastered": 66,
+        "gold": 0
+      },
+      {
+        "seen": 76,
+        "mastered": 72,
+        "gold": 0
+      },
+      {
+        "seen": 76,
+        "mastered": 76,
+        "gold": 0
+      }
+    ],
+    "finish": "318:00:00",
+    "finishSec": 1144800,
+    "days": 13.25,
+    "visits": 81,
+    "attentionMin": 240.25,
+    "studyMin": 51,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 179.821,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "398034029924.88",
+    "studyRounds": 104,
+    "kpEarned": 224,
+    "kpSpent": 0,
+    "kpLeft": "224",
+    "mastered": 76,
+    "clock": "641",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "744",
+    "cache": "0",
+    "clockPct": 40.7761,
+    "milestonesPct": 5.5344,
+    "ordersPct": 6.3613,
+    "labPct": 47.3282,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "9",
+    "analyses": 62,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "24:00:00",
+      "72:00:00",
+      "132:00:00",
+      "216:00:00",
+      "318:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "15085",
+      "rp": "2712600",
+      "pd": "13",
+      "multiple": 179.821,
+      "effectiveRatio": 2.8029,
+      "debrief": "1184040",
+      "restoredMultiple": 258.3122
+    },
+    "labAt": "09:00:00",
+    "pdAfterLab": "71",
+    "policy": "queue"
+  },
+  {
+    "profile": "scroll",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R1",
+    "rosterSize": 76,
+    "seen": 66,
+    "masteryBps": 1578,
+    "questionCount": 234,
+    "quizMinPerDay": 3.8519,
+    "peakTokyoDayMin": 4,
+    "tokyoDays": 11,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 60,
+        "gold": 0
+      }
+    ],
+    "finish": "243:00:00",
+    "finishSec": 874800,
+    "days": 10.125,
+    "visits": 62,
+    "attentionMin": 183.25,
+    "studyMin": 39,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 179.821,
+    "claims": 13,
+    "claimedRP": "182339375151.375",
+    "awayRP": "297091643748.48",
+    "studyRounds": 78,
+    "kpEarned": 176,
+    "kpSpent": 176,
+    "kpLeft": "0",
+    "mastered": 60,
+    "clock": "491",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "888",
+    "cache": "0",
+    "clockPct": 31.3538,
+    "milestonesPct": 5.5556,
+    "ordersPct": 6.3857,
+    "labPct": 56.705,
+    "cachePct": 0,
+    "pdSpent": "1563",
+    "pdLeft": "3",
+    "analyses": 74,
+    "byTier": [
+      2,
+      1,
+      10
+    ],
+    "pageAt": [
+      "15:00:00",
+      "51:00:00",
+      "102:00:00",
+      "168:01:00",
+      "243:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "15085",
+      "rp": "2712600",
+      "pd": "13",
+      "multiple": 179.821,
+      "effectiveRatio": 2.8029,
+      "debrief": "1184040",
+      "restoredMultiple": 258.3122
+    },
+    "labAt": "06:00:00",
+    "pdAfterLab": "65",
+    "policy": "queue"
+  },
+  {
+    "profile": "active",
+    "plan": "plain",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 0,
+    "masteryBps": 0,
+    "questionCount": 0,
+    "quizMinPerDay": 0,
+    "peakTokyoDayMin": 0,
+    "tokyoDays": 11,
+    "dailyAnswers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      }
+    ],
+    "finish": "240:00:00",
+    "finishSec": 864000,
+    "days": 10,
+    "visits": 11,
+    "attentionMin": 9600.25,
+    "studyMin": 0,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 0.1948,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "763103700000",
+    "studyRounds": 0,
+    "kpEarned": 0,
+    "kpSpent": 0,
+    "kpLeft": "0",
+    "mastered": 0,
+    "clock": "489",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "1116",
+    "cache": "0",
+    "clockPct": 27.2879,
+    "milestonesPct": 4.8549,
+    "ordersPct": 5.5804,
+    "labPct": 62.2768,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "10",
+    "analyses": 93,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "09:30:30",
+      "48:00:00",
+      "96:00:00",
+      "156:30:00",
+      "240:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "391830356160",
+      "rp": "76310370000",
+      "pd": "16",
+      "multiple": 0.1948,
+      "effectiveRatio": 2.8029,
+      "debrief": "137581470000",
+      "restoredMultiple": 0.5459
+    },
+    "labAt": "01:27:30",
+    "pdAfterLab": "104",
+    "policy": "one"
+  },
+  {
+    "profile": "active",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 9,
+    "masteryBps": 240,
+    "questionCount": 30,
+    "quizMinPerDay": 0.5,
+    "peakTokyoDayMin": 0.5,
+    "tokyoDays": 11,
+    "dailyAnswers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 9,
+        "gold": 0
+      }
+    ],
+    "finish": "240:00:00",
+    "finishSec": 864000,
+    "days": 10,
+    "visits": 11,
+    "attentionMin": 9600.25,
+    "studyMin": 5,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 0.1948,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "770429495520",
+    "studyRounds": 11,
+    "kpEarned": 40,
+    "kpSpent": 0,
+    "kpLeft": "40",
+    "mastered": 9,
+    "clock": "489",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "1116",
+    "cache": "0",
+    "clockPct": 27.2879,
+    "milestonesPct": 4.8549,
+    "ordersPct": 5.5804,
+    "labPct": 62.2768,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "10",
+    "analyses": 93,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "09:30:45",
+      "48:00:00",
+      "96:00:00",
+      "156:04:30",
+      "240:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "391717052440",
+      "rp": "76310370000",
+      "pd": "16",
+      "multiple": 0.1948,
+      "effectiveRatio": 2.8029,
+      "debrief": "137581470000",
+      "restoredMultiple": 0.546
+    },
+    "labAt": "01:29:15",
+    "pdAfterLab": "104",
+    "policy": "one"
+  },
+  {
+    "profile": "active",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 9,
+    "masteryBps": 240,
+    "questionCount": 30,
+    "quizMinPerDay": 0.5305,
+    "peakTokyoDayMin": 0.5,
+    "tokyoDays": 10,
+    "dailyAnswers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 9,
+        "gold": 0
+      }
+    ],
+    "finish": "226:11:30",
+    "finishSec": 814290,
+    "days": 9.4247,
+    "visits": 10,
+    "attentionMin": 9251.75,
+    "studyMin": 5,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 0.1948,
+    "claims": 2,
+    "claimedRP": "277364243520",
+    "awayRP": "692287676640",
+    "studyRounds": 10,
+    "kpEarned": 40,
+    "kpSpent": 32,
+    "kpLeft": "8",
+    "mastered": 9,
+    "clock": "461",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "1140",
+    "cache": "0",
+    "clockPct": 25.783,
+    "milestonesPct": 4.8658,
+    "ordersPct": 5.5928,
+    "labPct": 63.7584,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "6",
+    "analyses": 95,
+    "byTier": [
+      0,
+      0,
+      2
+    ],
+    "pageAt": [
+      "09:30:45",
+      "48:00:00",
+      "87:30:30",
+      "151:00:30",
+      "226:11:30"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "391717052440",
+      "rp": "76310370000",
+      "pd": "16",
+      "multiple": 0.1948,
+      "effectiveRatio": 2.8029,
+      "debrief": "137581470000",
+      "restoredMultiple": 0.546
+    },
+    "labAt": "01:29:15",
+    "pdAfterLab": "104",
+    "policy": "one"
+  },
+  {
+    "profile": "twice",
+    "plan": "plain",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 0,
+    "masteryBps": 0,
+    "questionCount": 0,
+    "quizMinPerDay": 0,
+    "peakTokyoDayMin": 0,
+    "tokyoDays": 18,
+    "dailyAnswers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      }
+    ],
+    "finish": "408:00:00",
+    "finishSec": 1468800,
+    "days": 17,
+    "visits": 35,
+    "attentionMin": 170.25,
+    "studyMin": 0,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 83.4067,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "3548083181760",
+    "studyRounds": 0,
+    "kpEarned": 0,
+    "kpSpent": 0,
+    "kpLeft": "0",
+    "mastered": 0,
+    "clock": "805",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "792",
+    "cache": "0",
+    "clockPct": 45.1233,
+    "milestonesPct": 4.8767,
+    "ordersPct": 5.6054,
+    "labPct": 44.3946,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "2",
+    "analyses": 66,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "48:00:00",
+      "96:00:00",
+      "180:00:00",
+      "276:00:00",
+      "408:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "370560",
+      "rp": "30907200",
+      "pd": "12",
+      "multiple": 83.4067,
+      "effectiveRatio": 2.8029,
+      "debrief": "13490880",
+      "restoredMultiple": 119.8135
+    },
+    "labAt": "24:00:00",
+    "pdAfterLab": "85",
+    "policy": "one"
+  },
+  {
+    "profile": "twice",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 26,
+    "masteryBps": 640,
+    "questionCount": 102,
+    "quizMinPerDay": 1,
+    "peakTokyoDayMin": 1,
+    "tokyoDays": 18,
+    "dailyAnswers": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 15,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 21,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 20,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 22,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 26,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 26,
+        "mastered": 24,
+        "gold": 0
+      }
+    ],
+    "finish": "408:00:00",
+    "finishSec": 1468800,
+    "days": 17,
+    "visits": 35,
+    "attentionMin": 170.25,
+    "studyMin": 17,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 84.2693,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "3677284798106.4",
+    "studyRounds": 35,
+    "kpEarned": 136,
+    "kpSpent": 0,
+    "kpLeft": "136",
+    "mastered": 24,
+    "clock": "805",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "804",
+    "cache": "0",
+    "clockPct": 44.8218,
+    "milestonesPct": 4.8441,
+    "ordersPct": 5.5679,
+    "labPct": 44.7661,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "14",
+    "analyses": 67,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "48:00:00",
+      "96:00:00",
+      "180:00:00",
+      "276:00:00",
+      "408:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "351160",
+      "rp": "29592000",
+      "pd": "12",
+      "multiple": 84.2693,
+      "effectiveRatio": 2.8029,
+      "debrief": "12916800",
+      "restoredMultiple": 121.0525
+    },
+    "labAt": "24:00:00",
+    "pdAfterLab": "85",
+    "policy": "one"
+  },
+  {
+    "profile": "twice",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 75,
+    "masteryBps": 2000,
+    "questionCount": 327,
+    "quizMinPerDay": 3.4063,
+    "peakTokyoDayMin": 5,
+    "tokyoDays": 17,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      30,
+      24,
+      15,
+      12,
+      12,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 72,
+        "mastered": 66,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 72,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 75,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 75,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 75,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 75,
+        "gold": 0
+      }
+    ],
+    "finish": "384:00:00",
+    "finishSec": 1382400,
+    "days": 16,
+    "visits": 33,
+    "attentionMin": 160.25,
+    "studyMin": 54.5,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 82.287,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "3717078644448",
+    "studyRounds": 109,
+    "kpEarned": 256,
+    "kpSpent": 0,
+    "kpLeft": "256",
+    "mastered": 75,
+    "clock": "757",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "840",
+    "cache": "0",
+    "clockPct": 42.4327,
+    "milestonesPct": 4.8767,
+    "ordersPct": 5.6054,
+    "labPct": 47.0852,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "2",
+    "analyses": 70,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "48:00:00",
+      "96:00:00",
+      "180:00:00",
+      "264:00:00",
+      "384:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "415560",
+      "rp": "34195200",
+      "pd": "12",
+      "multiple": 82.287,
+      "effectiveRatio": 2.8029,
+      "debrief": "14926080",
+      "restoredMultiple": 118.205
+    },
+    "labAt": "24:00:00",
+    "pdAfterLab": "85",
+    "policy": "queue"
+  },
+  {
+    "profile": "twice",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 24,
+    "masteryBps": 586,
+    "questionCount": 90,
+    "quizMinPerDay": 1,
+    "peakTokyoDayMin": 1,
+    "tokyoDays": 16,
+    "dailyAnswers": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 15,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 21,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 20,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 22,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 22,
+        "gold": 0
+      }
+    ],
+    "finish": "360:00:00",
+    "finishSec": 1296000,
+    "days": 15,
+    "visits": 31,
+    "attentionMin": 150.25,
+    "studyMin": 15,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 84.2693,
+    "claims": 9,
+    "claimedRP": "880985168622",
+    "awayRP": "3197584388934",
+    "studyRounds": 31,
+    "kpEarned": 120,
+    "kpSpent": 112,
+    "kpLeft": "8",
+    "mastered": 22,
+    "clock": "709",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "888",
+    "cache": "0",
+    "clockPct": 39.7422,
+    "milestonesPct": 4.8767,
+    "ordersPct": 5.6054,
+    "labPct": 49.7758,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "2",
+    "analyses": 74,
+    "byTier": [
+      2,
+      1,
+      6
+    ],
+    "pageAt": [
+      "36:00:30",
+      "96:00:00",
+      "156:00:00",
+      "240:00:00",
+      "360:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "351160",
+      "rp": "29592000",
+      "pd": "12",
+      "multiple": 84.2693,
+      "effectiveRatio": 2.8029,
+      "debrief": "12916800",
+      "restoredMultiple": 121.0525
+    },
+    "labAt": "24:00:00",
+    "pdAfterLab": "85",
+    "policy": "one"
+  },
+  {
+    "profile": "twice",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 75,
+    "masteryBps": 1920,
+    "questionCount": 276,
+    "quizMinPerDay": 3.6797,
+    "peakTokyoDayMin": 5,
+    "tokyoDays": 13,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      30,
+      12
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 72,
+        "mastered": 66,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 72,
+        "gold": 0
+      }
+    ],
+    "finish": "300:01:30",
+    "finishSec": 1080090,
+    "days": 12.501,
+    "visits": 26,
+    "attentionMin": 126.75,
+    "studyMin": 46,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 82.287,
+    "claims": 15,
+    "claimedRP": "1826211207600",
+    "awayRP": "2771118076896",
+    "studyRounds": 92,
+    "kpEarned": 208,
+    "kpSpent": 208,
+    "kpLeft": "0",
+    "mastered": 72,
+    "clock": "589",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "1008",
+    "cache": "0",
+    "clockPct": 33.0157,
+    "milestonesPct": 4.8767,
+    "ordersPct": 5.6054,
+    "labPct": 56.5022,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "2",
+    "analyses": 84,
+    "byTier": [
+      2,
+      1,
+      12
+    ],
+    "pageAt": [
+      "36:00:00",
+      "84:00:00",
+      "132:01:00",
+      "204:01:00",
+      "300:01:30"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "415560",
+      "rp": "34195200",
+      "pd": "12",
+      "multiple": 82.287,
+      "effectiveRatio": 2.8029,
+      "debrief": "14926080",
+      "restoredMultiple": 118.205
+    },
+    "labAt": "24:00:00",
+    "pdAfterLab": "85",
+    "policy": "queue"
+  },
+  {
+    "profile": "three",
+    "plan": "plain",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 0,
+    "masteryBps": 0,
+    "questionCount": 0,
+    "quizMinPerDay": 0,
+    "peakTokyoDayMin": 0,
+    "tokyoDays": 18,
+    "dailyAnswers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      }
+    ],
+    "finish": "400:00:00",
+    "finishSec": 1440000,
+    "days": 16.6667,
+    "visits": 51,
+    "attentionMin": 250.25,
+    "studyMin": 0,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 83.4067,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "3576745391040",
+    "studyRounds": 0,
+    "kpEarned": 0,
+    "kpSpent": 0,
+    "kpLeft": "0",
+    "mastered": 0,
+    "clock": "797",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "804",
+    "cache": "0",
+    "clockPct": 44.5749,
+    "milestonesPct": 4.8658,
+    "ordersPct": 5.5928,
+    "labPct": 44.9664,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "6",
+    "analyses": 67,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "32:00:00",
+      "96:00:00",
+      "168:00:00",
+      "272:00:00",
+      "400:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "370560",
+      "rp": "30907200",
+      "pd": "12",
+      "multiple": 83.4067,
+      "effectiveRatio": 2.8029,
+      "debrief": "13490880",
+      "restoredMultiple": 119.8135
+    },
+    "labAt": "24:00:00",
+    "pdAfterLab": "93",
+    "policy": "one"
+  },
+  {
+    "profile": "three",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 38,
+    "masteryBps": 880,
+    "questionCount": 147,
+    "quizMinPerDay": 1.5,
+    "peakTokyoDayMin": 1.5,
+    "tokyoDays": 17,
+    "dailyAnswers": [
+      6,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      6
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 21,
+        "mastered": 15,
+        "gold": 0
+      },
+      {
+        "seen": 21,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 27,
+        "mastered": 21,
+        "gold": 0
+      },
+      {
+        "seen": 27,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 27,
+        "gold": 0
+      },
+      {
+        "seen": 33,
+        "mastered": 27,
+        "gold": 0
+      },
+      {
+        "seen": 33,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 33,
+        "mastered": 33,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 33,
+        "gold": 0
+      },
+      {
+        "seen": 38,
+        "mastered": 33,
+        "gold": 0
+      }
+    ],
+    "finish": "392:00:00",
+    "finishSec": 1411200,
+    "days": 16.3333,
+    "visits": 50,
+    "attentionMin": 245.25,
+    "studyMin": 24.5,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 84.2693,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "3680461347019.2",
+    "studyRounds": 50,
+    "kpEarned": 196,
+    "kpSpent": 0,
+    "kpLeft": "196",
+    "mastered": 33,
+    "clock": "781",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "828",
+    "cache": "0",
+    "clockPct": 43.4855,
+    "milestonesPct": 4.8441,
+    "ordersPct": 5.5679,
+    "labPct": 46.1024,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "14",
+    "analyses": 69,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "32:00:00",
+      "88:00:00",
+      "168:00:00",
+      "264:00:00",
+      "392:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "351160",
+      "rp": "29592000",
+      "pd": "12",
+      "multiple": 84.2693,
+      "effectiveRatio": 2.8029,
+      "debrief": "12916800",
+      "restoredMultiple": 121.0525
+    },
+    "labAt": "24:00:00",
+    "pdAfterLab": "93",
+    "policy": "one"
+  },
+  {
+    "profile": "three",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 75,
+    "masteryBps": 2000,
+    "questionCount": 327,
+    "quizMinPerDay": 3.4787,
+    "peakTokyoDayMin": 5,
+    "tokyoDays": 17,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      30,
+      24,
+      15,
+      12,
+      12,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 72,
+        "mastered": 66,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 72,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 75,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 75,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 75,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 75,
+        "gold": 0
+      }
+    ],
+    "finish": "376:00:00",
+    "finishSec": 1353600,
+    "days": 15.6667,
+    "visits": 48,
+    "attentionMin": 235.25,
+    "studyMin": 54.5,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 82.287,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "3752583779808",
+    "studyRounds": 109,
+    "kpEarned": 256,
+    "kpSpent": 0,
+    "kpLeft": "256",
+    "mastered": 75,
+    "clock": "749",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "852",
+    "cache": "0",
+    "clockPct": 41.8904,
+    "milestonesPct": 4.8658,
+    "ordersPct": 5.5928,
+    "labPct": 47.651,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "6",
+    "analyses": 71,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "32:00:00",
+      "88:00:00",
+      "160:00:00",
+      "256:00:00",
+      "376:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "415560",
+      "rp": "34195200",
+      "pd": "12",
+      "multiple": 82.287,
+      "effectiveRatio": 2.8029,
+      "debrief": "14926080",
+      "restoredMultiple": 118.205
+    },
+    "labAt": "24:00:00",
+    "pdAfterLab": "93",
+    "policy": "queue"
+  },
+  {
+    "profile": "three",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 33,
+    "masteryBps": 800,
+    "questionCount": 120,
+    "quizMinPerDay": 1.5,
+    "peakTokyoDayMin": 1.5,
+    "tokyoDays": 14,
+    "dailyAnswers": [
+      6,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      6
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 21,
+        "mastered": 15,
+        "gold": 0
+      },
+      {
+        "seen": 21,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 27,
+        "mastered": 21,
+        "gold": 0
+      },
+      {
+        "seen": 27,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 27,
+        "gold": 0
+      },
+      {
+        "seen": 33,
+        "mastered": 27,
+        "gold": 0
+      },
+      {
+        "seen": 33,
+        "mastered": 30,
+        "gold": 0
+      }
+    ],
+    "finish": "320:00:00",
+    "finishSec": 1152000,
+    "days": 13.3333,
+    "visits": 41,
+    "attentionMin": 200.25,
+    "studyMin": 20,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 84.2693,
+    "claims": 12,
+    "claimedRP": "1290781644048",
+    "awayRP": "2942973496843.2",
+    "studyRounds": 41,
+    "kpEarned": 160,
+    "kpSpent": 156,
+    "kpLeft": "4",
+    "mastered": 30,
+    "clock": "637",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "960",
+    "cache": "0",
+    "clockPct": 35.7063,
+    "milestonesPct": 4.8767,
+    "ordersPct": 5.6054,
+    "labPct": 53.8117,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "2",
+    "analyses": 80,
+    "byTier": [
+      3,
+      0,
+      9
+    ],
+    "pageAt": [
+      "32:00:00",
+      "80:00:00",
+      "144:00:00",
+      "224:00:00",
+      "320:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "351160",
+      "rp": "29592000",
+      "pd": "12",
+      "multiple": 84.2693,
+      "effectiveRatio": 2.8029,
+      "debrief": "12916800",
+      "restoredMultiple": 121.0525
+    },
+    "labAt": "24:00:00",
+    "pdAfterLab": "114",
+    "policy": "one"
+  },
+  {
+    "profile": "three",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 75,
+    "masteryBps": 1920,
+    "questionCount": 276,
+    "quizMinPerDay": 3.833,
+    "peakTokyoDayMin": 5,
+    "tokyoDays": 13,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      30,
+      12
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 72,
+        "mastered": 66,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 72,
+        "gold": 0
+      }
+    ],
+    "finish": "288:01:30",
+    "finishSec": 1036890,
+    "days": 12.001,
+    "visits": 37,
+    "attentionMin": 181.75,
+    "studyMin": 46,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 82.287,
+    "claims": 15,
+    "claimedRP": "1802153340624",
+    "awayRP": "2758894103232",
+    "studyRounds": 92,
+    "kpEarned": 208,
+    "kpSpent": 208,
+    "kpLeft": "0",
+    "mastered": 72,
+    "clock": "573",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "1032",
+    "cache": "0",
+    "clockPct": 31.9754,
+    "milestonesPct": 4.8549,
+    "ordersPct": 5.5804,
+    "labPct": 57.5893,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "10",
+    "analyses": 86,
+    "byTier": [
+      2,
+      1,
+      12
+    ],
+    "pageAt": [
+      "32:00:00",
+      "72:00:00",
+      "128:00:00",
+      "200:00:00",
+      "288:01:30"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "415560",
+      "rp": "34195200",
+      "pd": "12",
+      "multiple": 82.287,
+      "effectiveRatio": 2.8029,
+      "debrief": "14926080",
+      "restoredMultiple": 118.205
+    },
+    "labAt": "16:00:00",
+    "pdAfterLab": "77",
+    "policy": "queue"
+  },
+  {
+    "profile": "overnight",
+    "plan": "plain",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 0,
+    "masteryBps": 0,
+    "questionCount": 0,
+    "quizMinPerDay": 0,
+    "peakTokyoDayMin": 0,
+    "tokyoDays": 19,
+    "dailyAnswers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      }
+    ],
+    "finish": "432:00:00",
+    "finishSec": 1555200,
+    "days": 18,
+    "visits": 19,
+    "attentionMin": 90.25,
+    "studyMin": 0,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 83.4067,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "3489340812480",
+    "studyRounds": 0,
+    "kpEarned": 0,
+    "kpSpent": 0,
+    "kpLeft": "0",
+    "mastered": 0,
+    "clock": "829",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "768",
+    "cache": "0",
+    "clockPct": 46.4686,
+    "milestonesPct": 4.8767,
+    "ordersPct": 5.6054,
+    "labPct": 43.0493,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "2",
+    "analyses": 64,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "72:00:00",
+      "120:00:00",
+      "216:00:00",
+      "312:00:00",
+      "432:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "370560",
+      "rp": "30907200",
+      "pd": "12",
+      "multiple": 83.4067,
+      "effectiveRatio": 2.8029,
+      "debrief": "13490880",
+      "restoredMultiple": 119.8135
+    },
+    "labAt": "48:00:00",
+    "pdAfterLab": "109",
+    "policy": "one"
+  },
+  {
+    "profile": "overnight",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 15,
+    "masteryBps": 320,
+    "questionCount": 54,
+    "quizMinPerDay": 0.5,
+    "peakTokyoDayMin": 0.5,
+    "tokyoDays": 19,
+    "dailyAnswers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      }
+    ],
+    "finish": "432:00:00",
+    "finishSec": 1555200,
+    "days": 18,
+    "visits": 19,
+    "attentionMin": 90.25,
+    "studyMin": 9,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 84.2693,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "3550350214080",
+    "studyRounds": 19,
+    "kpEarned": 72,
+    "kpSpent": 0,
+    "kpLeft": "72",
+    "mastered": 12,
+    "clock": "829",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "768",
+    "cache": "0",
+    "clockPct": 46.4686,
+    "milestonesPct": 4.8767,
+    "ordersPct": 5.6054,
+    "labPct": 43.0493,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "2",
+    "analyses": 64,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "72:00:00",
+      "120:00:00",
+      "216:00:00",
+      "312:00:00",
+      "432:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "351160",
+      "rp": "29592000",
+      "pd": "12",
+      "multiple": 84.2693,
+      "effectiveRatio": 2.8029,
+      "debrief": "12916800",
+      "restoredMultiple": 121.0525
+    },
+    "labAt": "48:00:00",
+    "pdAfterLab": "109",
+    "policy": "one"
+  },
+  {
+    "profile": "overnight",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 75,
+    "masteryBps": 2000,
+    "questionCount": 327,
+    "quizMinPerDay": 3.2059,
+    "peakTokyoDayMin": 4.5,
+    "tokyoDays": 18,
+    "dailyAnswers": [
+      6,
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      27,
+      21,
+      15,
+      12,
+      12,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 72,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 66,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 72,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 75,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 75,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 75,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 75,
+        "gold": 0
+      }
+    ],
+    "finish": "408:00:00",
+    "finishSec": 1468800,
+    "days": 17,
+    "visits": 18,
+    "attentionMin": 85.25,
+    "studyMin": 54.5,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 82.287,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "3678437928960",
+    "studyRounds": 109,
+    "kpEarned": 264,
+    "kpSpent": 0,
+    "kpLeft": "264",
+    "mastered": 75,
+    "clock": "781",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "816",
+    "cache": "0",
+    "clockPct": 43.778,
+    "milestonesPct": 4.8767,
+    "ordersPct": 5.6054,
+    "labPct": 45.7399,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "2",
+    "analyses": 68,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "72:00:00",
+      "120:00:00",
+      "192:00:00",
+      "288:00:00",
+      "408:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "415560",
+      "rp": "34195200",
+      "pd": "12",
+      "multiple": 82.287,
+      "effectiveRatio": 2.8029,
+      "debrief": "14926080",
+      "restoredMultiple": 118.205
+    },
+    "labAt": "48:00:00",
+    "pdAfterLab": "109",
+    "policy": "queue"
+  },
+  {
+    "profile": "overnight",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 15,
+    "masteryBps": 320,
+    "questionCount": 51,
+    "quizMinPerDay": 0.5,
+    "peakTokyoDayMin": 0.5,
+    "tokyoDays": 18,
+    "dailyAnswers": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 3,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 6,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 3,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 9,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 9,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 15,
+        "mastered": 12,
+        "gold": 0
+      }
+    ],
+    "finish": "408:00:00",
+    "finishSec": 1468800,
+    "days": 17,
+    "visits": 18,
+    "attentionMin": 85.25,
+    "studyMin": 8.5,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 84.2693,
+    "claims": 5,
+    "claimedRP": "420205852560",
+    "awayRP": "3339433647072",
+    "studyRounds": 18,
+    "kpEarned": 68,
+    "kpSpent": 56,
+    "kpLeft": "12",
+    "mastered": 12,
+    "clock": "781",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "816",
+    "cache": "0",
+    "clockPct": 43.778,
+    "milestonesPct": 4.8767,
+    "ordersPct": 5.6054,
+    "labPct": 45.7399,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "2",
+    "analyses": 68,
+    "byTier": [
+      2,
+      0,
+      3
+    ],
+    "pageAt": [
+      "72:00:00",
+      "120:00:00",
+      "192:00:00",
+      "288:00:00",
+      "408:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "351160",
+      "rp": "29592000",
+      "pd": "12",
+      "multiple": 84.2693,
+      "effectiveRatio": 2.8029,
+      "debrief": "12916800",
+      "restoredMultiple": 121.0525
+    },
+    "labAt": "48:00:00",
+    "pdAfterLab": "109",
+    "policy": "one"
+  },
+  {
+    "profile": "overnight",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 75,
+    "masteryBps": 1920,
+    "questionCount": 288,
+    "quizMinPerDay": 3.4286,
+    "peakTokyoDayMin": 4.5,
+    "tokyoDays": 15,
+    "dailyAnswers": [
+      6,
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      27,
+      21,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 72,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 66,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 72,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 72,
+        "gold": 0
+      }
+    ],
+    "finish": "336:00:00",
+    "finishSec": 1209600,
+    "days": 14,
+    "visits": 15,
+    "attentionMin": 70.25,
+    "studyMin": 48,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 82.287,
+    "claims": 14,
+    "claimedRP": "1755240333600",
+    "awayRP": "2878170251328",
+    "studyRounds": 96,
+    "kpEarned": 216,
+    "kpSpent": 200,
+    "kpLeft": "16",
+    "mastered": 72,
+    "clock": "637",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "960",
+    "cache": "0",
+    "clockPct": 35.7063,
+    "milestonesPct": 4.8767,
+    "ordersPct": 5.6054,
+    "labPct": 53.8117,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "2",
+    "analyses": 80,
+    "byTier": [
+      2,
+      0,
+      12
+    ],
+    "pageAt": [
+      "72:00:00",
+      "120:00:00",
+      "168:00:00",
+      "240:00:00",
+      "336:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "415560",
+      "rp": "34195200",
+      "pd": "12",
+      "multiple": 82.287,
+      "effectiveRatio": 2.8029,
+      "debrief": "14926080",
+      "restoredMultiple": 118.205
+    },
+    "labAt": "48:00:00",
+    "pdAfterLab": "109",
+    "policy": "queue"
+  },
+  {
+    "profile": "scroll",
+    "plan": "plain",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 0,
+    "masteryBps": 0,
+    "questionCount": 0,
+    "quizMinPerDay": 0,
+    "peakTokyoDayMin": 0,
+    "tokyoDays": 17,
+    "dailyAnswers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "progress": [
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 0,
+        "mastered": 0,
+        "gold": 0
+      }
+    ],
+    "finish": "384:00:00",
+    "finishSec": 1382400,
+    "days": 16,
+    "visits": 97,
+    "attentionMin": 288.25,
+    "studyMin": 0,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 257.8824,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "3583425793920",
+    "studyRounds": 0,
+    "kpEarned": 0,
+    "kpSpent": 0,
+    "kpLeft": "0",
+    "mastered": 0,
+    "clock": "773",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "828",
+    "cache": "0",
+    "clockPct": 43.2327,
+    "milestonesPct": 4.8658,
+    "ordersPct": 5.5928,
+    "labPct": 46.3087,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "6",
+    "analyses": 69,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "24:00:00",
+      "81:00:00",
+      "156:00:00",
+      "255:00:00",
+      "384:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "81600",
+      "rp": "21043200",
+      "pd": "12",
+      "multiple": 257.8824,
+      "effectiveRatio": 2.8029,
+      "debrief": "9185280",
+      "restoredMultiple": 370.4471
+    },
+    "labAt": "09:00:00",
+    "pdAfterLab": "71",
+    "policy": "one"
+  },
+  {
+    "profile": "scroll",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 68,
+    "masteryBps": 1653,
+    "questionCount": 276,
+    "quizMinPerDay": 2.9919,
+    "peakTokyoDayMin": 3,
+    "tokyoDays": 16,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      12
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 21,
+        "gold": 0
+      },
+      {
+        "seen": 33,
+        "mastered": 27,
+        "gold": 0
+      },
+      {
+        "seen": 39,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 45,
+        "mastered": 39,
+        "gold": 0
+      },
+      {
+        "seen": 51,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 56,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 59,
+        "mastered": 53,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 58,
+        "gold": 0
+      },
+      {
+        "seen": 62,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 65,
+        "mastered": 62,
+        "gold": 0
+      },
+      {
+        "seen": 68,
+        "mastered": 62,
+        "gold": 0
+      }
+    ],
+    "finish": "369:00:00",
+    "finishSec": 1328400,
+    "days": 15.375,
+    "visits": 94,
+    "attentionMin": 279.25,
+    "studyMin": 46,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 254.3579,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "3762660520227.84",
+    "studyRounds": 93,
+    "kpEarned": 256,
+    "kpSpent": 0,
+    "kpLeft": "256",
+    "mastered": 62,
+    "clock": "743",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "852",
+    "cache": "0",
+    "clockPct": 41.6947,
+    "milestonesPct": 4.8822,
+    "ordersPct": 5.6117,
+    "labPct": 47.8114,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "0",
+    "analyses": 71,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "24:00:00",
+      "81:00:00",
+      "153:00:00",
+      "249:00:00",
+      "369:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "77560",
+      "rp": "19728000",
+      "pd": "12",
+      "multiple": 254.3579,
+      "effectiveRatio": 2.8029,
+      "debrief": "8611200",
+      "restoredMultiple": 365.3842
+    },
+    "labAt": "09:00:00",
+    "pdAfterLab": "71",
+    "policy": "one"
+  },
+  {
+    "profile": "scroll",
+    "plan": "study",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 75,
+    "masteryBps": 2000,
+    "questionCount": 321,
+    "quizMinPerDay": 3.5372,
+    "peakTokyoDayMin": 5,
+    "tokyoDays": 16,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      30,
+      24,
+      15,
+      12,
+      6
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 72,
+        "mastered": 66,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 72,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 75,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 75,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 75,
+        "gold": 0
+      }
+    ],
+    "finish": "363:00:00",
+    "finishSec": 1306800,
+    "days": 15.125,
+    "visits": 92,
+    "attentionMin": 273.25,
+    "studyMin": 53.5,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 187.5508,
+    "claims": 0,
+    "claimedRP": "0",
+    "awayRP": "3767168866099.2",
+    "studyRounds": 108,
+    "kpEarned": 248,
+    "kpSpent": 0,
+    "kpLeft": "248",
+    "mastered": 75,
+    "clock": "731",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "864",
+    "cache": "0",
+    "clockPct": 41.0213,
+    "milestonesPct": 4.8822,
+    "ordersPct": 5.6117,
+    "labPct": 48.4848,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "0",
+    "analyses": 72,
+    "byTier": [
+      0,
+      0,
+      0
+    ],
+    "pageAt": [
+      "24:00:00",
+      "81:00:00",
+      "153:00:00",
+      "249:00:00",
+      "363:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "112200",
+      "rp": "21043200",
+      "pd": "12",
+      "multiple": 187.5508,
+      "effectiveRatio": 2.8029,
+      "debrief": "9185280",
+      "restoredMultiple": 269.416
+    },
+    "labAt": "09:00:00",
+    "pdAfterLab": "71",
+    "policy": "queue"
+  },
+  {
+    "profile": "scroll",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 64,
+    "masteryBps": 1600,
+    "questionCount": 249,
+    "quizMinPerDay": 2.9643,
+    "peakTokyoDayMin": 3,
+    "tokyoDays": 15,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      3
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 21,
+        "gold": 0
+      },
+      {
+        "seen": 33,
+        "mastered": 27,
+        "gold": 0
+      },
+      {
+        "seen": 39,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 45,
+        "mastered": 39,
+        "gold": 0
+      },
+      {
+        "seen": 51,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 56,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 59,
+        "mastered": 53,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 58,
+        "gold": 0
+      },
+      {
+        "seen": 62,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 64,
+        "mastered": 60,
+        "gold": 0
+      }
+    ],
+    "finish": "336:00:00",
+    "finishSec": 1209600,
+    "days": 14,
+    "visits": 85,
+    "attentionMin": 252.25,
+    "studyMin": 41.5,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 254.3579,
+    "claims": 16,
+    "claimedRP": "709463132383.2",
+    "awayRP": "3416509604858.88",
+    "studyRounds": 84,
+    "kpEarned": 228,
+    "kpSpent": 220,
+    "kpLeft": "8",
+    "mastered": 60,
+    "clock": "677",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "924",
+    "cache": "0",
+    "clockPct": 37.8635,
+    "milestonesPct": 4.8658,
+    "ordersPct": 5.5928,
+    "labPct": 51.6779,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "6",
+    "analyses": 77,
+    "byTier": [
+      3,
+      0,
+      13
+    ],
+    "pageAt": [
+      "24:00:00",
+      "75:00:00",
+      "144:00:00",
+      "225:00:00",
+      "336:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "77560",
+      "rp": "19728000",
+      "pd": "12",
+      "multiple": 254.3579,
+      "effectiveRatio": 2.8029,
+      "debrief": "8611200",
+      "restoredMultiple": 365.3842
+    },
+    "labAt": "09:00:00",
+    "pdAfterLab": "71",
+    "policy": "one"
+  },
+  {
+    "profile": "scroll",
+    "plan": "debrief",
+    "tailPct": 35,
+    "ratio": 2.8571,
+    "region": "R2",
+    "rosterSize": 75,
+    "seen": 75,
+    "masteryBps": 1760,
+    "questionCount": 267,
+    "quizMinPerDay": 3.7083,
+    "peakTokyoDayMin": 5,
+    "tokyoDays": 13,
+    "dailyAnswers": [
+      12,
+      18,
+      18,
+      18,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      30,
+      3
+    ],
+    "progress": [
+      {
+        "seen": 6,
+        "mastered": 0,
+        "gold": 0
+      },
+      {
+        "seen": 12,
+        "mastered": 6,
+        "gold": 0
+      },
+      {
+        "seen": 18,
+        "mastered": 12,
+        "gold": 0
+      },
+      {
+        "seen": 24,
+        "mastered": 18,
+        "gold": 0
+      },
+      {
+        "seen": 30,
+        "mastered": 24,
+        "gold": 0
+      },
+      {
+        "seen": 36,
+        "mastered": 30,
+        "gold": 0
+      },
+      {
+        "seen": 42,
+        "mastered": 36,
+        "gold": 0
+      },
+      {
+        "seen": 48,
+        "mastered": 42,
+        "gold": 0
+      },
+      {
+        "seen": 54,
+        "mastered": 48,
+        "gold": 0
+      },
+      {
+        "seen": 60,
+        "mastered": 54,
+        "gold": 0
+      },
+      {
+        "seen": 66,
+        "mastered": 60,
+        "gold": 0
+      },
+      {
+        "seen": 72,
+        "mastered": 66,
+        "gold": 0
+      },
+      {
+        "seen": 75,
+        "mastered": 66,
+        "gold": 0
+      }
+    ],
+    "finish": "288:00:00",
+    "finishSec": 1036800,
+    "days": 12,
+    "visits": 73,
+    "attentionMin": 216.25,
+    "studyMin": 44.5,
+    "nightMultiple": 17.9134,
+    "eightHourRatio": 2.8029,
+    "nightWithDebrief": 25.7325,
+    "firstVisitNight": 187.5508,
+    "claims": 14,
+    "claimedRP": "1645063873440",
+    "awayRP": "2930612671488",
+    "studyRounds": 90,
+    "kpEarned": 196,
+    "kpSpent": 188,
+    "kpLeft": "8",
+    "mastered": 66,
+    "clock": "581",
+    "milestones": "87",
+    "orders": "100",
+    "lab": "1020",
+    "cache": "0",
+    "clockPct": 32.4944,
+    "milestonesPct": 4.8658,
+    "ordersPct": 5.5928,
+    "labPct": 57.047,
+    "cachePct": 0,
+    "pdSpent": "1782",
+    "pdLeft": "6",
+    "analyses": 85,
+    "byTier": [
+      3,
+      0,
+      11
+    ],
+    "pageAt": [
+      "24:00:00",
+      "63:00:00",
+      "120:00:30",
+      "192:00:30",
+      "288:00:00"
+    ],
+    "probe": {
+      "earned": "32780905",
+      "rp": "587216250",
+      "pd": "16",
+      "multiple": 17.9134,
+      "effectiveRatio": 2.8029,
+      "debrief": "256317750",
+      "restoredMultiple": 25.7325
+    },
+    "firstProbe": {
+      "earned": "112200",
+      "rp": "21043200",
+      "pd": "12",
+      "multiple": 187.5508,
+      "effectiveRatio": 2.8029,
+      "debrief": "9185280",
+      "restoredMultiple": 269.416
+    },
+    "labAt": "09:00:00",
+    "pdAfterLab": "71",
+    "policy": "queue"
+  }
+]

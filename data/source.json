@@ -1,0 +1,14 @@
+{
+  "source": "https://github.com/PokeAPI/pokeapi/blob/master/data/v2/csv/pokemon_species_names.csv",
+  "gitBlob": "791ef4d7b5f8d3c1cd653fd17aef547aa7c74b14",
+  "range": [
+    1,
+    151
+  ],
+  "languageFields": {
+    "1": "ja-hrkt",
+    "2": "ja-roma",
+    "9": "en"
+  },
+  "notes": "Only Japanese kana and English names are used for the course. Romaji is generated from kana."
+}

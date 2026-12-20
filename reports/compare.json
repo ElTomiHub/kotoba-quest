@@ -1,0 +1,157 @@
+{
+  "tuned": [
+    {
+      "profile": "twice",
+      "scaledDays": 12.5003,
+      "flatDays": 9.5,
+      "clockStoppedAfterG5": 28,
+      "afterForcedLedgerDays": 14.0208,
+      "short3": 15
+    },
+    {
+      "profile": "three",
+      "scaledDays": 11.6667,
+      "flatDays": 8,
+      "clockStoppedAfterG5": 27.3333,
+      "afterForcedLedgerDays": 14.0208,
+      "short3": 14.6667
+    },
+    {
+      "profile": "scroll",
+      "scaledDays": 12.125,
+      "flatDays": 8.25,
+      "clockStoppedAfterG5": 26.125,
+      "afterForcedLedgerDays": 14.0208,
+      "short3": 14
+    }
+  ],
+  "tiers": [
+    {
+      "tier": "station",
+      "rate": 100,
+      "hours": 2,
+      "cost": 4,
+      "base": "1027500",
+      "extra": "448500",
+      "final": "1476000"
+    },
+    {
+      "tier": "lab",
+      "rate": 100,
+      "hours": 4,
+      "cost": 8,
+      "base": "1027500",
+      "extra": "916500",
+      "final": "1944000"
+    },
+    {
+      "tier": "museum",
+      "rate": 100,
+      "hours": 8,
+      "cost": 16,
+      "base": "1027500",
+      "extra": "1852500",
+      "final": "2880000"
+    }
+  ],
+  "r2": [
+    {
+      "grants": [],
+      "gpCarried": "7",
+      "days": 17,
+      "activeDays": 10,
+      "spentPD": "1782",
+      "award": "8",
+      "r3NoGrantsDays": 19.5
+    },
+    {
+      "grants": [
+        "archives"
+      ],
+      "gpCarried": "4",
+      "days": 16,
+      "activeDays": 9.0903,
+      "spentPD": "1650",
+      "award": "8",
+      "r3NoGrantsDays": 19.5
+    },
+    {
+      "grants": [
+        "instruments"
+      ],
+      "gpCarried": "3",
+      "days": 16,
+      "activeDays": 9.0257,
+      "spentPD": "1782",
+      "award": "8",
+      "r3NoGrantsDays": 19.5
+    },
+    {
+      "grants": [
+        "solar"
+      ],
+      "gpCarried": "3",
+      "days": 15.5,
+      "activeDays": 9.5729,
+      "spentPD": "1782",
+      "award": "8",
+      "r3NoGrantsDays": 19.5
+    },
+    {
+      "grants": [
+        "instruments",
+        "archives"
+      ],
+      "gpCarried": "0",
+      "days": 14.5,
+      "activeDays": 8.2319,
+      "spentPD": "1650",
+      "award": "8",
+      "r3NoGrantsDays": 19.5
+    },
+    {
+      "grants": [
+        "solar",
+        "archives"
+      ],
+      "gpCarried": "0",
+      "days": 14,
+      "activeDays": 9,
+      "spentPD": "1650",
+      "award": "8",
+      "r3NoGrantsDays": 19.5
+    }
+  ],
+  "r3Options": [
+    {
+      "id": "instruments",
+      "costGP": 4,
+      "stepGP": 1,
+      "rpBps": 1500,
+      "price": 5
+    },
+    {
+      "id": "archives",
+      "costGP": 3,
+      "stepGP": 1,
+      "discountBps": 800,
+      "price": 4
+    },
+    {
+      "id": "solar",
+      "costGP": 4,
+      "stepGP": 1,
+      "offlineBps": 900,
+      "price": 5
+    }
+  ],
+  "opening": {
+    "earned": "32780905",
+    "rp": "587216250",
+    "pd": "16",
+    "multiple": 17.9134,
+    "effectiveRatio": 2.8029,
+    "debrief": "256317750",
+    "restoredMultiple": 25.7325
+  }
+}

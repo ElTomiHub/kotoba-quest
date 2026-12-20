@@ -1,0 +1,615 @@
+{
+  "id": "jpNames",
+  "label": "Pokémon names · Katakana",
+  "rotation": [
+    "kanaToName",
+    "nameToKana",
+    "kanaToRomaji"
+  ],
+  "species": [
+    {
+      "id": 1,
+      "hint": "Sound it out. フ · シ · ギ · ダ · ネ."
+    },
+    {
+      "id": 2,
+      "hint": "Sound it out. フ · シ · ギ · ソ · ウ."
+    },
+    {
+      "id": 3,
+      "hint": "Sound it out. フ · シ · ギ · バ · ナ."
+    },
+    {
+      "id": 4,
+      "hint": "Read ヒ・ト・カ・ゲ. The last sound is ge."
+    },
+    {
+      "id": 5,
+      "hint": "Hold each long sound marked ー. リ · ザ · ー · ド"
+    },
+    {
+      "id": 6,
+      "hint": "Hold each long sound marked ー. リ · ザ · ー · ド · ン"
+    },
+    {
+      "id": 7,
+      "hint": "The first sound is ze. The last two are ga + me."
+    },
+    {
+      "id": 8,
+      "hint": "Hold each long sound marked ー. カ · メ · ー · ル"
+    },
+    {
+      "id": 9,
+      "hint": "Pause for ッ before the next consonant. カ · メ · ッ · ク · ス"
+    },
+    {
+      "id": 10,
+      "hint": "キャ is kya. Hold the final ピ."
+    },
+    {
+      "id": 11,
+      "hint": "Give ン its own beat. ト · ラ · ン · セ · ル"
+    },
+    {
+      "id": 12,
+      "hint": "フ is fu. Hold the final リ."
+    },
+    {
+      "id": 13,
+      "hint": "Hold each long sound marked ー. ビ · ー · ド · ル"
+    },
+    {
+      "id": 14,
+      "hint": "Hold each long sound marked ー. コ · ク · ー · ン"
+    },
+    {
+      "id": 15,
+      "hint": "Hold each long sound marked ー. ス · ピ · ア · ー"
+    },
+    {
+      "id": 16,
+      "hint": "Pause for ッ before the next consonant. ポ · ッ · ポ"
+    },
+    {
+      "id": 17,
+      "hint": "Give ン its own beat. ピ · ジョ · ン"
+    },
+    {
+      "id": 18,
+      "hint": "Pause for ッ before the next consonant. ピ · ジョ · ッ · ト"
+    },
+    {
+      "id": 19,
+      "hint": "Pause for ッ before the next consonant. コ · ラ · ッ · タ"
+    },
+    {
+      "id": 20,
+      "hint": "Pause for ッ before the next consonant. ラ · ッ · タ"
+    },
+    {
+      "id": 21,
+      "hint": "Sound it out. オ · ニ · ス · ズ · メ."
+    },
+    {
+      "id": 22,
+      "hint": "Sound it out. オ · ニ · ド · リ · ル."
+    },
+    {
+      "id": 23,
+      "hint": "Hold each long sound marked ー. ア · ー · ボ"
+    },
+    {
+      "id": 24,
+      "hint": "Pause for ッ before the next consonant. ア · ー · ボ · ッ · ク"
+    },
+    {
+      "id": 25,
+      "hint": "Blend the small kana with the sound before it. ピ · カ · チュ · ウ"
+    },
+    {
+      "id": 26,
+      "hint": "Blend the small kana with the sound before it. ラ · イ · チュ · ウ"
+    },
+    {
+      "id": 27,
+      "hint": "Give ン its own beat. サ · ン · ド"
+    },
+    {
+      "id": 28,
+      "hint": "Give ン its own beat. サ · ン · ド · パ · ン"
+    },
+    {
+      "id": 29,
+      "hint": "♀ reads mesu. Keep the final n in nidoran."
+    },
+    {
+      "id": 30,
+      "hint": "Hold each long sound marked ー. ニ · ド · リ · ー · ナ"
+    },
+    {
+      "id": 31,
+      "hint": "Give ン its own beat. ニ · ド · ク · イ · ン"
+    },
+    {
+      "id": 32,
+      "hint": "♂ reads osu. Separate n from o with an apostrophe."
+    },
+    {
+      "id": 33,
+      "hint": "Hold each long sound marked ー. ニ · ド · リ · ー · ノ"
+    },
+    {
+      "id": 34,
+      "hint": "Give ン its own beat. ニ · ド · キ · ン · グ"
+    },
+    {
+      "id": 35,
+      "hint": "Pause for ッ before the next consonant. ピ · ッ · ピ"
+    },
+    {
+      "id": 36,
+      "hint": "Hold each long sound marked ー. ピ · ク · シ · ー"
+    },
+    {
+      "id": 37,
+      "hint": "The final ン is a separate beat."
+    },
+    {
+      "id": 38,
+      "hint": "Give ン its own beat. キュ · ウ · コ · ン"
+    },
+    {
+      "id": 39,
+      "hint": "Give ン its own beat. プ · リ · ン"
+    },
+    {
+      "id": 40,
+      "hint": "Give ン its own beat. プ · ク · リ · ン"
+    },
+    {
+      "id": 41,
+      "hint": "Pause for ッ before the next consonant. ズ · バ · ッ · ト"
+    },
+    {
+      "id": 42,
+      "hint": "Pause for ッ before the next consonant. ゴ · ル · バ · ッ · ト"
+    },
+    {
+      "id": 43,
+      "hint": "Sound it out. ナ · ゾ · ノ · ク · サ."
+    },
+    {
+      "id": 44,
+      "hint": "Sound it out. ク · サ · イ · ハ · ナ."
+    },
+    {
+      "id": 45,
+      "hint": "Sound it out. ラ · フ · レ · シ · ア."
+    },
+    {
+      "id": 46,
+      "hint": "Sound it out. パ · ラ · ス."
+    },
+    {
+      "id": 47,
+      "hint": "Sound it out. パ · ラ · セ · ク · ト."
+    },
+    {
+      "id": 48,
+      "hint": "Give ン its own beat. コ · ン · パ · ン"
+    },
+    {
+      "id": 49,
+      "hint": "Give ン its own beat. モ · ル · フォ · ン"
+    },
+    {
+      "id": 50,
+      "hint": "Sound it out. ディ · グ · ダ."
+    },
+    {
+      "id": 51,
+      "hint": "Sound it out. ダ · グ · ト · リ · オ."
+    },
+    {
+      "id": 52,
+      "hint": "Hold each long sound marked ー. ニャ · ー · ス"
+    },
+    {
+      "id": 53,
+      "hint": "Give ン its own beat. ペ · ル · シ · ア · ン"
+    },
+    {
+      "id": 54,
+      "hint": "Small ッ doubles the k in ク."
+    },
+    {
+      "id": 55,
+      "hint": "Pause for ッ before the next consonant. ゴ · ル · ダ · ッ · ク"
+    },
+    {
+      "id": 56,
+      "hint": "Hold each long sound marked ー. マ · ン · キ · ー"
+    },
+    {
+      "id": 57,
+      "hint": "Sound it out. オ · コ · リ · ザ · ル."
+    },
+    {
+      "id": 58,
+      "hint": "ガー is long. ディ is di."
+    },
+    {
+      "id": 59,
+      "hint": "ウ and イ are full-size. ディ is one sound."
+    },
+    {
+      "id": 60,
+      "hint": "Blend the small kana with the sound before it. ニョ · ロ · モ"
+    },
+    {
+      "id": 61,
+      "hint": "Blend the small kana with the sound before it. ニョ · ロ · ゾ"
+    },
+    {
+      "id": 62,
+      "hint": "Give ン its own beat. ニョ · ロ · ボ · ン"
+    },
+    {
+      "id": 63,
+      "hint": "Hold each long sound marked ー. ケ · ー · シィ"
+    },
+    {
+      "id": 64,
+      "hint": "Hold each long sound marked ー. ユ · ン · ゲ · ラ · ー"
+    },
+    {
+      "id": 65,
+      "hint": "Hold each long sound marked ー. フ · ー · ディ · ン"
+    },
+    {
+      "id": 66,
+      "hint": "Hold each long sound marked ー. ワ · ン · リ · キ · ー"
+    },
+    {
+      "id": 67,
+      "hint": "Hold each long sound marked ー. ゴ · ー · リ · キ · ー"
+    },
+    {
+      "id": 68,
+      "hint": "Hold each long sound marked ー. カ · イ · リ · キ · ー"
+    },
+    {
+      "id": 69,
+      "hint": "Sound it out. マ · ダ · ツ · ボ · ミ."
+    },
+    {
+      "id": 70,
+      "hint": "Give ン its own beat. ウ · ツ · ド · ン"
+    },
+    {
+      "id": 71,
+      "hint": "Pause for ッ before the next consonant. ウ · ツ · ボ · ッ · ト"
+    },
+    {
+      "id": 72,
+      "hint": "Sound it out. メ · ノ · ク · ラ · ゲ."
+    },
+    {
+      "id": 73,
+      "hint": "Sound it out. ド · ク · ク · ラ · ゲ."
+    },
+    {
+      "id": 74,
+      "hint": "Sound it out. イ · シ · ツ · ブ · テ."
+    },
+    {
+      "id": 75,
+      "hint": "Hold each long sound marked ー. ゴ · ロ · ー · ン"
+    },
+    {
+      "id": 76,
+      "hint": "Hold each long sound marked ー. ゴ · ロ · ー · ニャ"
+    },
+    {
+      "id": 77,
+      "hint": "Hold each long sound marked ー. ポ · ニ · ー · タ"
+    },
+    {
+      "id": 78,
+      "hint": "Pause for ッ before the next consonant. ギャ · ロ · ッ · プ"
+    },
+    {
+      "id": 79,
+      "hint": "Give ン its own beat. ヤ · ド · ン"
+    },
+    {
+      "id": 80,
+      "hint": "Give ン its own beat. ヤ · ド · ラ · ン"
+    },
+    {
+      "id": 81,
+      "hint": "Sound it out. コ · イ · ル."
+    },
+    {
+      "id": 82,
+      "hint": "Sound it out. レ · ア · コ · イ · ル."
+    },
+    {
+      "id": 83,
+      "hint": "Sound it out. カ · モ · ネ · ギ."
+    },
+    {
+      "id": 84,
+      "hint": "Hold each long sound marked ー. ド · ー · ド · ー"
+    },
+    {
+      "id": 85,
+      "hint": "Hold each long sound marked ー. ド · ー · ド · リ · オ"
+    },
+    {
+      "id": 86,
+      "hint": "Sound it out. パ · ウ · ワ · ウ."
+    },
+    {
+      "id": 87,
+      "hint": "Give ン its own beat. ジュ · ゴ · ン"
+    },
+    {
+      "id": 88,
+      "hint": "Hold each long sound marked ー. ベ · ト · ベ · タ · ー"
+    },
+    {
+      "id": 89,
+      "hint": "Give ン its own beat. ベ · ト · ベ · ト · ン"
+    },
+    {
+      "id": 90,
+      "hint": "Hold each long sound marked ー. シェ · ル · ダ · ー"
+    },
+    {
+      "id": 91,
+      "hint": "Give ン its own beat. パ · ル · シェ · ン"
+    },
+    {
+      "id": 92,
+      "hint": "Hold each long sound marked ー. ゴ · ー · ス"
+    },
+    {
+      "id": 93,
+      "hint": "Hold each long sound marked ー. ゴ · ー · ス · ト"
+    },
+    {
+      "id": 94,
+      "hint": "The long vowel belongs to ガ."
+    },
+    {
+      "id": 95,
+      "hint": "Hold each long sound marked ー. イ · ワ · ー · ク"
+    },
+    {
+      "id": 96,
+      "hint": "Hold each long sound marked ー. ス · リ · ー · プ"
+    },
+    {
+      "id": 97,
+      "hint": "Hold each long sound marked ー. ス · リ · ー · パ · ー"
+    },
+    {
+      "id": 98,
+      "hint": "Sound it out. ク · ラ · ブ."
+    },
+    {
+      "id": 99,
+      "hint": "Hold each long sound marked ー. キ · ン · グ · ラ · ー"
+    },
+    {
+      "id": 100,
+      "hint": "Sound it out. ビ · リ · リ · ダ · マ."
+    },
+    {
+      "id": 101,
+      "hint": "Give ン its own beat. マ · ル · マ · イ · ン"
+    },
+    {
+      "id": 102,
+      "hint": "Sound it out. タ · マ · タ · マ."
+    },
+    {
+      "id": 103,
+      "hint": "Pause for ッ before the next consonant. ナ · ッ · シ · ー"
+    },
+    {
+      "id": 104,
+      "hint": "Sound it out. カ · ラ · カ · ラ."
+    },
+    {
+      "id": 105,
+      "hint": "Sound it out. ガ · ラ · ガ · ラ."
+    },
+    {
+      "id": 106,
+      "hint": "Hold each long sound marked ー. サ · ワ · ム · ラ · ー"
+    },
+    {
+      "id": 107,
+      "hint": "Hold each long sound marked ー. エ · ビ · ワ · ラ · ー"
+    },
+    {
+      "id": 108,
+      "hint": "Give ン its own beat. ベ · ロ · リ · ン · ガ"
+    },
+    {
+      "id": 109,
+      "hint": "Hold each long sound marked ー. ド · ガ · ー · ス"
+    },
+    {
+      "id": 110,
+      "hint": "Sound it out. マ · タ · ド · ガ · ス."
+    },
+    {
+      "id": 111,
+      "hint": "Hold each long sound marked ー. サ · イ · ホ · ー · ン"
+    },
+    {
+      "id": 112,
+      "hint": "Give ン its own beat. サ · イ · ド · ン"
+    },
+    {
+      "id": 113,
+      "hint": "Pause for ッ before the next consonant. ラ · ッ · キ · ー"
+    },
+    {
+      "id": 114,
+      "hint": "Give ン its own beat. モ · ン · ジャ · ラ"
+    },
+    {
+      "id": 115,
+      "hint": "Hold each long sound marked ー. ガ · ル · ー · ラ"
+    },
+    {
+      "id": 116,
+      "hint": "Pause for ッ before the next consonant. タ · ッ · ツ · ー"
+    },
+    {
+      "id": 117,
+      "hint": "Hold each long sound marked ー. シ · ー · ド · ラ"
+    },
+    {
+      "id": 118,
+      "hint": "Give ン its own beat. ト · サ · キ · ン · ト"
+    },
+    {
+      "id": 119,
+      "hint": "Sound it out. ア · ズ · マ · オ · ウ."
+    },
+    {
+      "id": 120,
+      "hint": "Give ン its own beat. ヒ · ト · デ · マ · ン"
+    },
+    {
+      "id": 121,
+      "hint": "Hold each long sound marked ー. ス · タ · ー · ミ · ー"
+    },
+    {
+      "id": 122,
+      "hint": "Hold each long sound marked ー. バ · リ · ヤ · ー · ド"
+    },
+    {
+      "id": 123,
+      "hint": "Sound it out. ス · ト · ラ · イ · ク."
+    },
+    {
+      "id": 124,
+      "hint": "Hold each long sound marked ー. ル · ー · ジュ · ラ"
+    },
+    {
+      "id": 125,
+      "hint": "Hold each long sound marked ー. エ · レ · ブ · ー"
+    },
+    {
+      "id": 126,
+      "hint": "Hold each long sound marked ー. ブ · ー · バ · ー"
+    },
+    {
+      "id": 127,
+      "hint": "Sound it out. カ · イ · ロ · ス."
+    },
+    {
+      "id": 128,
+      "hint": "Give ン its own beat. ケ · ン · タ · ロ · ス"
+    },
+    {
+      "id": 129,
+      "hint": "Keep the final グ as gu."
+    },
+    {
+      "id": 130,
+      "hint": "Blend the small kana with the sound before it. ギャ · ラ · ド · ス"
+    },
+    {
+      "id": 131,
+      "hint": "ラ appears twice. The final ス is su."
+    },
+    {
+      "id": 132,
+      "hint": "Give ン its own beat. メ · タ · モ · ン"
+    },
+    {
+      "id": 133,
+      "hint": "Hold the first イ. The ending is ブ + イ."
+    },
+    {
+      "id": 134,
+      "hint": "Hold each long sound marked ー. シャ · ワ · ー · ズ"
+    },
+    {
+      "id": 135,
+      "hint": "Hold each long sound marked ー. サ · ン · ダ · ー · ス"
+    },
+    {
+      "id": 136,
+      "hint": "Hold each long sound marked ー. ブ · ー · ス · タ · ー"
+    },
+    {
+      "id": 137,
+      "hint": "Give ン its own beat. ポ · リ · ゴ · ン"
+    },
+    {
+      "id": 138,
+      "hint": "Sound it out. オ · ム · ナ · イ · ト."
+    },
+    {
+      "id": 139,
+      "hint": "Hold each long sound marked ー. オ · ム · ス · タ · ー"
+    },
+    {
+      "id": 140,
+      "hint": "Sound it out. カ · ブ · ト."
+    },
+    {
+      "id": 141,
+      "hint": "Sound it out. カ · ブ · ト · プ · ス."
+    },
+    {
+      "id": 142,
+      "hint": "Sound it out. プ · テ · ラ."
+    },
+    {
+      "id": 143,
+      "hint": "Give ン its own beat. カ · ビ · ゴ · ン"
+    },
+    {
+      "id": 144,
+      "hint": "Hold each long sound marked ー. フ · リ · ー · ザ · ー"
+    },
+    {
+      "id": 145,
+      "hint": "Hold each long sound marked ー. サ · ン · ダ · ー"
+    },
+    {
+      "id": 146,
+      "hint": "Hold each long sound marked ー. ファ · イ · ヤ · ー"
+    },
+    {
+      "id": 147,
+      "hint": "Blend the small kana with the sound before it. ミ · ニ · リュ · ウ"
+    },
+    {
+      "id": 148,
+      "hint": "Hold each long sound marked ー. ハ · ク · リュ · ー"
+    },
+    {
+      "id": 149,
+      "hint": "Hold each long sound marked ー. カ · イ · リュ · ー"
+    },
+    {
+      "id": 150,
+      "hint": "Hold each long sound marked ー. ミュ · ウ · ツ · ー"
+    },
+    {
+      "id": 151,
+      "hint": "Blend the small kana with the sound before it. ミュ · ウ"
+    }
+  ]
+}
