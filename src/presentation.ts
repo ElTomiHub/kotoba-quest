@@ -1,12 +1,13 @@
 import {begin,items,answer,readingShuffle,type Extra,type Item,type Mode,type Notebook,type Prompt} from './study.ts';
+import {CARD_ID,cardModes} from './cards.ts';
 import {type Config} from './engine.ts';
 
 export const variants:Record<Mode,string[]>={
   kanaToName:['name','chooseMark'],
   nameToKana:['english','mark','both'],
-  kanaToRomaji:['reading','recall']
+  kanaToRomaji:['reading','recall'],cloze:['gap','sentence']
 };
-const modes=Object.keys(variants) as Mode[];
+const modes=['kanaToName','nameToKana','kanaToRomaji'] as Mode[];
 type RNG=()=>number;
 const choice=<T>(xs:T[],rand:RNG)=>xs[Math.floor(rand()*xs.length)];
 function mix<T>(xs:T[],rand:RNG){
@@ -35,7 +36,7 @@ export function candidates(item:Item,all:Item[],count:number,rand:RNG=Math.rando
 }
 // The queue, preview, unlocks and timing all come from begin. Only the
 // prompt for each already selected item changes. Keep the simulator reproducible.
-export function openRound(c:Config,n:Notebook,sec:number,region:number,previous:string,practice?:Mode,rand:RNG=Math.random,extra?:Extra){
+export function openRound(c:Config,n:Notebook,sec:number,region:number,previous:string,practice?:Mode,rand:RNG=Math.random,extra?:Extra,listening=false){
   if(previous==='type')previous='reading'; // Last layout saved before tap-only reading.
   const existing=n.pending;
   const r=begin(c,n,sec,region,practice,rand,extra);if(!r||r===existing)return r;
@@ -43,8 +44,13 @@ export function openRound(c:Config,n:Notebook,sec:number,region:number,previous:
   for(const p of r.questions){
     const w=n.words.find(x=>x.course===course.id&&x.item===p.id);
     const stage=w?.stage??0;
-    const eligible=(m:Mode)=>variants[m].filter(v=>v!==previous&&(stage>=3||!['mark','recall'].includes(v)));
-    const pool=(practice?[practice]:modes).filter(m=>eligible(m).length);
+    const cards=course.id===CARD_ID;
+    const eligible=(m:Mode)=>{
+      const opts=cards?({kanaToName:['meaning','definition'],nameToKana:['written','term'],kanaToRomaji:['kana','pronunciation'],cloze:variants.cloze})[m]:[...variants[m]];
+      if(!cards&&listening&&!practice&&m!=='kanaToRomaji')opts.push(m==='kanaToName'?'listenMark':'listenKana');
+      return opts.filter(v=>v!==previous&&(stage>=3||!['mark','recall'].includes(v)));
+    };
+    const pool=(practice?[practice]:cards?cardModes as Mode[]:modes).filter(m=>eligible(m).length);
     // An early, fixed reading drill alternates full and spaced kana.
     const weighted=pool.flatMap(m=>Array<Mode>(w?.wins.includes(course.rotation.indexOf(m))?1:9).fill(m));
     const mode=weighted.length?choice(weighted,rand):'kanaToRomaji';
@@ -58,6 +64,7 @@ export function openRound(c:Config,n:Notebook,sec:number,region:number,previous:
   return r;
 }
 export function layout(p:Prompt,stage:number){
+  if(p.variant&&['listenMark','listenKana','meaning','definition','written','term','kana','pronunciation','gap','sentence'].includes(p.variant))return p.variant;
   if(p.variant==='spaced'&&p.mode==='kanaToRomaji')return 'spaced';
   if(!p.variant||!variants[p.mode].includes(p.variant)||stage<3&&['recall','mark'].includes(p.variant))
     return variants[p.mode][0];

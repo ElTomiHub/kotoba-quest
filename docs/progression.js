@@ -9,7 +9,8 @@ export function preview(course       ,item       ,now       )     {
 }
 // Ranks record achievements. This live meter can also fall after Mastered or Gold.
 export function masteryPercent(w     ){
-  return w.rank>=2?(w.recall??4)*25:Math.round(100*Math.min(2,w.stage,w.wins.length)/3);
+  const directions=w.course==='jpTCG'?4:3;
+  return w.rank>=2?(w.recall??4)*25:Math.round(100*Math.min(directions-1,w.stage,w.wins.length)/directions);
 }
 export function reviewRecall(w     ,clean        ){
   if(w.rank<2)return;
@@ -33,7 +34,7 @@ export function score(c       ,w     ,now       ,clean        ){
   w.mode=(w.mode+1)%course.rotation.length;w.due=now+rev.delayAfterSuccessSec[w.stage-1];
   const both=w.wins.length>=2,all=w.wins.length===course.rotation.length;
   const newRank=all&&w.stage>=m.goldStage?3:all&&w.stage>=m.masteredStage?2:both&&w.stage>=m.knownStage?1:0;
-  if(newRank>w.rank){w.dates.push(now);w.rank=newRank}
+  if(newRank>w.rank){while(w.dates.length<=newRank)w.dates.push(now);w.rank=newRank}
 }
 export function achievements(c       ,words       ,region=0,partner        ){
   const dex=new Set(c.regions[region].dex),ids=new Set        ();

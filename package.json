@@ -13,7 +13,9 @@
     "simulate": "node src/personal.ts --write",
     "sweep": "node src/simulate.ts --write",
     "typecheck": "tsc --noEmit",
-    "browser": "node test/browser.mjs"
+    "browser": "node test/browser.mjs",
+    "layout": "node test/layout.mjs",
+    "courses": "node src/course-sweep.ts --write"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

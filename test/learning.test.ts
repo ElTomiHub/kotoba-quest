@@ -64,12 +64,12 @@ test('More than 20 same-day unlocks on a legacy save with a large study group su
   assert.equal(back.n.introduced,24);assert.equal(back.n.words.length,48);
   assert.equal(visit(c,back.n,now+86400).fresh,0);
 });
-test('Last available name is announced once. Locked names never appear as drill targets',()=>{
+test('Last available name can visit a drill and is permanently unlocked just once',()=>{
   const g=fixture([2,2,...Array(69).fill(3),0,0,0,0]),{n,s}=g,c=s.cfg;
   const last=items(c).at(-1)!.id;
   assert.equal(n.words.length,75);
   const drill=begin(c,n,now,0,'kanaToName',()=>0)!;
-  assert.ok(drill.questions.every(p=>p.id!==last));delete n.pending;
+  assert.equal(drill.questions.filter(p=>p.id===last).length,1);assert.equal(visit(c,n,now).fresh,0);delete n.pending;
   n.words[0].due=now;n.words[1].due=now;
   begin(c,n,now);assert.equal(respond(g).unlocked,last);advance(n);
   assert.equal(respond(g).unlocked,undefined);advance(n);

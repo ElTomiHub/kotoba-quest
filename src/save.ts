@@ -1,9 +1,10 @@
 import {Station,config,requireOk,sites,sum,B,UNIT} from './engine.ts';
 import {candidates} from './presentation.ts';
 import {readingShuffle,notebook,refresh,pauseDebrief,items,answer,type Notebook} from './study.ts';
-import {achievements} from './progression.ts';
+import {cardModes,CARD_ID,terms,termById,courseBonus} from './cards.ts';
+import {type RecordBook,grantMenu,achievements} from './progression.ts';
 export const KEY='kana.fieldwork.v3';
-export type Game={s:Station,n:Notebook,stamp:number,created:number,version:number,revision:number,partner?:string,
+export type Game={atlas?:RecordBook,s:Station,n:Notebook,stamp:number,created:number,version:number,revision:number,partner?:string,
   recent?:{rp:bigint,pd:bigint,duration:number},seenAt?:number};
 export function fresh(now=Date.now()):Game{
   return {s:new Station(config()),n:notebook(),stamp:now,created:now,version:3,revision:0};
@@ -29,12 +30,38 @@ function decode(raw:string){
 }
 function hydrate(x:Game):Game{
   requireOk(x?.version===3,'Unsupported save version. This build reads version 3.');
-  keys(x,['s','n','stamp','created','version','revision','partner','recent','seenAt']);
+  keys(x,['atlas','s','n','stamp','created','version','revision','partner','recent','seenAt']);
   check(int(x.stamp)&&int(x.created,x.stamp)&&int(x.revision)&&x.s&&x.n);
   const {s,n}=x,c=config(),q=c.quiz,region=s.meta?.region;
-  requireOk(region===0,'This build restores Greenbelt saves only.');
+  check(int(region,c.regions.length-1));
+  const itinerary=c.regions.slice(0,region+1);
+  const atlas=x.atlas;
+  let rp=0,discount=0,solar=0;
+  if(atlas){
+    keys(atlas,['index','gp','binds','grants']);
+    check(atlas.index===region&&money(atlas.gp));
+    keys(atlas.binds,itinerary.map(r=>r.id));keys(atlas.grants,itinerary.slice(1).map(r=>r.id));
+    let balance=0n;
+    for(const [i,r] of itinerary.entries()){
+      if(i>0){
+        const picks=atlas.grants[r.id],menu=grantMenu(c,i);
+        check(Array.isArray(picks)&&picks.length===new Set(picks).size);
+        for(const id of picks){
+          const o=menu.find(m=>m.id===id);check(o);balance-=B(o!.price);
+          if(i===region){rp+=o!.rpBps??0;discount+=o!.discountBps??0;solar+=o!.offlineBps??0}
+        }
+        check(balance>=0n);
+      }
+      const binding=atlas.binds[r.id];
+      if(!binding){check(i===region);continue}
+      const base=B(c.prestige.baseGP+i*c.prestige.awardStepGP);
+      check(int(binding.at)&&money(binding.award)&&binding.award>=base&&binding.award<=base+B(Math.floor(5/c.prestige.stretchRowsPerGP)));
+      balance+=binding.award;
+    }
+    check(balance===atlas.gp);
+  }else check(region===0);
   keys(s.meta,['region','studyBps','grantBps','solarBps','discountBps']);
-  check(int(s.meta.studyBps,c.mastery.fullDexBps)&&s.meta.grantBps===0&&s.meta.solarBps===0&&s.meta.discountBps===0);
+  check(int(s.meta.studyBps,2600)&&s.meta.grantBps===rp&&s.meta.solarBps===solar&&s.meta.discountBps===discount);
   const station=new Station(c,s.meta);
   const allowed=Object.keys(station).filter(k=>!['cfg','prices','ind','events'].includes(k));
   if(!Object.hasOwn(s,'cacheDay')&&!Object.hasOwn(s,'cacheUses')){s.cacheDay=-1;s.cacheUses=0}
@@ -67,27 +94,29 @@ function hydrate(x:Game):Game{
     }else check(r.required===matching!.answers&&int(r.correct,r.required-1));
   }
   if(x.recent!==undefined)check(x.recent&&money(x.recent.rp)&&money(x.recent.pd)&&int(x.recent.duration));
+  const available=new Set(itinerary.flatMap(r=>r.dex));
   const all=items(c,region),ids=new Set(all.map(v=>v.id));
   const old=n as Notebook & {newLimit?:number};
-  check(int(n.day,100000000,-1)&&int(n.earned)&&int(n.introduced,ids.size)&&Array.isArray(n.words));
+  check(int(n.day,100000000,-1)&&int(n.earned)&&int(n.introduced,available.size+terms.length)&&Array.isArray(n.words));
   check(old.newLimit===undefined||int(old.newLimit,20,3));
   delete old.newLimit;
-  check(n.words.length<=ids.size&&new Set(n.words.map(w=>w.item)).size===n.words.length);
+  check(n.words.length<=available.size+terms.length&&new Set(n.words.map(w=>w.item)).size===n.words.length);
   for(const w of n.words){
     check(w.recall===undefined||w.rank>=2&&int(w.recall,3));
-    check(w.course===q.activeCourse&&ids.has(w.item)&&int(w.rank,3)&&int(w.stage,q.review.delayAfterSuccessSec.length)&&
-      int(w.mode,2)&&int(w.due)&&Array.isArray(w.wins)&&w.wins.every(k=>int(k,2))&&new Set(w.wins).size===w.wins.length&&
+    const card=w.course===CARD_ID,last=card?3:2;
+    check((card?termById.has(w.item):w.course===q.activeCourse&&available.has(w.item))&&int(w.rank,3)&&int(w.stage,q.review.delayAfterSuccessSec.length)&&
+      int(w.mode,last)&&int(w.due)&&Array.isArray(w.wins)&&w.wins.every(k=>int(k,last))&&new Set(w.wins).size===w.wins.length&&
       Array.isArray(w.dates)&&w.dates.length===w.rank+1&&w.dates.every(d=>int(d)));
   }
   // Preserve older, larger learning groups. Only the excess needs persisting.
   const regionId=c.regions[region].id;
-  const overflow=n.words.filter(w=>w.rank<2).length-q.initialNames;
+  const overflow=n.words.filter(w=>ids.has(w.item)&&w.rank<2).length-q.initialNames;
   if(n.carry===undefined&&overflow>0)n.carry={[regionId]:overflow};
   if(n.carry!==undefined){
-    keys(n.carry,[regionId]);
-    check(int(n.carry[regionId],ids.size-q.initialNames,Math.max(1,overflow)));
+    keys(n.carry,itinerary.map(r=>r.id));
+    for(const r of itinerary)if(Object.hasOwn(n.carry,r.id))check(int(n.carry[r.id],r.dex.length-q.initialNames,r.id===regionId?Math.max(1,overflow):1));
   }
-  if(x.partner!==undefined)check(n.words.some(w=>w.item===x.partner&&w.rank>=2));
+  if(x.partner!==undefined)check(ids.has(x.partner)&&n.words.some(w=>w.item===x.partner&&w.rank>=2));
   if(n.pending!==undefined){
     const r=n.pending;
     check(r&&typeof r.practice==='boolean'&&typeof r.preview==='boolean'&&int(r.paid,4)&&Array.isArray(r.questions)&&
@@ -96,23 +125,27 @@ function hydrate(x:Game):Game{
       n.words.some(w=>w.item===r.partner&&w.rank>=2)&&r.questions.some(p=>p.id===r.partner));
     check(r.rewarded===undefined||r.rewarded===true&&r.practice);
     check(r.debrief===undefined||r.debrief===s.receipt?.id&&(!r.practice||r.rewarded));
+    const card=termById.has(r.questions[0].id),pool=card?terms:all;
+    const validIds=new Set(pool.map(i=>i.id));
+    const seen=new Set(n.words.map(w=>w.item));
+    if(r.rewarded)check(r.questions.filter(p=>!seen.has(p.id)).length<=1);
     for(const [j,p] of r.questions.entries()){
       check(p.mastered===undefined||p.mastered===true&&p.result===true&&!r.practice&&n.words.some(w=>w.item===p.id&&w.rank>=2));
       check(p.before===undefined||p.result!==undefined&&int(p.before,100));
-      check(p.unlocked===undefined||p.mastered&&ids.has(p.unlocked));
+      check(p.unlocked===undefined||p.mastered&&validIds.has(p.unlocked));
       check(p.released===undefined||money(p.released)&&p.result!==undefined);
       check(p.variant===undefined||typeof p.variant==='string');
-      check(ids.has(p.id)&&['kanaToName','nameToKana','kanaToRomaji'].includes(p.mode)&&Array.isArray(p.choices)&&
-        (r.practice&&!r.rewarded&&!r.partner||n.words.some(w=>w.item===p.id)));
+      check(validIds.has(p.id)&&(card?cardModes:['kanaToName','nameToKana','kanaToRomaji']).includes(p.mode)&&Array.isArray(p.choices)&&
+        (r.practice&&!r.partner||seen.has(p.id)));
       check((p.result===undefined?j>=r.at:typeof p.result==='boolean'&&j<=r.at));
-      const target=all.find(v=>v.id===p.id)!;
+      const target=pool.find(v=>v.id===p.id)!;
       // Older backups used an empty option list for keyboard questions.
-      if(p.mode==='kanaToRomaji'&&!p.choices.length){
+      if(!card&&p.mode==='kanaToRomaji'&&!p.choices.length){
         const order=readingShuffle(p.id,x.stamp/1000);
         p.choices=candidates(target,all,q.choiceCount,order).map(v=>v.romaji);
         if(p.variant==='type')p.variant='reading';
       }
-      const valid=all.map(v=>answer(v,p.mode));
+      const valid=pool.map(v=>answer(v,p.mode));
       check(p.choices.length===q.choiceCount&&new Set(p.choices).size===q.choiceCount&&
         p.choices.every(v=>valid.includes(v))&&p.choices.includes(answer(target,p.mode)));
     }
@@ -134,7 +167,7 @@ export function inspectSave(raw:string):Game{
     value=value.game;
   }else requireOk(value?.version===3&&value.s&&value.n,'Unrecognized backup or save version.');
   const g=hydrate(value),s=g.s;
-  check(s.raw+s.spent*UNIT===B(s.cfg.regions[0].startRP)*UNIT+s.lifetime);
+  check(s.raw+s.spent*UNIT===B(s.cfg.regions[s.meta.region].startRP)*UNIT+s.lifetime);
   check(s.pd+s.pdSpent===sum(Object.values(s.pdIn))+B(s.cfg.economy.startPD));
   check(B(s.analyses)*B(s.ind.lab.awardPD)===s.pdIn.lab);
   return g;
@@ -151,7 +184,8 @@ export function restoreSave(raw:string,current:Game,store:Pick<Storage,'setItem'
 }
 export function updateMastery(g:Game){
   const a=achievements(g.s.cfg,g.n.words,g.s.meta.region,g.partner);
-  g.s.meta.studyBps=a.studyBps;return a;
+  const bonus=courseBonus(a.studyBps,g.n.words);
+  g.s.meta.studyBps=bonus.combined;return {...a,...bonus};
 }
 export function elapse(g:Game,wallMs:number,away=false){
   if(wallMs<=g.stamp)return;

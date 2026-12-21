@@ -1,3 +1,4 @@
+import {cardConfig,courseBonus,terms,termById} from './cards.ts';
 import {Station,B,UNIT,sum,fmtRP,config,requireOk,type Site,type Config} from './engine.ts';
 import {fileURLToPath} from 'node:url';
 import {mkdirSync,writeFileSync} from 'node:fs';
@@ -70,14 +71,16 @@ export function act(s:Station){
     s.analyze(s.quote);
   }
 }
-export function run(c:Config,who:Profile,plan:Plan='plain',opts:{trace?:boolean,fromLedger?:boolean,noClock?:boolean,minutes?:number,initial?:Station,clearQueue?:boolean,oneRound?:boolean,seed?:number}={}){
+export function run(c:Config,who:Profile,plan:Plan='plain',opts:{trace?:boolean,fromLedger?:boolean,noClock?:boolean,minutes?:number,initial?:Station,clearQueue?:boolean,oneRound?:boolean,mixed?:boolean,omitCardBonus?:boolean,seed?:number}={}){
   const s=opts.initial??(opts.fromLedger?ledger(c):new Station(c)),n=notebook();
   const def=profiles[who],duration=(opts.minutes??def.minutes)*60000;
   const after=opts.fromLedger?1800000:0;
   const test=probe(ledger(c));
   const answers:number[]=[];
   const roster=items(c,s.meta.region);
-  const byId=new Map(roster.map(i=>[i.id,i]));
+  const cards=cardConfig(c);
+  const byId=new Map([...roster,...terms].map(i=>[i.id,i]));
+  let studyRules=c;
   let attention=opts.fromLedger?1500000:0,rounds=0,totalKP=0,visits=0,studyMs=0;
   let off=0n,extra=0n,claims=0,firstProbe:ReturnType<typeof probe>|undefined;
   const tiers=[0,0,0],pageAt:string[]=[],log:unknown[]=[];
@@ -105,9 +108,10 @@ export function run(c:Config,who:Profile,plan:Plan='plain',opts:{trace?:boolean,
       const queue=()=>{
         if(plan==='plain')return;
         if(n.pending?.debrief!==s.receipt?.id)pauseDebrief(n);
+        if(opts.mixed)studyRules=(n.pending?termById.has(n.pending.questions[0].id):visits%2===0)?cards:c;
         const r=plan==='debrief'
-          ?openRound(c,n,s.now/1000,s.meta.region,lastVariant,undefined,rand,s.receipt??'practice')
-          :begin(c,n,s.now/1000,s.meta.region,undefined,()=>0.31);
+          ?openRound(studyRules,n,s.now/1000,s.meta.region,lastVariant,undefined,rand,s.receipt??'practice')
+          :begin(studyRules,n,s.now/1000,s.meta.region,undefined,()=>0.31);
         if(r?.preview)advance(n);
         if(r)rounds++;
       };
@@ -120,7 +124,7 @@ export function run(c:Config,who:Profile,plan:Plan='plain',opts:{trace?:boolean,
           const receipt=s.receipt;
           if(n.pending.practice)practiceAnswers++;
           lastVariant=p.variant??'';visitAnswers++;
-          const k=submit(c,n,s.now/1000,answer(item,p.mode),false,s);
+          const k=submit(termById.has(p.id)?cards:c,n,s.now/1000,answer(item,p.mode),false,s);
           if(p.released!==undefined&&receipt){
             recoveries++;extra+=p.released;
             if(!s.receipt){tiers[[7200,14400,28800].indexOf(receipt.tierSec)]++;claims++}
@@ -128,7 +132,8 @@ export function run(c:Config,who:Profile,plan:Plan='plain',opts:{trace?:boolean,
           advance(n);
           const date=tokyoDay(s.now/1000);answers[date]=(answers[date]??0)+1;
           s.kp+=B(k);totalKP+=k;studyMs+=10000;
-          s.meta.studyBps=achievements(c,n.words,s.meta.region).studyBps;
+          const base=achievements(c,n.words,s.meta.region).studyBps;
+          s.meta.studyBps=opts.omitCardBonus?base:courseBonus(base,n.words).combined;
         }
         spend();act(s);
         while(pageAt.length<s.pages.size)pageAt.push(fmt(s.now));
@@ -141,7 +146,7 @@ export function run(c:Config,who:Profile,plan:Plan='plain',opts:{trace?:boolean,
         if(plan==='debrief'&&t%10000===0&&duration-t>=10000&&!n.pending&&
           (opts.oneRound?visitAnswers:paidQuestions)<c.quiz.roundSize)queue();
         if(opts.clearQueue&&plan==='study'&&!n.pending&&t>0&&t%10000===0&&duration-t>=30000){
-          const next=begin(c,n,s.now/1000,s.meta.region,undefined,()=>0.31);
+          const next=begin(studyRules,n,s.now/1000,s.meta.region,undefined,()=>0.31);
           if(next){if(next.preview)advance(n);rounds++}
         }
         const step=(s.now<15000||n.pending)?5000:s.opened.has('museum')&&s.count.every((v,i)=>v>=s.survey.orders.stretchUnits[i])?60000:15000;
@@ -166,6 +171,7 @@ export function run(c:Config,who:Profile,plan:Plan='plain',opts:{trace?:boolean,
     return {seen:by(0),mastered:by(2),gold:by(3)};
   });
   return {profile:who,plan,tailPct:c.economy.offline.tailBps/100,ratio:+(10000/c.economy.offline.tailBps).toFixed(4),
+    ...(opts.mixed?{cardMastered:courseBonus(stats.studyBps,n.words).count,combined:s.meta.studyBps}:{}),
     region:c.regions[s.meta.region].id,rosterSize:roster.length,seen:n.words.length,masteryBps:stats.studyBps,
     questionCount,quizMinPerDay:+(studyMs*D/(60000*s.now)).toFixed(4),peakTokyoDayMin:+(Math.max(...daily)/6).toFixed(4),
     tokyoDays:daily.length,dailyAnswers:daily,progress,

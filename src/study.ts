@@ -1,7 +1,8 @@
 import {type Config,type Offer,type Station,tokyoDay,requireOk} from './engine.ts';
 import {type Word, preview, score, masteryPercent, reviewRecall} from './progression.ts';
+import {termById} from './cards.ts';
 import {norm} from './kana.ts';
-export type Mode='kanaToName'|'nameToKana'|'kanaToRomaji';
+export type Mode='kanaToName'|'nameToKana'|'kanaToRomaji'|'cloze';
 export type Item=Config['quiz']['courses'][number]['items'][number];
 export type Prompt={mastered?:true,before?:number,unlocked?:string,released?:bigint,variant?:string,id:string,mode:Mode,choices:string[],result?:boolean};
 export type Round={partner?:string,rewarded?:boolean,debrief?:number,questions:Prompt[],at:number,paid:number,practice:boolean,preview:boolean};
@@ -17,7 +18,7 @@ export function pauseDebrief(n:Notebook){
 export function weakSample(words:Word[],count:number,rand=Math.random){
   const pool=[...words],chosen:Word[]=[];
   while(pool.length&&chosen.length<count){
-    const weights=pool.map(w=>1+(6-w.stage)**2+3*(3-w.wins.length)+6*(4-(w.recall??4)));
+    const weights=pool.map(w=>1+(6-w.stage)**2+3*Math.max(0,(w.course==='jpTCG'?4:3)-w.wins.length)+6*(4-(w.recall??4)));
     let draw=rand()*weights.reduce((a,b)=>a+b,0);
     const index=weights.findIndex(weight=>(draw-=weight)<0);
     chosen.push(pool.splice(index,1)[0]);
@@ -66,7 +67,12 @@ export function visit(c:Config,n:Notebook,sec:number,region=0){
 const shuffle=<T>(xs:T[],rand:()=>number)=>{for(let i=xs.length-1;i>0;i--){
   const j=Math.floor(rand()*(i+1));[xs[i],xs[j]]=[xs[j],xs[i]];
 }return xs};
-export const answer=(i:Item,m:Mode)=>m==='kanaToName'?i.meaning:m==='nameToKana'?i.kana:i.romaji;
+export function answer(i:Item,m:Mode){
+  const t=termById.get(i.id);
+  if(m==='kanaToName')return i.meaning;
+  if(t)return m==='kanaToRomaji'?t.reading:t.written;
+  return m==='nameToKana'?i.kana:i.romaji;
+}
 // Reading buttons have their own shuffle so drawing the extra choices never
 // changes the sequence of scheduled directions or the seeded balance replay.
 export function readingShuffle(id:string,sec:number){
@@ -74,16 +80,31 @@ export function readingShuffle(id:string,sec:number){
   for(const ch of id)seed=(Math.imul(seed,31)+ch.charCodeAt(0))>>>0;
   return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 }
+// A shuffled deck lives only in memory. The pending prompt already stores
+// its ID, so resuming it never redraws or writes a new notebook entry.
+const guestDecks=new WeakMap<Notebook,Map<number,string[]>>();
+function guestName(n:Notebook,region:number,ids:string[],sec:number){
+  let decks=guestDecks.get(n);
+  if(!decks){decks=new Map();guestDecks.set(n,decks)}
+  let deck=decks.get(region)?.filter(id=>ids.includes(id));
+  if(!deck?.length)deck=shuffle([...ids],readingShuffle('guest'+region,sec));
+  const id=deck.pop()!;decks.set(region,deck);return id;
+}
 export function begin(c:Config,n:Notebook,sec:number,region=0,practice?:Mode,rand=Math.random,extra?:Extra){
   refresh(n,sec);
   const offer=typeof extra==='object'&&'required' in extra?extra:undefined;
   const partner=typeof extra==='object'&&'partner' in extra?extra.partner:undefined;
   if(offer&&n.pending?.practice&&n.pending.debrief!==offer.id)delete n.pending;
   if(n.pending){if(offer)n.pending.debrief=offer.id;return n.pending}
-  const limit=offer?Math.min(c.quiz.roundSize,offer.required-offer.correct):c.quiz.roundSize;
+  const remaining=offer?offer.required-offer.correct:Infinity;
+  const limit=Math.min(c.quiz.roundSize,remaining);
   const q=c.quiz,all=items(c,region),course=q.courses.find(x=>x.id===q.activeCourse)!;
   const local=n.words.filter(w=>w.course===course.id&&all.some(i=>i.id===w.item));
-  const selected=local.filter(w=>w.due<=sec).sort((a,b)=>a.due-b.due||a.item.localeCompare(b.item)).slice(0,limit);
+  const unseen=all.filter(i=>!local.some(w=>w.item===i.id)).map(i=>i.id);
+  // Start recovery with due reviews. If they would fill the whole offer,
+  // leave its final share for a new name. The other reviews stay due.
+  const reviewLimit=unseen.length&&remaining<=limit?limit-1:limit;
+  const selected=local.filter(w=>w.due<=sec).sort((a,b)=>a.due-b.due||a.item.localeCompare(b.item)).slice(0,reviewLimit);
   const fresh=proposals(c,n,region);
   // Keep review answers out of new-name previews, even on a short round.
   const introduced=!practice&&!partner&&!selected.length&&fresh.length>0;
@@ -95,6 +116,10 @@ export function begin(c:Config,n:Notebook,sec:number,region=0,practice?:Mode,ran
     earnedPractice?weakSample(local,limit,rand):
     practice?shuffle([...local,...fresh.map(id=>preview(course.id,id,sec))],rand).slice(0,limit):selected;
   if(!chosen.length)return;
+  if(practice&&course.id==='jpNames'&&fresh.length&&chosen.every(w=>!fresh.includes(w.item)))
+    chosen[chosen.length-1]=preview(course.id,fresh[0],sec);
+  const guests=(earnedPractice||!!practice)&&course.id==='jpNames'&&!fresh.length&&unseen.length>0;
+  if(guests)chosen[chosen.length-1]=preview(course.id,guestName(n,region,unseen,sec),sec);
   const questions=shuffle(chosen,rand).map(w=>{
     const i=all.find(x=>x.id===w.item)!,mode=practice??course.rotation[w.mode] as Mode;
     const distractors=shuffle(all.filter(x=>x.id!==w.item),rand).sort((a,b)=>
@@ -103,7 +128,7 @@ export function begin(c:Config,n:Notebook,sec:number,region=0,practice?:Mode,ran
     const choices=shuffle([i,...distractors.slice(0,q.choiceCount-1)].map(x=>answer(x,mode)),order);
     return {id:w.item,mode,choices};
   });
-  n.pending={questions,at:0,paid:0,practice:!!practice||!!partner||earnedPractice,preview:introduced,...(partner?{partner}:{}),...(earnedPractice?{rewarded:true}:{}),...(offer?{debrief:offer.id}:{})};
+  n.pending={questions,at:0,paid:0,practice:!!practice||!!partner||earnedPractice,preview:introduced||guests,...(partner?{partner}:{}),...(earnedPractice?{rewarded:true}:{}),...(offer?{debrief:offer.id}:{})};
   return n.pending;
 }
 // Persist the notebook and KP balance in the same save immediately after this call.
@@ -120,13 +145,15 @@ export function submit(c:Config,n:Notebook,sec:number,input:string,assisted=fals
   const clean=!assisted&&(valid.includes(value)||(p.mode==='kanaToRomaji'&&item.kana==='ニドラン♂'&&value==='nidoranosu'));
   if(r.practice&&!r.rewarded&&!r.partner){p.result=clean;return 0}
   if(r.debrief!==undefined)requireOk(station?.receipt?.id===r.debrief,'Debrief is no longer active');
-  const w=n.words.find(x=>x.course===course.id&&x.item===item.id)!;
-  const learning=w.rank<2;
-  p.before=masteryPercent(w);
-  if(r.practice){
+  const w=n.words.find(x=>x.course===course.id&&x.item===item.id);
+  requireOk(w||r.practice&&!r.partner,'Unseen scheduled question');
+  if(w)p.before=masteryPercent(w);
+  // Guests earn the same first-try reward without a memory or due date.
+  if(w&&r.practice){
     reviewRecall(w,clean);
     if(!clean&&!r.partner)w.due=Math.min(w.due,sec+c.quiz.review.retrySec);
-  }else{
+  }else if(w){
+    const learning=w.rank<2;
     const region=station?.meta.region??c.regions.findIndex(r=>r.dex.includes(w.item));
     const available=learning?proposals(c,n,region).length:0;
     w.mode=course.rotation.indexOf(p.mode);score(c,w,sec,clean);

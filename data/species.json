@@ -3471,5 +3471,2305 @@
         }
       }
     ]
+  },
+  {
+    "id": 152,
+    "names": [
+      {
+        "name": "チコリータ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Chicorita",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Chikorita",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 153,
+    "names": [
+      {
+        "name": "ベイリーフ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Bayleaf",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Bayleef",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 154,
+    "names": [
+      {
+        "name": "メガニウム",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Meganium",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Meganium",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 155,
+    "names": [
+      {
+        "name": "ヒノアラシ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Hinoarashi",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Cyndaquil",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 156,
+    "names": [
+      {
+        "name": "マグマラシ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Magmarashi",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Quilava",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 157,
+    "names": [
+      {
+        "name": "バクフーン",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Bakphoon",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Typhlosion",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 158,
+    "names": [
+      {
+        "name": "ワニノコ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Waninoko",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Totodile",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 159,
+    "names": [
+      {
+        "name": "アリゲイツ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Alligates",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Croconaw",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 160,
+    "names": [
+      {
+        "name": "オーダイル",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Ordile",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Feraligatr",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 161,
+    "names": [
+      {
+        "name": "オタチ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Otachi",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Sentret",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 162,
+    "names": [
+      {
+        "name": "オオタチ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Ootachi",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Furret",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 163,
+    "names": [
+      {
+        "name": "ホーホー",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Hoho",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Hoothoot",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 164,
+    "names": [
+      {
+        "name": "ヨルノズク",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Yorunozuku",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Noctowl",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 165,
+    "names": [
+      {
+        "name": "レディバ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Rediba",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Ledyba",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 166,
+    "names": [
+      {
+        "name": "レディアン",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Redian",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Ledian",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 167,
+    "names": [
+      {
+        "name": "イトマル",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Itomaru",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Spinarak",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 168,
+    "names": [
+      {
+        "name": "アリアドス",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Ariados",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Ariados",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 169,
+    "names": [
+      {
+        "name": "クロバット",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Crobat",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Crobat",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 170,
+    "names": [
+      {
+        "name": "チョンチー",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Chonchie",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Chinchou",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 171,
+    "names": [
+      {
+        "name": "ランターン",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Lantern",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Lanturn",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 172,
+    "names": [
+      {
+        "name": "ピチュー",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Pichu",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Pichu",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 173,
+    "names": [
+      {
+        "name": "ピィ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Py",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Cleffa",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 174,
+    "names": [
+      {
+        "name": "ププリン",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Pupurin",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Igglybuff",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 175,
+    "names": [
+      {
+        "name": "トゲピー",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Togepy",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Togepi",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 176,
+    "names": [
+      {
+        "name": "トゲチック",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Togechick",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Togetic",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 177,
+    "names": [
+      {
+        "name": "ネイティ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Naty",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Natu",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 178,
+    "names": [
+      {
+        "name": "ネイティオ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Natio",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Xatu",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 179,
+    "names": [
+      {
+        "name": "メリープ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Merriep",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Mareep",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 180,
+    "names": [
+      {
+        "name": "モココ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Mokoko",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Flaaffy",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 181,
+    "names": [
+      {
+        "name": "デンリュウ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Denryu",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Ampharos",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 182,
+    "names": [
+      {
+        "name": "キレイハナ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Kireihana",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Bellossom",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 183,
+    "names": [
+      {
+        "name": "マリル",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Maril",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Marill",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 184,
+    "names": [
+      {
+        "name": "マリルリ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Marilli",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Azumarill",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 185,
+    "names": [
+      {
+        "name": "ウソッキー",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Usokkie",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Sudowoodo",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 186,
+    "names": [
+      {
+        "name": "ニョロトノ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Nyorotono",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Politoed",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 187,
+    "names": [
+      {
+        "name": "ハネッコ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Hanecco",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Hoppip",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 188,
+    "names": [
+      {
+        "name": "ポポッコ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Popocco",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Skiploom",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 189,
+    "names": [
+      {
+        "name": "ワタッコ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Watacco",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Jumpluff",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 190,
+    "names": [
+      {
+        "name": "エイパム",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Eipam",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Aipom",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 191,
+    "names": [
+      {
+        "name": "ヒマナッツ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Himanuts",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Sunkern",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 192,
+    "names": [
+      {
+        "name": "キマワリ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Kimawari",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Sunflora",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 193,
+    "names": [
+      {
+        "name": "ヤンヤンマ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Yanyanma",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Yanma",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 194,
+    "names": [
+      {
+        "name": "ウパー",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Upah",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Wooper",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 195,
+    "names": [
+      {
+        "name": "ヌオー",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Nuoh",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Quagsire",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 196,
+    "names": [
+      {
+        "name": "エーフィ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Eifie",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Espeon",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 197,
+    "names": [
+      {
+        "name": "ブラッキー",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Bracky",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Umbreon",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 198,
+    "names": [
+      {
+        "name": "ヤミカラス",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Yamikarasu",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Murkrow",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 199,
+    "names": [
+      {
+        "name": "ヤドキング",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Yadoking",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Slowking",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 200,
+    "names": [
+      {
+        "name": "ムウマ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Muma",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Misdreavus",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 201,
+    "names": [
+      {
+        "name": "アンノーン",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Unknown",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Unown",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 202,
+    "names": [
+      {
+        "name": "ソーナンス",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Sonans",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Wobbuffet",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 203,
+    "names": [
+      {
+        "name": "キリンリキ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Kirinriki",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Girafarig",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 204,
+    "names": [
+      {
+        "name": "クヌギダマ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Kunugidama",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Pineco",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 205,
+    "names": [
+      {
+        "name": "フォレトス",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Foretos",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Forretress",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 206,
+    "names": [
+      {
+        "name": "ノコッチ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Nokocchi",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Dunsparce",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 207,
+    "names": [
+      {
+        "name": "グライガー",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Gliger",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Gligar",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 208,
+    "names": [
+      {
+        "name": "ハガネール",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Haganeil",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Steelix",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 209,
+    "names": [
+      {
+        "name": "ブルー",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Bulu",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Snubbull",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 210,
+    "names": [
+      {
+        "name": "グランブル",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Granbulu",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Granbull",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 211,
+    "names": [
+      {
+        "name": "ハリーセン",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Harysen",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Qwilfish",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 212,
+    "names": [
+      {
+        "name": "ハッサム",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Hassam",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Scizor",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 213,
+    "names": [
+      {
+        "name": "ツボツボ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Tsubotsubo",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Shuckle",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 214,
+    "names": [
+      {
+        "name": "ヘラクロス",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Heracros",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Heracross",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 215,
+    "names": [
+      {
+        "name": "ニューラ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Nyula",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Sneasel",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 216,
+    "names": [
+      {
+        "name": "ヒメグマ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Himeguma",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Teddiursa",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 217,
+    "names": [
+      {
+        "name": "リングマ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Ringuma",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Ursaring",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 218,
+    "names": [
+      {
+        "name": "マグマッグ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Magmag",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Slugma",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 219,
+    "names": [
+      {
+        "name": "マグカルゴ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Magcargot",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Magcargo",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 220,
+    "names": [
+      {
+        "name": "ウリムー",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Urimoo",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Swinub",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 221,
+    "names": [
+      {
+        "name": "イノムー",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Inomoo",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Piloswine",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 222,
+    "names": [
+      {
+        "name": "サニーゴ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Sunnygo",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Corsola",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 223,
+    "names": [
+      {
+        "name": "テッポウオ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Teppouo",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Remoraid",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 224,
+    "names": [
+      {
+        "name": "オクタン",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Okutank",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Octillery",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 225,
+    "names": [
+      {
+        "name": "デリバード",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Delibird",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Delibird",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 226,
+    "names": [
+      {
+        "name": "マンタイン",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Mantain",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Mantine",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 227,
+    "names": [
+      {
+        "name": "エアームド",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Airmd",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Skarmory",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 228,
+    "names": [
+      {
+        "name": "デルビル",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Delvil",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Houndour",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 229,
+    "names": [
+      {
+        "name": "ヘルガー",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Hellgar",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Houndoom",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 230,
+    "names": [
+      {
+        "name": "キングドラ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Kingdra",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Kingdra",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 231,
+    "names": [
+      {
+        "name": "ゴマゾウ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Gomazou",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Phanpy",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 232,
+    "names": [
+      {
+        "name": "ドンファン",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Donfan",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Donphan",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 233,
+    "names": [
+      {
+        "name": "ポリゴン２",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Porygon2",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Porygon2",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 234,
+    "names": [
+      {
+        "name": "オドシシ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Odoshishi",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Stantler",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 235,
+    "names": [
+      {
+        "name": "ドーブル",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Doble",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Smeargle",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 236,
+    "names": [
+      {
+        "name": "バルキー",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Balkie",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Tyrogue",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 237,
+    "names": [
+      {
+        "name": "カポエラー",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Kapoerer",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Hitmontop",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 238,
+    "names": [
+      {
+        "name": "ムチュール",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Muchul",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Smoochum",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 239,
+    "names": [
+      {
+        "name": "エレキッド",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Elekid",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Elekid",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 240,
+    "names": [
+      {
+        "name": "ブビィ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Buby",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Magby",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 241,
+    "names": [
+      {
+        "name": "ミルタンク",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Miltank",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Miltank",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 242,
+    "names": [
+      {
+        "name": "ハピナス",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Happinas",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Blissey",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 243,
+    "names": [
+      {
+        "name": "ライコウ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Raikou",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Raikou",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 244,
+    "names": [
+      {
+        "name": "エンテイ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Entei",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Entei",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 245,
+    "names": [
+      {
+        "name": "スイクン",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Suicune",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Suicune",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 246,
+    "names": [
+      {
+        "name": "ヨーギラス",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Yogiras",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Larvitar",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 247,
+    "names": [
+      {
+        "name": "サナギラス",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Sanagiras",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Pupitar",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 248,
+    "names": [
+      {
+        "name": "バンギラス",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Bangiras",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Tyranitar",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 249,
+    "names": [
+      {
+        "name": "ルギア",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Lugia",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Lugia",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 250,
+    "names": [
+      {
+        "name": "ホウオウ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Houou",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Ho-Oh",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
+  },
+  {
+    "id": 251,
+    "names": [
+      {
+        "name": "セレビィ",
+        "language": {
+          "name": "ja-hrkt"
+        }
+      },
+      {
+        "name": "Celebi",
+        "language": {
+          "name": "ja-roma"
+        }
+      },
+      {
+        "name": "Celebi",
+        "language": {
+          "name": "en"
+        }
+      }
+    ]
   }
 ]

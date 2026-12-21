@@ -2,13 +2,13 @@
 
 **[Play Kotoba Quest](https://eltomihub.github.io/kotoba-quest/)** · v0.3.2
 
-Learn katakana in short study rounds as your research station grows. Read Japanese names, match them to English, then tap the matching romaji reading. All quiz answers are multiple choice, including practice and Debrief. Check in twice a day or play at your own pace.
+Learn katakana and Japanese card vocabulary in short rounds as your research station grows. Read Japanese names, match them to English, then tap the matching romaji reading. All quiz answers are multiple choice, including practice and Debrief. Check in twice a day or play at your own pace.
 
 Progress lives in your browser. To bring a save from Kana Fieldwork v0.3.1, use **Save → Copy save to clipboard** there, then **Save → Restore a backup** here. Existing version-3 saves are upgraded in place.
 
 ## What's included
 
-This package includes the portable game, an installable PWA, TypeScript source, 151 Kanto readings and a reproducible simulator. See the [current 35% results](reports/personal-35.md) and [Appendix A notes](reference/appendix-a-notes.md). The [earlier pacing report](Kotoba-Quest-v0.3.1.md) documents the previous balance. Greenbelt is playable. The regional template, Tideglass Coast and prestige rules also run in the simulator.
+This package includes the portable game, an installable PWA, TypeScript source, 251 Pokémon names, 69 Japanese TCG terms and a reproducible simulator. See the [current 35% results](reports/personal-35.md) and [Appendix A notes](reference/appendix-a-notes.md). The [earlier pacing report](Kotoba-Quest-v0.3.1.md) documents the previous balance. Play through Greenbelt, Tideglass Coast and Johto. File all five habitat pages in the Atlas. After binding, the permit starts at 36 hours. Each mastered regional name saves two hours and Gold saves another hour, down to 12 hours. On departure you can spend GP on grants or save them. Your notebook and KP travel with you. See the [two-visit results](reports/courses.md).
 
 ## Play and keep your progress
 
@@ -46,9 +46,19 @@ Hire times are a device preference per save and region. They survive closing and
 
 After a minute away, tap the five-second welcome message to expand it, or turn it off in Settings. Dismissing a Debrief chip only hides that receipt. Find it under **Study → Offers** until the next absence of at least 60 seconds. Start a Debrief for RP, or study normally for KP. A clean Debrief answer pays one share immediately. Stop at any point. A partial recovery survives shorter trips. The next qualifying break replaces the remaining pool. The palette follows the system theme.
 
-Scheduled reviews favor directions without a clean win and avoid repeating the last layout. Image-only prompts require stage 3. Seven layouts mix English, kana, romaji and Pokémon sprites. The course has 150 attributed origin notes. Expand **Name origin** in a preview or after an answer. **Dex → Word bank** gathers parts from names you have seen. **Study → Practice → Word parts** is unscored in both directions. See [attribution and reuse](ATTRIBUTION.md).
+Scheduled reviews favor directions without a clean win and avoid repeating the last layout. Image-only prompts require stage 3. Seven layouts mix English, kana, romaji and Pokémon sprites. The course has 250 attributed origin notes. Expand **Name origin** in a preview or after an answer. **Dex → Word bank** gathers parts from names you have seen. **Study → Practice → Word parts** is unscored in both directions. See [attribution and reuse](ATTRIBUTION.md).
+
+### Choose a course
+
+In **Study → Course**, switch between **Pokémon names** and **Pokémon TCG (Japanese rules and card text)**. Finish or leave a pending drill first. The Study badge counts due items across both courses. The selected course supplies the questions for a shared Debrief pool. The rules for KP, paid practice, recovery and review timing are the same.
+
+* **Pokémon names** has seven tap-only formats. Tap the speaker in previews and questions to hear Japanese at 0.85× speed. Turn on **Settings → Listen and choose** to add two more formats. They require a Japanese system voice. If playback fails, the screen gives a visual clue. The game never requires typing.
+* **Card terms** covers the physical game. Learn the written form, then use furigana in previews, feedback, meaning questions and the Dex. Reading tests hide furigana. Choose meanings, written terms or kana readings, or supply the missing word in an original sentence. Each of the four directions needs a clean scheduled win. **Dex → Card terms** shows examples and sources for terms you have seen. See [all 69 terms and official references](reference/card-terms.md).
+* Regional Pokémon mastery adds up to 20% RP. Mastering all 69 terms contributes up to another 5% on top, for a maximum study bonus of 26%. Card mastery is shared across regions and has no effect on the permit. Existing version-3 saves start with zero card bonus. No reset or conversion is needed.
 
 ### Unlocks and partner training
+
+**New faces in Practice and Debrief.** When all six learning places are full, an unseen regional guest can join a round. Practice rotates guests through the remaining roster. Even when reviews fill a Debrief, the last recovery question leaves room for a new name. A guest earns the normal reward for that question and leaves the schedule unchanged. Only a first mastery opens a permanent place.
 
 **Study** shows the next unlocked name. Due reviews go first. Reach stage 3 and answer all three question types cleanly in scheduled reviews to master a name. The first two successful reviews are spaced by ten minutes, then the next one is due a day later. The existing review waits still apply. Each first mastery adds one new name until the regional roster is exhausted. Midnight, Gold and repeat wins grant no extra names.
 
@@ -58,7 +68,7 @@ Scheduled reviews favor directions without a clean win and avoid repeating the l
 
 Once due reviews and unlocked introductions are done, **Practice round** offers unlimited KP rounds weighted toward weaker names. A miss can bring a review forward. Practice never awards a new badge or unlock. The three direction-specific drills and Word parts are unscored and leave live mastery unchanged.
 
-**Settings → Load PKMN.NETSR4.zip** installs the 151 Black and White front sprites locally for offline use. The archive stays on the device. The web build uses the matching PokéAPI series when a local pack is absent and caches images on demand. The supplied personal HTML edition embeds the 151 PNGs. No sprites or sprite ZIPs are committed to this repository. If the two image sources fail, a kana monogram appears where safe, or an anonymous mark to avoid giving away an answer.
+**Settings → Load PKMN.NETSR4.zip** installs the 251 Black and White front sprites locally for offline use. The archive stays on the device. The web build uses the matching PokéAPI series when a local pack is absent and caches images on demand. The supplied personal HTML edition embeds the 251 PNGs. No sprites or sprite ZIPs are committed to this repository. If the two image sources fail, a kana monogram appears where safe, or an anonymous mark to avoid giving away an answer.
 
 ## Publishing
 
@@ -72,6 +82,7 @@ The build, data import from the snapshot, headless runs, server and core tests u
 node src/import.ts --sync
 node src/validate.ts
 node src/personal.ts --write
+node src/course-sweep.ts --write
 node --test test/*.test.ts
 node build.mjs
 ```
@@ -82,8 +93,11 @@ For the optional browser and static checks, install the development dependencies
 npm install
 npm run typecheck
 node test/browser.mjs
+node test/layout.mjs ../study-captures
 node test/visual.mjs ../kotoba-captures
 ```
+
+The layout test checks purchases, unlocks, focus, scroll position, welcome and offer overlays, speech playback and fallback, complete rounds in both courses, and the term Dex. It uses a buffered Layout Instability observer in Chromium at 320×568, 360×640, 390×844 and 1280×900 in both themes. It rejects total eligible shift over 0.02 and checks that the preview, questions and feedback fit the viewport. An optional second argument is a local sprite JSON pack for screenshots. Test profiles use synthetic saves.
 
 The visual test uses a disposable browser profile, a seeded quiz session, a fixed clock and synthetic saves. It checks phone and desktop layouts in both themes, minimum target sizes, answer selection while the return message is visible, manual and managed cycles, and exports screenshots and session.json. The cycle tests compare summed visible RP labels with the actual per-row wallet delta over eight cycles, allowing half a thousandth of an RP per label.
 

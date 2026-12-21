@@ -3434,6 +3434,2046 @@
         ],
         "source": "https://bulbapedia.bulbagarden.net/wiki/Mew_(Pok%C3%A9mon)#Name_origin"
       }
+    },
+    {
+      "id": "dex0152",
+      "meaning": "Chikorita",
+      "kana": "チコリータ",
+      "romaji": "chikorīta",
+      "aliases": [
+        "chikoriita"
+      ],
+      "hint": "Sound it out. チ · コ · リ · ー · タ.",
+      "origin": {
+        "note": "Chicory may provide the stem, with Spanish -ita making it sound little.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Chikorita_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0153",
+      "meaning": "Bayleef",
+      "kana": "ベイリーフ",
+      "romaji": "beirīfu",
+      "aliases": [
+        "beiriifu"
+      ],
+      "hint": "Sound it out. ベ · イ · リ · ー · フ.",
+      "origin": {
+        "note": "Say the name aloud and you have the fragrant leaf used to season soups.",
+        "parts": [
+          {
+            "jp": "ベイリーフ",
+            "reading": "ベイリーフ",
+            "en": "bay leaf"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Bayleef_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0154",
+      "meaning": "Meganium",
+      "kana": "メガニウム",
+      "romaji": "meganiumu",
+      "aliases": [],
+      "hint": "Sound it out. メ · ガ · ニ · ウ · ム.",
+      "origin": {
+        "note": "Mega suggests size, with geranium contributing the floral ending.",
+        "parts": [
+          {
+            "jp": "メガ",
+            "reading": "メガ",
+            "en": "mega"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Meganium_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0155",
+      "meaning": "Cyndaquil",
+      "kana": "ヒノアラシ",
+      "romaji": "hinoarashi",
+      "aliases": [],
+      "hint": "Sound it out. ヒ · ノ · ア · ラ · シ.",
+      "origin": {
+        "note": "Hi no arashi reads as a firestorm. The ending also recalls the word for porcupine.",
+        "parts": [
+          {
+            "jp": "火",
+            "reading": "ひ",
+            "en": "fire"
+          },
+          {
+            "jp": "嵐",
+            "reading": "あらし",
+            "en": "storm"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Cyndaquil_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0156",
+      "meaning": "Quilava",
+      "kana": "マグマラシ",
+      "romaji": "magumarashi",
+      "aliases": [],
+      "hint": "Sound it out. マ · グ · マ · ラ · シ.",
+      "origin": {
+        "note": "Maguma fits the heat, while the final sounds recall a porcupine.",
+        "parts": [
+          {
+            "jp": "マグマ",
+            "reading": "マグマ",
+            "en": "magma"
+          },
+          {
+            "jp": "ヤマアラシ",
+            "reading": "ヤマアラシ",
+            "en": "porcupine"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Quilava_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0157",
+      "meaning": "Typhlosion",
+      "kana": "バクフーン",
+      "romaji": "bakufūn",
+      "aliases": [
+        "bakufuun"
+      ],
+      "hint": "Sound it out. バ · ク · フ · ー · ン.",
+      "origin": {
+        "note": "Bakufū describes the shock of a blast. The ending may echo typhoon.",
+        "parts": [
+          {
+            "jp": "爆風",
+            "reading": "ばくふう",
+            "en": "blast"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Typhlosion_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0158",
+      "meaning": "Totodile",
+      "kana": "ワニノコ",
+      "romaji": "waninoko",
+      "aliases": [],
+      "hint": "Sound it out. ワ · ニ · ノ · コ.",
+      "origin": {
+        "note": "Read the name as wani no ko and you get a baby crocodile.",
+        "parts": [
+          {
+            "jp": "鰐",
+            "reading": "わに",
+            "en": "crocodile"
+          },
+          {
+            "jp": "子",
+            "reading": "こ",
+            "en": "child"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Totodile_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0159",
+      "meaning": "Croconaw",
+      "kana": "アリゲイツ",
+      "romaji": "arigeitsu",
+      "aliases": [],
+      "hint": "Sound it out. ア · リ · ゲ · イ · ツ.",
+      "origin": {
+        "note": "The English word alligator seems to supply most of the sound.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Croconaw_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0160",
+      "meaning": "Feraligatr",
+      "kana": "オーダイル",
+      "romaji": "ōdairu",
+      "aliases": [
+        "oodairu"
+      ],
+      "hint": "Sound it out. オ · ー · ダ · イ · ル.",
+      "origin": {
+        "note": "The long opening ō could suggest either a king or great size, before a hint of crocodile.",
+        "parts": [
+          {
+            "jp": "王",
+            "reading": "おう",
+            "en": "king"
+          },
+          {
+            "jp": "大",
+            "reading": "おお",
+            "en": "large"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Feraligatr_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0161",
+      "meaning": "Sentret",
+      "kana": "オタチ",
+      "romaji": "otachi",
+      "aliases": [],
+      "hint": "Sound it out. オ · タ · チ.",
+      "origin": {
+        "note": "Its upright pose fits a play on standing and tail. Itachi also means weasel.",
+        "parts": [
+          {
+            "jp": "尾",
+            "reading": "お",
+            "en": "tail"
+          },
+          {
+            "jp": "立ち",
+            "reading": "たち",
+            "en": "standing"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Sentret_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0162",
+      "meaning": "Furret",
+      "kana": "オオタチ",
+      "romaji": "ootachi",
+      "aliases": [],
+      "hint": "Sound it out. オ · オ · タ · チ.",
+      "origin": {
+        "note": "The longer opening may suggest a larger animal and echo itachi.",
+        "parts": [
+          {
+            "jp": "大",
+            "reading": "おお",
+            "en": "big"
+          },
+          {
+            "jp": "鼬",
+            "reading": "いたち",
+            "en": "weasel"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Furret_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0163",
+      "meaning": "Hoothoot",
+      "kana": "ホーホー",
+      "romaji": "hōhō",
+      "aliases": [
+        "hoohoo"
+      ],
+      "hint": "Sound it out. ホ · ー · ホ · ー.",
+      "origin": {
+        "note": "Japanese imitates an owl by repeating this long hō sound.",
+        "parts": [
+          {
+            "jp": "ホー",
+            "reading": "ホー",
+            "en": "owl call"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Hoothoot_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0164",
+      "meaning": "Noctowl",
+      "kana": "ヨルノズク",
+      "romaji": "yorunozuku",
+      "aliases": [],
+      "hint": "Sound it out. ヨ · ル · ノ · ズ · ク.",
+      "origin": {
+        "note": "Night seems to meet the end of mimizuku, a horned owl.",
+        "parts": [
+          {
+            "jp": "夜",
+            "reading": "よる",
+            "en": "night"
+          },
+          {
+            "jp": "木菟",
+            "reading": "みみずく",
+            "en": "horned owl"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Noctowl_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0165",
+      "meaning": "Ledyba",
+      "kana": "レディバ",
+      "romaji": "rediba",
+      "aliases": [],
+      "hint": "Sound it out. レ · ディ · バ.",
+      "origin": {
+        "note": "Both red and the opening of ladybug may contribute to Rediba.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Ledyba_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0166",
+      "meaning": "Ledian",
+      "kana": "レディアン",
+      "romaji": "redian",
+      "aliases": [],
+      "hint": "Sound it out. レ · ディ · ア · ン.",
+      "origin": {
+        "note": "The ladybird sound may pick up an ending from guardian or alien.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Ledian_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0167",
+      "meaning": "Spinarak",
+      "kana": "イトマル",
+      "romaji": "itomaru",
+      "aliases": [],
+      "hint": "Sound it out. イ · ト · マ · ル.",
+      "origin": {
+        "note": "A round shape and the thread a spider spins fit the two halves.",
+        "parts": [
+          {
+            "jp": "糸",
+            "reading": "いと",
+            "en": "thread"
+          },
+          {
+            "jp": "丸",
+            "reading": "まる",
+            "en": "circle"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Spinarak_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0168",
+      "meaning": "Ariados",
+      "kana": "アリアドス",
+      "romaji": "ariadosu",
+      "aliases": [],
+      "hint": "Sound it out. ア · リ · ア · ド · ス.",
+      "origin": {
+        "note": "Ariadne’s thread in the Greek labyrinth story may explain this spider’s name.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Ariados_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0169",
+      "meaning": "Crobat",
+      "kana": "クロバット",
+      "romaji": "kurobatto",
+      "aliases": [],
+      "hint": "Sound it out. ク · ロ · バ · ッ · ト.",
+      "origin": {
+        "note": "A bat with crossing wings fits the sound. Kuro could add a color clue.",
+        "parts": [
+          {
+            "jp": "黒",
+            "reading": "くろ",
+            "en": "black"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Crobat_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0170",
+      "meaning": "Chinchou",
+      "kana": "チョンチー",
+      "romaji": "chonchī",
+      "aliases": [
+        "chonchii"
+      ],
+      "hint": "Sound it out. チョ · ン · チ · ー.",
+      "origin": {
+        "note": "Chōchin is a lantern, also part of a Japanese name for a luminous fish.",
+        "parts": [
+          {
+            "jp": "提灯",
+            "reading": "ちょうちん",
+            "en": "lantern"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Chinchou_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0171",
+      "meaning": "Lanturn",
+      "kana": "ランターン",
+      "romaji": "rantān",
+      "aliases": [
+        "rantaan"
+      ],
+      "hint": "Sound it out. ラ · ン · タ · ー · ン.",
+      "origin": {
+        "note": "Its light makes the English word lantern an apt source.",
+        "parts": [
+          {
+            "jp": "ランターン",
+            "reading": "ランターン",
+            "en": "lantern"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Lanturn_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0172",
+      "meaning": "Pichu",
+      "kana": "ピチュー",
+      "romaji": "pichū",
+      "aliases": [
+        "pichuu"
+      ],
+      "hint": "Sound it out. ピ · チュ · ー.",
+      "origin": {
+        "note": "A shorter Pikachu may still carry a flash of light and a mouse’s squeak.",
+        "parts": [
+          {
+            "jp": "ピカピカ",
+            "reading": "ピカピカ",
+            "en": "sparkling"
+          },
+          {
+            "jp": "チューチュー",
+            "reading": "チューチュー",
+            "en": "squeaking"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Pichu_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0173",
+      "meaning": "Cleffa",
+      "kana": "ピィ",
+      "romaji": "pii",
+      "aliases": [],
+      "hint": "Sound it out. ピィ.",
+      "origin": {
+        "note": "This tiny name may be a shortened form of pixie.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Cleffa_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0174",
+      "meaning": "Igglybuff",
+      "kana": "ププリン",
+      "romaji": "pupurin",
+      "aliases": [],
+      "hint": "Sound it out. プ · プ · リ · ン.",
+      "origin": {
+        "note": "Puchi hints at something little. Purin brings a soft dessert to mind.",
+        "parts": [
+          {
+            "jp": "プチ",
+            "reading": "プチ",
+            "en": "petite"
+          },
+          {
+            "jp": "プリン",
+            "reading": "プリン",
+            "en": "pudding"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Igglybuff_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0175",
+      "meaning": "Togepi",
+      "kana": "トゲピー",
+      "romaji": "togepī",
+      "aliases": [
+        "togepii"
+      ],
+      "hint": "Sound it out. ト · ゲ · ピ · ー.",
+      "origin": {
+        "note": "A spike and a chick’s peep may both be heard here.",
+        "parts": [
+          {
+            "jp": "刺",
+            "reading": "とげ",
+            "en": "spike"
+          },
+          {
+            "jp": "ピヨピヨ",
+            "reading": "ピヨピヨ",
+            "en": "chirping"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Togepi_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0176",
+      "meaning": "Togetic",
+      "kana": "トゲチック",
+      "romaji": "togechikku",
+      "aliases": [],
+      "hint": "Sound it out. ト · ゲ · チ · ッ · ク.",
+      "origin": {
+        "note": "Toge suggests points, followed by a sound like the English word chick.",
+        "parts": [
+          {
+            "jp": "刺",
+            "reading": "とげ",
+            "en": "spike"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Togetic_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0177",
+      "meaning": "Natu",
+      "kana": "ネイティ",
+      "romaji": "neiti",
+      "aliases": [],
+      "hint": "Sound it out. ネ · イ · ティ.",
+      "origin": {
+        "note": "Neiti may borrow the start of the English word native.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Natu_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0178",
+      "meaning": "Xatu",
+      "kana": "ネイティオ",
+      "romaji": "neitio",
+      "aliases": [],
+      "hint": "Sound it out. ネ · イ · ティ · オ.",
+      "origin": {
+        "note": "The name extends Neiti and may share its link to native.",
+        "parts": [
+          {
+            "jp": "ネイティ",
+            "reading": "ネイティ",
+            "en": "Natu"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Xatu_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0179",
+      "meaning": "Mareep",
+      "kana": "メリープ",
+      "romaji": "merīpu",
+      "aliases": [
+        "meriipu"
+      ],
+      "hint": "Sound it out. メ · リ · ー · プ.",
+      "origin": {
+        "note": "A sheep’s mē may blend with sheep itself or Mary from the nursery rhyme.",
+        "parts": [
+          {
+            "jp": "メー",
+            "reading": "メー",
+            "en": "bleat"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Mareep_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0180",
+      "meaning": "Flaaffy",
+      "kana": "モココ",
+      "romaji": "mokoko",
+      "aliases": [],
+      "hint": "Sound it out. モ · コ · コ.",
+      "origin": {
+        "note": "Mokomoko describes a fluffy texture, just like a woolly coat.",
+        "parts": [
+          {
+            "jp": "もこもこ",
+            "reading": "もこもこ",
+            "en": "fluffy"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Flaaffy_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0181",
+      "meaning": "Ampharos",
+      "kana": "デンリュウ",
+      "romaji": "denryuu",
+      "aliases": [],
+      "hint": "Sound it out. デ · ン · リュ · ウ.",
+      "origin": {
+        "note": "Denryū means an electric current. Different kanji turn it into an electric dragon.",
+        "parts": [
+          {
+            "jp": "電流",
+            "reading": "でんりゅう",
+            "en": "electric current"
+          },
+          {
+            "jp": "竜",
+            "reading": "りゅう",
+            "en": "dragon"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Ampharos_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0182",
+      "meaning": "Bellossom",
+      "kana": "キレイハナ",
+      "romaji": "kireihana",
+      "aliases": [],
+      "hint": "Sound it out. キ · レ · イ · ハ · ナ.",
+      "origin": {
+        "note": "Put kirei next to hana and you hear a beautiful flower.",
+        "parts": [
+          {
+            "jp": "綺麗",
+            "reading": "きれい",
+            "en": "beautiful"
+          },
+          {
+            "jp": "花",
+            "reading": "はな",
+            "en": "flower"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Bellossom_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0183",
+      "meaning": "Marill",
+      "kana": "マリル",
+      "romaji": "mariru",
+      "aliases": [],
+      "hint": "Sound it out. マ · リ · ル.",
+      "origin": {
+        "note": "A ball’s shape and the blue of lapis lazuli may both play a role.",
+        "parts": [
+          {
+            "jp": "鞠",
+            "reading": "まり",
+            "en": "ball"
+          },
+          {
+            "jp": "瑠璃",
+            "reading": "るり",
+            "en": "lapis lazuli"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Marill_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0184",
+      "meaning": "Azumarill",
+      "kana": "マリルリ",
+      "romaji": "mariruri",
+      "aliases": [],
+      "hint": "Sound it out. マ · リ · ル · リ.",
+      "origin": {
+        "note": "The ending makes ruri, a deep blue stone, easier to hear after mari.",
+        "parts": [
+          {
+            "jp": "鞠",
+            "reading": "まり",
+            "en": "ball"
+          },
+          {
+            "jp": "瑠璃",
+            "reading": "るり",
+            "en": "lapis lazuli"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Azumarill_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0185",
+      "meaning": "Sudowoodo",
+      "kana": "ウソッキー",
+      "romaji": "usokkī",
+      "aliases": [
+        "usokkii"
+      ],
+      "hint": "Sound it out. ウ · ソ · ッ · キ · ー.",
+      "origin": {
+        "note": "Uso and ki suggest a pretend tree. Listen for a similarity to usotsuki, a liar.",
+        "parts": [
+          {
+            "jp": "嘘",
+            "reading": "うそ",
+            "en": "lie"
+          },
+          {
+            "jp": "木",
+            "reading": "き",
+            "en": "tree"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Sudowoodo_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0186",
+      "meaning": "Politoed",
+      "kana": "ニョロトノ",
+      "romaji": "nyorotono",
+      "aliases": [],
+      "hint": "Sound it out. ニョ · ロ · ト · ノ.",
+      "origin": {
+        "note": "A wriggling sound meets a lordly title also heard in a frog’s Japanese name.",
+        "parts": [
+          {
+            "jp": "ニョロニョロ",
+            "reading": "ニョロニョロ",
+            "en": "wriggling"
+          },
+          {
+            "jp": "殿",
+            "reading": "との",
+            "en": "lord"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Politoed_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0187",
+      "meaning": "Hoppip",
+      "kana": "ハネッコ",
+      "romaji": "hanekko",
+      "aliases": [],
+      "hint": "Sound it out. ハ · ネ · ッ · コ.",
+      "origin": {
+        "note": "A hop or a wing may combine with nekko, the root of a plant.",
+        "parts": [
+          {
+            "jp": "跳ねる",
+            "reading": "はねる",
+            "en": "to hop"
+          },
+          {
+            "jp": "根っ子",
+            "reading": "ねっこ",
+            "en": "root"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Hoppip_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0188",
+      "meaning": "Skiploom",
+      "kana": "ポポッコ",
+      "romaji": "popokko",
+      "aliases": [],
+      "hint": "Sound it out. ポ · ポ · ッ · コ.",
+      "origin": {
+        "note": "The end of tanpopo may join a fragment of nekko.",
+        "parts": [
+          {
+            "jp": "蒲公英",
+            "reading": "たんぽぽ",
+            "en": "dandelion"
+          },
+          {
+            "jp": "根っ子",
+            "reading": "ねっこ",
+            "en": "root"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Skiploom_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0189",
+      "meaning": "Jumpluff",
+      "kana": "ワタッコ",
+      "romaji": "watakko",
+      "aliases": [],
+      "hint": "Sound it out. ワ · タ · ッ · コ.",
+      "origin": {
+        "note": "Cotton and a plant root fit this floating seed’s name.",
+        "parts": [
+          {
+            "jp": "綿",
+            "reading": "わた",
+            "en": "cotton"
+          },
+          {
+            "jp": "根っ子",
+            "reading": "ねっこ",
+            "en": "root"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Jumpluff_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0190",
+      "meaning": "Aipom",
+      "kana": "エイパム",
+      "romaji": "eipamu",
+      "aliases": [],
+      "hint": "Sound it out. エ · イ · パ · ム.",
+      "origin": {
+        "note": "Ape and palm may hint at the extra hand on its tail.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Aipom_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0191",
+      "meaning": "Sunkern",
+      "kana": "ヒマナッツ",
+      "romaji": "himanattsu",
+      "aliases": [],
+      "hint": "Sound it out. ヒ · マ · ナ · ッ · ツ.",
+      "origin": {
+        "note": "The opening recalls himawari, while the ending sounds like nuts or summer.",
+        "parts": [
+          {
+            "jp": "向日葵",
+            "reading": "ひまわり",
+            "en": "sunflower"
+          },
+          {
+            "jp": "夏",
+            "reading": "なつ",
+            "en": "summer"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Sunkern_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0192",
+      "meaning": "Sunflora",
+      "kana": "キマワリ",
+      "romaji": "kimawari",
+      "aliases": [],
+      "hint": "Sound it out. キ · マ · ワ · リ.",
+      "origin": {
+        "note": "Ki may add yellow to the sound of himawari.",
+        "parts": [
+          {
+            "jp": "黄",
+            "reading": "き",
+            "en": "yellow"
+          },
+          {
+            "jp": "向日葵",
+            "reading": "ひまわり",
+            "en": "sunflower"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Sunflora_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0193",
+      "meaning": "Yanma",
+      "kana": "ヤンヤンマ",
+      "romaji": "yan'yanma",
+      "aliases": [],
+      "hint": "Sound it out. ヤ · ン · ヤ · ン · マ.",
+      "origin": {
+        "note": "The repeated yan echoes the Japanese name of a large dragonfly.",
+        "parts": [
+          {
+            "jp": "ヤンマ",
+            "reading": "ヤンマ",
+            "en": "hawker dragonfly"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Yanma_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0194",
+      "meaning": "Wooper",
+      "kana": "ウパー",
+      "romaji": "upā",
+      "aliases": [
+        "upaa"
+      ],
+      "hint": "Sound it out. ウ · パ · ー.",
+      "origin": {
+        "note": "The name may clip the Japanese nickname ūpārūpā for an axolotl.",
+        "parts": [
+          {
+            "jp": "ウーパールーパー",
+            "reading": "ウーパールーパー",
+            "en": "axolotl"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Wooper_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0195",
+      "meaning": "Quagsire",
+      "kana": "ヌオー",
+      "romaji": "nuō",
+      "aliases": [
+        "nuoo"
+      ],
+      "hint": "Sound it out. ヌ · オ · ー.",
+      "origin": {
+        "note": "Numa and ō suggest a king of the marsh.",
+        "parts": [
+          {
+            "jp": "沼",
+            "reading": "ぬま",
+            "en": "marsh"
+          },
+          {
+            "jp": "王",
+            "reading": "おう",
+            "en": "king"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Quagsire_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0196",
+      "meaning": "Espeon",
+      "kana": "エーフィ",
+      "romaji": "ēfi",
+      "aliases": [
+        "eefi"
+      ],
+      "hint": "Sound it out. エ · ー · フィ.",
+      "origin": {
+        "note": "A psychic esper and the word feel may meet in a sound reminiscent of Eevee.",
+        "parts": [
+          {
+            "jp": "エスパー",
+            "reading": "エスパー",
+            "en": "psychic"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Espeon_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0197",
+      "meaning": "Umbreon",
+      "kana": "ブラッキー",
+      "romaji": "burakkī",
+      "aliases": [
+        "burakkii"
+      ],
+      "hint": "Sound it out. ブ · ラ · ッ · キ · ー.",
+      "origin": {
+        "note": "Black may be blended with lucky or with the Japanese word for moon.",
+        "parts": [
+          {
+            "jp": "月",
+            "reading": "つき",
+            "en": "moon"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Umbreon_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0198",
+      "meaning": "Murkrow",
+      "kana": "ヤミカラス",
+      "romaji": "yamikarasu",
+      "aliases": [],
+      "hint": "Sound it out. ヤ · ミ · カ · ラ · ス.",
+      "origin": {
+        "note": "Yami and karasu fit a crow in the dark.",
+        "parts": [
+          {
+            "jp": "闇",
+            "reading": "やみ",
+            "en": "darkness"
+          },
+          {
+            "jp": "烏",
+            "reading": "からす",
+            "en": "crow"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Murkrow_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0199",
+      "meaning": "Slowking",
+      "kana": "ヤドキング",
+      "romaji": "yadokingu",
+      "aliases": [],
+      "hint": "Sound it out. ヤ · ド · キ · ン · グ.",
+      "origin": {
+        "note": "Yado may point to a hermit crab or a host, followed by a royal title.",
+        "parts": [
+          {
+            "jp": "宿借り",
+            "reading": "やどかり",
+            "en": "hermit crab"
+          },
+          {
+            "jp": "キング",
+            "reading": "キング",
+            "en": "king"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Slowking_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0200",
+      "meaning": "Misdreavus",
+      "kana": "ムウマ",
+      "romaji": "muuma",
+      "aliases": [],
+      "hint": "Sound it out. ム · ウ · マ.",
+      "origin": {
+        "note": "Mūma resembles a word for a nightmare or a demon in a dream.",
+        "parts": [
+          {
+            "jp": "夢魔",
+            "reading": "むま",
+            "en": "nightmare"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Misdreavus_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0201",
+      "meaning": "Unown",
+      "kana": "アンノーン",
+      "romaji": "annōn",
+      "aliases": [
+        "annoon"
+      ],
+      "hint": "Sound it out. ア · ン · ノ · ー · ン.",
+      "origin": {
+        "note": "The Japanese sounds spell out the English word unknown.",
+        "parts": [
+          {
+            "jp": "アンノーン",
+            "reading": "アンノーン",
+            "en": "unknown"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Unown_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0202",
+      "meaning": "Wobbuffet",
+      "kana": "ソーナンス",
+      "romaji": "sōnansu",
+      "aliases": [
+        "soonansu"
+      ],
+      "hint": "Sound it out. ソ · ー · ナ · ン · ス.",
+      "origin": {
+        "note": "Sō nansu sounds like a casual Japanese reply agreeing with someone.",
+        "parts": [
+          {
+            "jp": "そうなんす",
+            "reading": "そうなんす",
+            "en": "that’s right"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Wobbuffet_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0203",
+      "meaning": "Girafarig",
+      "kana": "キリンリキ",
+      "romaji": "kirinriki",
+      "aliases": [],
+      "hint": "Sound it out. キ · リ · ン · リ · キ.",
+      "origin": {
+        "note": "The name reads the same backwards. Kirin may meet the ending of nenriki.",
+        "parts": [
+          {
+            "jp": "麒麟",
+            "reading": "きりん",
+            "en": "giraffe"
+          },
+          {
+            "jp": "念力",
+            "reading": "ねんりき",
+            "en": "telekinesis"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Girafarig_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0204",
+      "meaning": "Pineco",
+      "kana": "クヌギダマ",
+      "romaji": "kunugidama",
+      "aliases": [],
+      "hint": "Sound it out. ク · ヌ · ギ · ダ · マ.",
+      "origin": {
+        "note": "An oak and a ball may explain the round seed shape and the voiced dama.",
+        "parts": [
+          {
+            "jp": "椚木",
+            "reading": "くぬぎ",
+            "en": "sawtooth oak"
+          },
+          {
+            "jp": "玉",
+            "reading": "たま",
+            "en": "ball"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Pineco_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0205",
+      "meaning": "Forretress",
+      "kana": "フォレトス",
+      "romaji": "foretosu",
+      "aliases": [],
+      "hint": "Sound it out. フォ · レ · ト · ス.",
+      "origin": {
+        "note": "Forest and fortress may give this woodland Pokémon its armored sound.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Forretress_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0206",
+      "meaning": "Dunsparce",
+      "kana": "ノコッチ",
+      "romaji": "nokotchi",
+      "aliases": [],
+      "hint": "Sound it out. ノ · コ · ッ · チ.",
+      "origin": {
+        "note": "Rearrange tsuchinoko, a snake of legend, and shrink ツ to ッ.",
+        "parts": [
+          {
+            "jp": "ツチノコ",
+            "reading": "ツチノコ",
+            "en": "legendary snake"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Dunsparce_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0207",
+      "meaning": "Gligar",
+      "kana": "グライガー",
+      "romaji": "guraigā",
+      "aliases": [
+        "guraigaa"
+      ],
+      "hint": "Sound it out. グ · ラ · イ · ガ · ー.",
+      "origin": {
+        "note": "The sound may join the glide of its flight to the shape of a gargoyle.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Gligar_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0208",
+      "meaning": "Steelix",
+      "kana": "ハガネール",
+      "romaji": "haganēru",
+      "aliases": [
+        "haganeeru"
+      ],
+      "hint": "Sound it out. ハ · ガ · ネ · ー · ル.",
+      "origin": {
+        "note": "Hagane points to steel, while the ending may suggest a nail or tail.",
+        "parts": [
+          {
+            "jp": "鋼",
+            "reading": "はがね",
+            "en": "steel"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Steelix_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0209",
+      "meaning": "Snubbull",
+      "kana": "ブルー",
+      "romaji": "burū",
+      "aliases": [
+        "buruu"
+      ],
+      "hint": "Sound it out. ブ · ル · ー.",
+      "origin": {
+        "note": "The bull sound in bulldog may have stretched into Burū.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Snubbull_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0210",
+      "meaning": "Granbull",
+      "kana": "グランブル",
+      "romaji": "guranburu",
+      "aliases": [],
+      "hint": "Sound it out. グ · ラ · ン · ブ · ル.",
+      "origin": {
+        "note": "Grand and bulldog fit together, with a possible echo of grumbling.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Granbull_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0211",
+      "meaning": "Qwilfish",
+      "kana": "ハリーセン",
+      "romaji": "harīsen",
+      "aliases": [
+        "hariisen"
+      ],
+      "hint": "Sound it out. ハ · リ · ー · セ · ン.",
+      "origin": {
+        "note": "Harisenbon, a porcupinefish, has a name evoking a thousand needles.",
+        "parts": [
+          {
+            "jp": "針",
+            "reading": "はり",
+            "en": "needle"
+          },
+          {
+            "jp": "千",
+            "reading": "せん",
+            "en": "thousand"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Qwilfish_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0212",
+      "meaning": "Scizor",
+      "kana": "ハッサム",
+      "romaji": "hassamu",
+      "aliases": [],
+      "hint": "Sound it out. ハ · ッ · サ · ム.",
+      "origin": {
+        "note": "The doubled s may come from a verb for snipping with blades.",
+        "parts": [
+          {
+            "jp": "剪む",
+            "reading": "はさむ",
+            "en": "to snip"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Scizor_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0213",
+      "meaning": "Shuckle",
+      "kana": "ツボツボ",
+      "romaji": "tsubotsubo",
+      "aliases": [],
+      "hint": "Sound it out. ツ · ボ · ツ · ボ.",
+      "origin": {
+        "note": "A repeated tsubo suggests a jar, and also ends the word for a barnacle.",
+        "parts": [
+          {
+            "jp": "壺",
+            "reading": "つぼ",
+            "en": "jar"
+          },
+          {
+            "jp": "富士壺",
+            "reading": "ふじつぼ",
+            "en": "acorn barnacle"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Shuckle_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0214",
+      "meaning": "Heracross",
+      "kana": "ヘラクロス",
+      "romaji": "herakurosu",
+      "aliases": [],
+      "hint": "Sound it out. ヘ · ラ · ク · ロ · ス.",
+      "origin": {
+        "note": "The Hercules beetle may supply the opening, with cross at the end.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Heracross_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0215",
+      "meaning": "Sneasel",
+      "kana": "ニューラ",
+      "romaji": "nyūra",
+      "aliases": [
+        "nyuura"
+      ],
+      "hint": "Sound it out. ニュ · ー · ラ.",
+      "origin": {
+        "note": "A cat’s purr and the last sounds of tsurara may hint at an icy hunter.",
+        "parts": [
+          {
+            "jp": "氷柱",
+            "reading": "つらら",
+            "en": "icicle"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Sneasel_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0216",
+      "meaning": "Teddiursa",
+      "kana": "ヒメグマ",
+      "romaji": "himeguma",
+      "aliases": [],
+      "hint": "Sound it out. ヒ · メ · グ · マ.",
+      "origin": {
+        "note": "Hime can signal small size in an animal name. Kuma becomes guma here.",
+        "parts": [
+          {
+            "jp": "姫",
+            "reading": "ひめ",
+            "en": "princess"
+          },
+          {
+            "jp": "熊",
+            "reading": "くま",
+            "en": "bear"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Teddiursa_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0217",
+      "meaning": "Ursaring",
+      "kana": "リングマ",
+      "romaji": "ringuma",
+      "aliases": [],
+      "hint": "Sound it out. リ · ン · グ · マ.",
+      "origin": {
+        "note": "The ring on its body could be the ring before guma, bear.",
+        "parts": [
+          {
+            "jp": "熊",
+            "reading": "くま",
+            "en": "bear"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Ursaring_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0218",
+      "meaning": "Slugma",
+      "kana": "マグマッグ",
+      "romaji": "magumaggu",
+      "aliases": [],
+      "hint": "Sound it out. マ · グ · マ · ッ · グ.",
+      "origin": {
+        "note": "The repeated magma sound may end with a hint of slug.",
+        "parts": [
+          {
+            "jp": "マグマ",
+            "reading": "マグマ",
+            "en": "magma"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Slugma_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0219",
+      "meaning": "Magcargo",
+      "kana": "マグカルゴ",
+      "romaji": "magukarugo",
+      "aliases": [],
+      "hint": "Sound it out. マ · グ · カ · ル · ゴ.",
+      "origin": {
+        "note": "Magma meets escargot, the French word for snail.",
+        "parts": [
+          {
+            "jp": "マグマ",
+            "reading": "マグマ",
+            "en": "magma"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Magcargo_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0220",
+      "meaning": "Swinub",
+      "kana": "ウリムー",
+      "romaji": "urimū",
+      "aliases": [
+        "urimuu"
+      ],
+      "hint": "Sound it out. ウ · リ · ム · ー.",
+      "origin": {
+        "note": "Uribō suggests a young wild boar. The ending may echo a pig sound.",
+        "parts": [
+          {
+            "jp": "瓜坊",
+            "reading": "うりぼう",
+            "en": "wild boar piglet"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Swinub_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0221",
+      "meaning": "Piloswine",
+      "kana": "イノムー",
+      "romaji": "inomū",
+      "aliases": [
+        "inomuu"
+      ],
+      "hint": "Sound it out. イ · ノ · ム · ー.",
+      "origin": {
+        "note": "Listen for the start of inoshishi and an echo of a pig’s grunt.",
+        "parts": [
+          {
+            "jp": "猪",
+            "reading": "いのしし",
+            "en": "boar"
+          },
+          {
+            "jp": "ブーブー",
+            "reading": "ブーブー",
+            "en": "oinking"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Piloswine_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0222",
+      "meaning": "Corsola",
+      "kana": "サニーゴ",
+      "romaji": "sanīgo",
+      "aliases": [
+        "saniigo"
+      ],
+      "hint": "Sound it out. サ · ニ · ー · ゴ.",
+      "origin": {
+        "note": "The English sunny may merge with the Japanese word for coral.",
+        "parts": [
+          {
+            "jp": "珊瑚",
+            "reading": "さんご",
+            "en": "coral"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Corsola_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0223",
+      "meaning": "Remoraid",
+      "kana": "テッポウオ",
+      "romaji": "teppouo",
+      "aliases": [],
+      "hint": "Sound it out. テ · ッ · ポ · ウ · オ.",
+      "origin": {
+        "note": "Read as teppō and uo, it recalls the Japanese name of the archerfish.",
+        "parts": [
+          {
+            "jp": "鉄砲",
+            "reading": "てっぽう",
+            "en": "gun"
+          },
+          {
+            "jp": "魚",
+            "reading": "うお",
+            "en": "fish"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Remoraid_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0224",
+      "meaning": "Octillery",
+      "kana": "オクタン",
+      "romaji": "okutan",
+      "aliases": [],
+      "hint": "Sound it out. オ · ク · タ · ン.",
+      "origin": {
+        "note": "The first sounds of octopus may meet a tank in this name.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Octillery_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0225",
+      "meaning": "Delibird",
+      "kana": "デリバード",
+      "romaji": "deribādo",
+      "aliases": [
+        "deribaado"
+      ],
+      "hint": "Sound it out. デ · リ · バ · ー · ド.",
+      "origin": {
+        "note": "Delivery and bird fit the role of a flying courier.",
+        "parts": [
+          {
+            "jp": "バード",
+            "reading": "バード",
+            "en": "bird"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Delibird_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0226",
+      "meaning": "Mantine",
+      "kana": "マンタイン",
+      "romaji": "mantain",
+      "aliases": [],
+      "hint": "Sound it out. マ · ン · タ · イ · ン.",
+      "origin": {
+        "note": "Manta may pick up the sound of marine or brine.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Mantine_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0227",
+      "meaning": "Skarmory",
+      "kana": "エアームド",
+      "romaji": "eāmudo",
+      "aliases": [
+        "eaamudo"
+      ],
+      "hint": "Sound it out. エ · ア · ー · ム · ド.",
+      "origin": {
+        "note": "The middle vowel lets air run into armed, two English borrowings.",
+        "parts": [
+          {
+            "jp": "エア",
+            "reading": "エア",
+            "en": "air"
+          },
+          {
+            "jp": "アームド",
+            "reading": "アームド",
+            "en": "armed"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Skarmory_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0228",
+      "meaning": "Houndour",
+      "kana": "デルビル",
+      "romaji": "derubiru",
+      "aliases": [],
+      "hint": "Sound it out. デ · ル · ビ · ル.",
+      "origin": {
+        "note": "Delvil may be a playful reshaping of devil.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Houndour_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0229",
+      "meaning": "Houndoom",
+      "kana": "ヘルガー",
+      "romaji": "herugā",
+      "aliases": [
+        "herugaa"
+      ],
+      "hint": "Sound it out. ヘ · ル · ガ · ー.",
+      "origin": {
+        "note": "The name may pair hell with the growl of a dog or the name of a mythical hound.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Houndoom_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0230",
+      "meaning": "Kingdra",
+      "kana": "キングドラ",
+      "romaji": "kingudora",
+      "aliases": [],
+      "hint": "Sound it out. キ · ン · グ · ド · ラ.",
+      "origin": {
+        "note": "King and dragon together suggest a royal sea creature.",
+        "parts": [
+          {
+            "jp": "キング",
+            "reading": "キング",
+            "en": "king"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Kingdra_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0231",
+      "meaning": "Phanpy",
+      "kana": "ゴマゾウ",
+      "romaji": "gomazou",
+      "aliases": [],
+      "hint": "Sound it out. ゴ · マ · ゾ · ウ.",
+      "origin": {
+        "note": "Komakai may hint at small size before the clear elephant ending.",
+        "parts": [
+          {
+            "jp": "細かい",
+            "reading": "こまかい",
+            "en": "tiny"
+          },
+          {
+            "jp": "象",
+            "reading": "ぞう",
+            "en": "elephant"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Phanpy_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0232",
+      "meaning": "Donphan",
+      "kana": "ドンファン",
+      "romaji": "donfan",
+      "aliases": [],
+      "hint": "Sound it out. ド · ン · ファ · ン.",
+      "origin": {
+        "note": "The title don could join elephant, with a second possible link to a word for tooth.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Donphan_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0233",
+      "meaning": "Porygon2",
+      "kana": "ポリゴン２",
+      "romaji": "porigontsū",
+      "aliases": [
+        "porigontsuu"
+      ],
+      "hint": "Sound it out. ポ · リ · ゴ · ン · ２.",
+      "origin": {
+        "note": "The final digit makes Porygon sound like the next version of a program.",
+        "parts": [
+          {
+            "jp": "ポリゴン",
+            "reading": "ポリゴン",
+            "en": "Porygon"
+          },
+          {
+            "jp": "２",
+            "reading": "ツー",
+            "en": "two"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Porygon2_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0234",
+      "meaning": "Stantler",
+      "kana": "オドシシ",
+      "romaji": "odoshishi",
+      "aliases": [],
+      "hint": "Sound it out. オ · ド · シ · シ.",
+      "origin": {
+        "note": "The name may reverse the sounds of shishi-odoshi, a device for scaring animals away.",
+        "parts": [
+          {
+            "jp": "鹿威し",
+            "reading": "ししおどし",
+            "en": "deer scarer"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Stantler_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0235",
+      "meaning": "Smeargle",
+      "kana": "ドーブル",
+      "romaji": "dōburu",
+      "aliases": [
+        "dooburu"
+      ],
+      "hint": "Sound it out. ド · ー · ブ · ル.",
+      "origin": {
+        "note": "A dog that paints and copies could suggest doodle, daub or double.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Smeargle_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0236",
+      "meaning": "Tyrogue",
+      "kana": "バルキー",
+      "romaji": "barukī",
+      "aliases": [
+        "barukii"
+      ],
+      "hint": "Sound it out. バ · ル · キ · ー.",
+      "origin": {
+        "note": "The name sounds like bulky, with battle and rookie as another possible pairing.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Tyrogue_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0237",
+      "meaning": "Hitmontop",
+      "kana": "カポエラー",
+      "romaji": "kapoerā",
+      "aliases": [
+        "kapoeraa"
+      ],
+      "hint": "Sound it out. カ · ポ · エ · ラ · ー.",
+      "origin": {
+        "note": "Its spinning kicks recall the martial art capoeira.",
+        "parts": [
+          {
+            "jp": "カポエイラ",
+            "reading": "カポエイラ",
+            "en": "capoeira"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Hitmontop_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0238",
+      "meaning": "Smoochum",
+      "kana": "ムチュール",
+      "romaji": "muchūru",
+      "aliases": [
+        "muchuuru"
+      ],
+      "hint": "Sound it out. ム · チュ · ー · ル.",
+      "origin": {
+        "note": "Muchū suggests being lost in something, and chū sounds like a kiss.",
+        "parts": [
+          {
+            "jp": "夢中",
+            "reading": "むちゅう",
+            "en": "absorbed"
+          },
+          {
+            "jp": "ちゅう",
+            "reading": "ちゅう",
+            "en": "kiss sound"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Smoochum_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0239",
+      "meaning": "Elekid",
+      "kana": "エレキッド",
+      "romaji": "erekiddo",
+      "aliases": [],
+      "hint": "Sound it out. エ · レ · キ · ッ · ド.",
+      "origin": {
+        "note": "Electricity and a kid overlap at the k sound.",
+        "parts": [
+          {
+            "jp": "エレキ",
+            "reading": "エレキ",
+            "en": "electricity"
+          },
+          {
+            "jp": "キッド",
+            "reading": "キッド",
+            "en": "kid"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Elekid_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0240",
+      "meaning": "Magby",
+      "kana": "ブビィ",
+      "romaji": "bubii",
+      "aliases": [],
+      "hint": "Sound it out. ブ · ビィ.",
+      "origin": {
+        "note": "The sounds of baby and booby may both contribute to Buby.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Magby_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0241",
+      "meaning": "Miltank",
+      "kana": "ミルタンク",
+      "romaji": "mirutanku",
+      "aliases": [],
+      "hint": "Sound it out. ミ · ル · タ · ン · ク.",
+      "origin": {
+        "note": "Two English loans suggest a container of milk.",
+        "parts": [
+          {
+            "jp": "ミルク",
+            "reading": "ミルク",
+            "en": "milk"
+          },
+          {
+            "jp": "タンク",
+            "reading": "タンク",
+            "en": "tank"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Miltank_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0242",
+      "meaning": "Blissey",
+      "kana": "ハピナス",
+      "romaji": "hapinasu",
+      "aliases": [],
+      "hint": "Sound it out. ハ · ピ · ナ · ス.",
+      "origin": {
+        "note": "Happiness and nurse may blend into the name of this cheerful caregiver.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Blissey_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0243",
+      "meaning": "Raikou",
+      "kana": "ライコウ",
+      "romaji": "raikou",
+      "aliases": [],
+      "hint": "Sound it out. ラ · イ · コ · ウ.",
+      "origin": {
+        "note": "Raikō is a flash of lightning. A different spelling pairs thunder with a noble title.",
+        "parts": [
+          {
+            "jp": "雷光",
+            "reading": "らいこう",
+            "en": "lightning"
+          },
+          {
+            "jp": "雷",
+            "reading": "らい",
+            "en": "thunder"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Raikou_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0244",
+      "meaning": "Entei",
+      "kana": "エンテイ",
+      "romaji": "entei",
+      "aliases": [],
+      "hint": "Sound it out. エ · ン · テ · イ.",
+      "origin": {
+        "note": "Flame and emperor may evoke the legendary Flame Emperor of China.",
+        "parts": [
+          {
+            "jp": "炎",
+            "reading": "えん",
+            "en": "flame"
+          },
+          {
+            "jp": "帝",
+            "reading": "てい",
+            "en": "emperor"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Entei_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0245",
+      "meaning": "Suicune",
+      "kana": "スイクン",
+      "romaji": "suikun",
+      "aliases": [],
+      "hint": "Sound it out. ス · イ · ク · ン.",
+      "origin": {
+        "note": "Sui suggests water and kun a ruler. Crystal is another possible association.",
+        "parts": [
+          {
+            "jp": "水",
+            "reading": "すい",
+            "en": "water"
+          },
+          {
+            "jp": "君",
+            "reading": "くん",
+            "en": "lord"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Suicune_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0246",
+      "meaning": "Larvitar",
+      "kana": "ヨーギラス",
+      "romaji": "yōgirasu",
+      "aliases": [
+        "yoogirasu"
+      ],
+      "hint": "Sound it out. ヨ · ー · ギ · ラ · ス.",
+      "origin": {
+        "note": "The first syllable may signal youth, with an ending suggestive of a dinosaur.",
+        "parts": [
+          {
+            "jp": "幼児",
+            "reading": "ようじ",
+            "en": "young child"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Larvitar_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0247",
+      "meaning": "Pupitar",
+      "kana": "サナギラス",
+      "romaji": "sanagirasu",
+      "aliases": [],
+      "hint": "Sound it out. サ · ナ · ギ · ラ · ス.",
+      "origin": {
+        "note": "Sanagi evokes a pupa wrapped in a protective case.",
+        "parts": [
+          {
+            "jp": "蛹",
+            "reading": "さなぎ",
+            "en": "pupa"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Pupitar_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0248",
+      "meaning": "Tyranitar",
+      "kana": "バンギラス",
+      "romaji": "bangirasu",
+      "aliases": [],
+      "hint": "Sound it out. バ · ン · ギ · ラ · ス.",
+      "origin": {
+        "note": "Ban may suggest wildness before a dinosaur-like ending.",
+        "parts": [
+          {
+            "jp": "野蛮",
+            "reading": "やばん",
+            "en": "savagery"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Tyranitar_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0249",
+      "meaning": "Lugia",
+      "kana": "ルギア",
+      "romaji": "rugia",
+      "aliases": [],
+      "hint": "Sound it out. ル · ギ · ア.",
+      "origin": {
+        "note": "A Greek word for silver is one possible source. Other suggestions include beluga and deluge.",
+        "parts": [],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Lugia_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0250",
+      "meaning": "Ho-Oh",
+      "kana": "ホウオウ",
+      "romaji": "houou",
+      "aliases": [],
+      "hint": "Sound it out. ホ · ウ · オ · ウ.",
+      "origin": {
+        "note": "Hōō is a Japanese name for the mythical phoenix of Chinese tradition.",
+        "parts": [
+          {
+            "jp": "鳳凰",
+            "reading": "ほうおう",
+            "en": "phoenix"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Ho-Oh_(Pok%C3%A9mon)#Name_origin"
+      }
+    },
+    {
+      "id": "dex0251",
+      "meaning": "Celebi",
+      "kana": "セレビィ",
+      "romaji": "serebii",
+      "aliases": [],
+      "hint": "Sound it out. セ · レ · ビィ.",
+      "origin": {
+        "note": "One proposed reading pairs a spirit with beauty. Celestial is another possible influence.",
+        "parts": [
+          {
+            "jp": "精霊",
+            "reading": "せいれい",
+            "en": "spirit"
+          },
+          {
+            "jp": "美",
+            "reading": "び",
+            "en": "beauty"
+          }
+        ],
+        "source": "https://bulbapedia.bulbagarden.net/wiki/Celebi_(Pok%C3%A9mon)#Name_origin"
+      }
     }
   ]
 }

@@ -30,7 +30,7 @@ test('A new region offers six starters once, independently of midnight or a reti
  const migrated=inspectSave(JSON.stringify(old));
  assert.equal(visit(c,migrated.n,86400).fresh,0);assert.equal(migrated.s.kp,8n);
 });
-test('Repeatable practice uses seen words, has uncapped KP and never grants clean wins, stages or mastery',()=>{
+test('Repeatable practice rotates guests, has uncapped KP and never grants clean wins, stages or mastery',()=>{
  const g=fresh(0),{n,s}=g;s.cfg.quiz.initialNames=3;s.kp=2n**89n;
  const start=()=>openRound(s.cfg,n,0,0,'',undefined,Math.random,'practice')!;
  const initial=start();assert.ok(!initial.practice);while(n.pending)answerOne(g);
@@ -42,7 +42,8 @@ test('Repeatable practice uses seen words, has uncapped KP and never grants clea
  }
  assert.deepEqual(n.words,seen);assert.equal(n.earned,36);
  assert.equal(inspectSave(exportSave(g)).s.kp,2n**89n+36n);
- start();const miss=answerOne(g,false);const w=n.words.find(x=>x.item===miss.id)!;
+ const check=start();if(!seen.some(w=>w.item===check.questions[0].id))answerOne(g);
+ const miss=answerOne(g,false);const w=n.words.find(x=>x.item===miss.id)!;
  assert.equal(w.due,120);assert.deepEqual({...w,due:600},seen.find(v=>v.item===miss.id));
  const weak=seen[0],strong={...seen[1],stage:6,wins:[0,1,2]};
  assert.ok(Array.from({length:100},(_,i)=>weakSample([weak,strong],1,()=>i/100)[0]).filter(x=>x===weak).length>90);
@@ -55,7 +56,7 @@ test('Debrief orders reviews, introductions and weak practice, with no KP, inclu
  assert.equal(receipt.amount,4485n*UNIT);
  for(const [idx,expected] of [3,2,3,3,1].entries()){
    const r=openRound(s.cfg,n,28800,0,'',undefined,Math.random,receipt)!;
-   assert.equal(r.questions.length,expected);assert.equal(r.preview,idx===1);assert.equal(r.practice,idx>=2);
+   assert.equal(r.questions.length,expected);assert.equal(r.preview,idx>=1);assert.equal(r.practice,idx>=2);
    while(n.pending){
      const p=answerOne(g);assert.ok(p.released);assert.equal(s.kp,kp);assert.equal(n.earned,earned);
      assert.equal(s.raw-before,receipt.amount*BigInt(receipt.correct)/12n);

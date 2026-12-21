@@ -9,9 +9,9 @@ The player answers until recovery finishes, then answers up to three more questi
 | Schedule | Previous days | New days | Change | Over 10% | KP earned | Cache PD | Quiz min/day |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Active all day | 8.13 | 6.65 | -18.2% | **Yes** | 28 | 100 | 2.93 |
-| Two visits | 12.50 | 8.50 | -32.0% | **Yes** | 67 | 124 | 5.76 |
+| Two visits | 12.50 | 8.50 | -32.0% | **Yes** | 67 | 124 | 5.71 |
 | Three visits | 11.67 | 7.00 | -40.0% | **Yes** | 83 | 164 | 8.55 |
-| Overnight only | 15.00 | 12.00 | -20.0% | **Yes** | 46 | 84 | 2.61 |
+| Overnight only | 15.00 | 12.00 | -20.0% | **Yes** | 47 | 92 | 2.61 |
 | Six short visits | 12.13 | 6.63 | -45.4% | **Yes** | 89 | 158 | 17.36 |
 
 **The largest workload is six short visits.** Each visit lasts 180 seconds. The final 16-answer pool alone needs 160 seconds at the modeled pace. It can leave time for only two KP answers. Across the volume, 604 out of 690 questions went to Debrief. The simulated 17.36 quiz minutes per day leave very little room for navigating the app.

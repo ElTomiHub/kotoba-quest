@@ -17,7 +17,7 @@ const night=read('web/scene.svg','utf8')
   .replace('<path fill="#94c9b6"','<g style="filter:brightness(.55) hue-rotate(38deg)"><path fill="#94c9b6"')
   .replace('</svg>','</g><g fill="#ffdc86"><rect x="563" y="199" width="22" height="22"/><rect x="643" y="199" width="22" height="22"/></g></svg>');
 emit('night.svg',night);
-const names=['engine','cycles','ledger','kana','progression','study','presentation','marks','save','app'];
+const names=['engine','cycles','ledger','kana','progression','cards','study','presentation','marks','save','app'];
 const modules=[];
 for(const name of names){
   const file='src/'+name+'.ts';
@@ -49,7 +49,7 @@ write('Kotoba-Quest-v0.3.1.html',page);
 const pack=process.argv.indexOf('--personal');
 if(pack>=0){
   const json=JSON.parse(read(process.argv[pack+1],'utf8'));
-  if(Object.keys(json).length!==151||Object.entries(json).some(([k,v])=>!/^dex\d{4}$/.test(k)||!/^data:image\/png;base64,[a-zA-Z0-9+/]+=*$/.test(v)))throw Error('Invalid local pack');
+  if(![151,251].includes(Object.keys(json).length)||Object.entries(json).some(([k,v])=>!/^dex\d{4}$/.test(k)||!/^data:image\/png;base64,[a-zA-Z0-9+/]+=*$/.test(v)))throw Error('Invalid local pack');
   if(!page.includes('/*PERSONAL_SPRITES*/'))throw Error('Portable template missing');
   write(process.argv[pack+2],page.replace('/*PERSONAL_SPRITES*/',()=>JSON.stringify(json).slice(1,-1)));
 }

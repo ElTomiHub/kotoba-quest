@@ -151,14 +151,14 @@ test('Course generation, signs, macrons, full-width digits and source language',
   assert.throws(()=>build(manifest,species.slice(1)));
 });
 test('Schema and semantic checks accept another region but reject invalid choices',()=>{
-  const c=config();validate(c);c.regions.push(structuredClone(r3));validate(c);assert.equal(regionData(c,2).survey.generators[0].baseRP,1000);
+  const c=config();validate(c);c.regions[2]=structuredClone(r3);validate(c);assert.equal(regionData(c,2).survey.generators[0].baseRP,1000);
   assert.ok(shape({...c,extra:true}).length>0);c.regions[2].dex[0]='bad';
   assert.deepEqual(shape(c),[]);assert.throws(()=>validate(c));
   const b=config();b.economy.offline.tailBps=3333;assert.ok(semantic(b).length);
   b.economy.offline.tailBps=3334;validate(b);b.prestige.grantOptions[0].costGP=10;assert.throws(()=>validate(b));
 });
 test('GP spend, permit, duplicate binding, invalid departure, reset and R3 by data',()=>{
-  const c=config();c.regions.push(structuredClone(r3));const s=new Station(c);const a=book();
+  const c=config();c.regions[2]=structuredClone(r3);const s=new Station(c);const a=book();
   assert.throws(()=>bind(s,a,0));run(c,'twice','plain',{initial:s});const t=s.now/1000;
   assert.equal(bind(s,a,t),7n);assert.equal(bind(s,a,t),0n);s.kp=12n;
   assert.throws(()=>depart(s,a,t,[],[]));const ready=t+129600;

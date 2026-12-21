@@ -57,9 +57,9 @@ try{
  if(process.argv[3]){
    const src=await setup(390,844,'light');
    await click(src,'settings');await src.setInputFiles('#spritePack',process.argv[3]);
-   await src.getByText('Local pack · 151 sprites').waitFor({timeout:15000});
+   await src.getByText('Local pack · 251 sprites').waitFor({timeout:15000});
    spritePack=await src.evaluate(()=>localStorage.getItem('kotoba.quest.bw.151'));
-   assert.equal(Object.keys(JSON.parse(spritePack)).length,151);
+   assert.equal(Object.keys(JSON.parse(spritePack)).length,251);
    assert.equal(await src.locator('#nameLimit').count(),0);
    await src.evaluate(async()=>{await navigator.serviceWorker.ready});await src.context().setOffline(true);
    await src.reload();await src.waitForSelector('.partner img');
@@ -129,7 +129,7 @@ try{
  assert.equal(await back.locator('.content input,.content textarea').count(),0);
  await click(back,'answer-'+card.choices.indexOf(answer(name,card.mode)));
  assert.equal((await snap(back)).s.receipt.correct,1);await shot(back,'Debrief-answer');
- await click(back,'tab-0');await shot(back,'Recovery');
+ await click(back,'exitQuiz');await click(back,'tab-0');await shot(back,'Recovery');
  await back.context().close();
  // First mastery offers the next name. The partner round is playable after reload.
  const unlocked=fresh(time),first=vocab[0];

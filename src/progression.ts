@@ -9,7 +9,8 @@ export function preview(course:string,item:string,now:number):Word{
 }
 // Ranks record achievements. This live meter can also fall after Mastered or Gold.
 export function masteryPercent(w:Word){
-  return w.rank>=2?(w.recall??4)*25:Math.round(100*Math.min(2,w.stage,w.wins.length)/3);
+  const directions=w.course==='jpTCG'?4:3;
+  return w.rank>=2?(w.recall??4)*25:Math.round(100*Math.min(directions-1,w.stage,w.wins.length)/directions);
 }
 export function reviewRecall(w:Word,clean:boolean){
   if(w.rank<2)return;
@@ -33,7 +34,7 @@ export function score(c:Config,w:Word,now:number,clean:boolean){
   w.mode=(w.mode+1)%course.rotation.length;w.due=now+rev.delayAfterSuccessSec[w.stage-1];
   const both=w.wins.length>=2,all=w.wins.length===course.rotation.length;
   const newRank=all&&w.stage>=m.goldStage?3:all&&w.stage>=m.masteredStage?2:both&&w.stage>=m.knownStage?1:0;
-  if(newRank>w.rank){w.dates.push(now);w.rank=newRank}
+  if(newRank>w.rank){while(w.dates.length<=newRank)w.dates.push(now);w.rank=newRank}
 }
 export function achievements(c:Config,words:Word[],region=0,partner?:string){
   const dex=new Set(c.regions[region].dex),ids=new Set<string>();

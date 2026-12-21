@@ -18,6 +18,7 @@ function lab(){
 test('Only requested settings and bonus rules differ from v0.3',()=>{
   const c=structuredClone(read('data/config.json'));
   delete c.quiz.courses[0].items;
+  const johto=c.regions.pop();assert.equal(johto.id,'R3');
   for(const r of c.regions)delete r.dex;
   const baseline=read('reference/frozen.json');
   assert.equal(c.title,'Kotoba Quest');
@@ -28,12 +29,12 @@ test('Only requested settings and bonus rules differ from v0.3',()=>{
   for(const t of baseline.bonusTiers){t.answers=t.debriefKP;delete t.debriefKP}
   assert.deepEqual(c,{...baseline,title:'Kotoba Quest'});
 });
-test('All Kanto names, unique regional membership, full share uses each denominator',()=>{
+test('All Kanto and Johto names, unique regional membership, full share uses each denominator',()=>{
   const c=config(),course=read('data/course.json');
   assert.deepEqual(c.quiz.courses[0],course);
-  const ids=Array.from({length:151},(_,i)=>'dex'+String(i+1).padStart(4,'0'));
+  const ids=Array.from({length:251},(_,i)=>'dex'+String(i+1).padStart(4,'0'));
   assert.deepEqual(c.quiz.courses[0].items.map(w=>w.id),ids);
-  assert.deepEqual(c.regions.map(r=>r.dex.length),[76,75]);
+  assert.deepEqual(c.regions.map(r=>r.dex.length),[76,75,100]);
   assert.deepEqual(c.regions.flatMap(r=>r.dex).sort(),ids);
   for(let i=0;i<2;i++){
     const ws=items(c,i).map(x=>preview(c.quiz.activeCourse,x.id,0));

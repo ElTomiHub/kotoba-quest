@@ -1,0 +1,19 @@
+region,policy,course,days,finishSec,kpEarned,quizMinPerDay,questionCount,mastered,cardMastered,masteryBps,combinedBps
+Greenbelt,recover,names,8.5009,734480,67,5.7053,291,17,0,447,447
+Greenbelt,recover,mixed-control,8.5013,734510,67,5.7638,294,15,6,394,394
+Greenbelt,recover,mixed,8.5012,734500,67,5.7443,293,15,6,394,438
+Greenbelt,threeQuestions,names,13,1123200,4,1,78,18,0,473,473
+Greenbelt,threeQuestions,mixed-control,13.5,1166400,4,1,81,8,3,210,210
+Greenbelt,threeQuestions,mixed,13.0003,1123230,4,1.0384,81,8,3,210,231
+Tideglass Coast,recover,names,10,864000,77,5.7833,347,15,0,400,400
+Tideglass Coast,recover,mixed-control,10,864000,78,5.6833,341,17,3,453,453
+Tideglass Coast,recover,mixed,10,864000,78,5.6833,341,17,3,453,474
+Tideglass Coast,threeQuestions,names,15.5,1339200,4,1,93,18,0,480,480
+Tideglass Coast,threeQuestions,mixed-control,15.5,1339200,4,1,93,12,5,320,320
+Tideglass Coast,threeQuestions,mixed,15.5,1339200,4,1,93,12,5,320,357
+Johto,recover,names,11.5,993600,91,5.5797,385,27,0,540,540
+Johto,recover,mixed-control,11.5,993600,91,5.5797,385,22,6,440,440
+Johto,recover,mixed,11.5,993600,91,5.5797,385,22,6,440,484
+Johto,threeQuestions,names,17,1468800,4,1,102,22,0,440,440
+Johto,threeQuestions,mixed-control,17.0031,1469070,4,1.0292,105,9,7,180,180
+Johto,threeQuestions,mixed,17.0003,1468830,4,1.0294,105,9,7,180,230

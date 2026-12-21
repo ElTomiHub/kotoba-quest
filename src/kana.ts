@@ -14,7 +14,7 @@ for (const [c,start] of Object.entries({キ:'ky',ギ:'gy',シ:'sh',ジ:'j',チ:'
   ビ:'by',ピ:'py',ミ:'my',リ:'ry',デ:'dy',テ:'ty',フ:'fy'})) {
   [...'ャュョ'].forEach((s,i)=>sounds[c+s]=start+'auo'[i]);
 }
-Object.assign(sounds,{シィ:'shii',ディ:'di',ティ:'ti',トゥ:'tu',ドゥ:'du',ファ:'fa',フィ:'fi',フェ:'fe',フォ:'fo',
+Object.assign(sounds,{ピィ:'pii',ビィ:'bii',シィ:'shii',ディ:'di',ティ:'ti',トゥ:'tu',ドゥ:'du',ファ:'fa',フィ:'fi',フェ:'fe',フォ:'fo',
   ウィ:'wi',ウェ:'we',ウォ:'wo',ヴァ:'va',ヴィ:'vi',ヴェ:'ve',ヴォ:'vo',ジェ:'je',チェ:'che',
   シェ:'she',クォ:'kwo',ツァ:'tsa',ツィ:'tsi',ツェ:'tse',ツォ:'tso',イェ:'ye',クワ:'kuwa',スィ:'si'});
 const macron: Record<string,string> = {a:'ā',i:'ī',u:'ū',e:'ē',o:'ō'};

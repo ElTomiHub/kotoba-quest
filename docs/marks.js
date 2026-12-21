@@ -26,7 +26,7 @@ let local                      ={};
 try{local=JSON.parse(localStorage.getItem(spriteKey)??'{}')??{}}catch{}
 const valid=(v        )            =>typeof v==='string'&&/^data:image\/png;base64,[a-zA-Z0-9+/]{10,16000}={0,2}$/.test(v);
 export function spriteSource(){
-  return valid(local.dex0001)?'Local pack · 151 sprites':valid(builtIn.dex0001)?'Included · 151 sprites':'Black & White · online and cached';
+  return valid(local.dex0001)?'Local pack · '+Object.keys(local).length+' sprites':valid(builtIn.dex0001)?'Included · '+Object.keys(builtIn).length+' sprites':'Black & White · online and cached';
 }
 export function spriteURL(id       ,num       ){
   if(valid(local[id]))return local[id];
@@ -51,7 +51,7 @@ export const installPack=async(file     )=>{
     const size=u32(pos+20),len=u32(pos+24),method=u16(pos+10),offset=u32(pos+42);
     pos+=46+u16(pos+28)+u16(pos+30)+u16(pos+32);
     const match=path.match(/\/BW\/(\d{1,3})\.png$/);
-    if(!match||+match[1]<1||+match[1]>151)continue;
+    if(!match||+match[1]<1||+match[1]>251)continue;
     const id='dex'+match[1].padStart(4,'0');
     if(pack[id]||size>12000||len>12000||![0,8].includes(method)||u32(offset)!==0x04034b50)throw Error('Invalid sprite record');
     const data=offset+30+u16(offset+26)+u16(offset+28);
@@ -73,7 +73,7 @@ export const installPack=async(file     )=>{
     const img=new Image();img.src='data:image/png;base64,'+btoa(String.fromCharCode(...png));await img.decode();
     pack[id]=img.src;
   }
-  if(Object.keys(pack).length!==151)throw Error('Missing Kanto images');
+  if(![151,251].includes(Object.keys(pack).length)||!Array.from({length:151},(_,i)=>pack['dex'+String(i+1).padStart(4,'0')]).every(Boolean))throw Error('Incomplete sprites');
   localStorage.setItem(spriteKey,JSON.stringify(pack));local=pack;
 };
 const tones=['#27876a','#bc6743','#4679b5','#8464ae','#a16a10','#337688','#c05774','#50753a','#855c4c','#7855b0','#206e9a','#417a53'];
@@ -87,6 +87,6 @@ export function mark(item     ,kind              ='art',secret=false,silhouette=
   const entry=(custom                                            )[item.id];
   const url=entry?.[kind];
   const safe=url&&/^(?:illustrations\/|https:\/\/(?:cdn\.jsdelivr\.net|raw\.githubusercontent\.com)\/)[a-zA-Z0-9./_-]+$/.test(url);
-  const picture='<img loading="'+(secret?'eager':'lazy')+'" decoding="async" alt="'+alt+'" src="'+(safe?url:spriteURL(item.id,num))+'"><span hidden class="fallback">'+(secret||silhouette?seal:item.kana[0])+'</span>';
+  const picture='<img width="96" height="96" loading="'+(secret?'eager':'lazy')+'" decoding="async" alt="'+alt+'" src="'+(safe?url:spriteURL(item.id,num))+'"><span hidden class="fallback">'+(secret||silhouette?seal:item.kana[0])+'</span>';
   return '<span class="mark '+kind+(silhouette?' silhouette':'')+'" style="color:'+tone+'">'+picture+'<small>'+ref+'</small></span>';
 }

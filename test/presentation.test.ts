@@ -10,7 +10,7 @@ const c=config(),all=items(c);
 const seed=(x:number)=>()=>((x=(Math.imul(1664525,x)+1013904223)>>>0)/4294967296);
 test('Origins include real links, a blank entry and both components of the seed pun',()=>{
  const course=c.quiz.courses[0].items;
- assert.equal(course.filter(x=>x.origin.note).length,150);
+ assert.equal(course.filter(x=>x.origin.note).length,250);
  assert.equal(course[129].origin.note,'');
  assert.deepEqual(course[0].origin.parts.map(p=>p.jp),['不思議','種']);
  for(const w of course.filter(x=>x.origin.note))assert.match(w.origin.source,/^https:\/\/bulbapedia\.bulbagarden\.net\/wiki\/.+#Name_origin$/);

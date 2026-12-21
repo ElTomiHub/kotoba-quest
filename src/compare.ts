@@ -5,7 +5,6 @@ import {run,stringify,probe,type Profile} from './simulate.ts';
 import {ledger} from './ledger.ts';
 import {bind,book,depart,grantMenu} from './progression.ts';
 import {validate} from './validate.ts';
-import r3 from '../examples/region-3.json' with {type:'json'};
 
 export function compare(){
   const c=config();validate(c);
@@ -28,7 +27,7 @@ export function compare(){
     return {tier:['station','lab','museum'][i],rate:100,hours:receipt.tierSec/3600,answers:receipt.required,
       base:fmtRP(base),extra:fmtRP(receipt.amount),final:fmtRP(s.raw-before)};
   });
-  const extended=config();extended.regions.push(structuredClone(r3));validate(extended);
+  const extended=config();validate(extended);
   const s=new Station(extended);run(extended,'twice','plain',{initial:s});
   const a=book(),at=s.now/1000;bind(s,a,at);
   const options=[[],['archives'],['instruments'],['solar'],['instruments','archives'],['solar','archives']];
