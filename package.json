@@ -1,7 +1,7 @@
 {
   "name": "kotoba-quest",
   "type": "module",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "private": true,
   "engines": {
     "node": ">=24"
@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "browser": "node test/browser.mjs",
     "layout": "node test/layout.mjs",
+    "trail": "node test/trail.mjs",
     "courses": "node src/course-sweep.ts --write"
   },
   "devDependencies": {

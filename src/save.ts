@@ -2,9 +2,10 @@ import {Station,config,requireOk,sites,sum,B,UNIT} from './engine.ts';
 import {candidates} from './presentation.ts';
 import {readingShuffle,notebook,refresh,pauseDebrief,items,answer,type Notebook} from './study.ts';
 import {cardModes,CARD_ID,terms,termById,courseBonus} from './cards.ts';
+import {validTrail,type Trail} from './trail.ts';
 import {type RecordBook,grantMenu,achievements} from './progression.ts';
 export const KEY='kana.fieldwork.v3';
-export type Game={atlas?:RecordBook,s:Station,n:Notebook,stamp:number,created:number,version:number,revision:number,partner?:string,
+export type Game={trail?:Trail,atlas?:RecordBook,s:Station,n:Notebook,stamp:number,created:number,version:number,revision:number,partner?:string,
   recent?:{rp:bigint,pd:bigint,duration:number},seenAt?:number};
 export function fresh(now=Date.now()):Game{
   return {s:new Station(config()),n:notebook(),stamp:now,created:now,version:3,revision:0};
@@ -30,7 +31,7 @@ function decode(raw:string){
 }
 function hydrate(x:Game):Game{
   requireOk(x?.version===3,'Unsupported save version. This build reads version 3.');
-  keys(x,['atlas','s','n','stamp','created','version','revision','partner','recent','seenAt']);
+  keys(x,['trail','atlas','s','n','stamp','created','version','revision','partner','recent','seenAt']);
   check(int(x.stamp)&&int(x.created,x.stamp)&&int(x.revision)&&x.s&&x.n);
   const {s,n}=x,c=config(),q=c.quiz,region=s.meta?.region;
   check(int(region,c.regions.length-1));
@@ -116,11 +117,15 @@ function hydrate(x:Game):Game{
     keys(n.carry,itinerary.map(r=>r.id));
     for(const r of itinerary)if(Object.hasOwn(n.carry,r.id))check(int(n.carry[r.id],r.dex.length-q.initialNames,r.id===regionId?Math.max(1,overflow):1));
   }
+  if(x.trail!==undefined)check(validTrail(x.trail,c.regions[region].dex));
   if(x.partner!==undefined)check(ids.has(x.partner)&&n.words.some(w=>w.item===x.partner&&w.rank>=2));
   if(n.pending!==undefined){
     const r=n.pending;
     check(r&&typeof r.practice==='boolean'&&typeof r.preview==='boolean'&&int(r.paid,4)&&Array.isArray(r.questions)&&
-      int(r.questions.length,q.roundSize,1)&&int(r.at,r.questions.length-1)&&new Set(r.questions.map(p=>p.id)).size===r.questions.length);
+      int(r.questions.length,q.roundSize*2,1)&&int(r.at,r.questions.length-1));
+    const asked=r.questions.filter(p=>!p.again),ask=new Set(asked.map(p=>p.id));
+    check(asked.length>0&&asked.length<=q.roundSize&&ask.size===asked.length&&
+      r.questions.every((p,i)=>p.again===undefined||p.again===true&&i>=asked.length&&ask.has(p.id)));
     if(r.partner!==undefined)check(r.practice&&!r.rewarded&&!r.preview&&r.debrief===undefined&&r.paid===0&&
       n.words.some(w=>w.item===r.partner&&w.rank>=2)&&r.questions.some(p=>p.id===r.partner));
     check(r.rewarded===undefined||r.rewarded===true&&r.practice);
@@ -134,6 +139,7 @@ function hydrate(x:Game):Game{
       check(p.before===undefined||p.result!==undefined&&int(p.before,100));
       check(p.unlocked===undefined||p.mastered&&validIds.has(p.unlocked));
       check(p.released===undefined||money(p.released)&&p.result!==undefined);
+      check(p.picked===undefined||p.result!==undefined&&Array.isArray(p.choices)&&p.choices.includes(p.picked));
       check(p.variant===undefined||typeof p.variant==='string');
       check(validIds.has(p.id)&&(card?cardModes:['kanaToName','nameToKana','kanaToRomaji']).includes(p.mode)&&Array.isArray(p.choices)&&
         (r.practice&&!r.partner||seen.has(p.id)));

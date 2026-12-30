@@ -22,6 +22,12 @@ const digits: Record<string,string> = {'0':'zero','1':'wan','2':'tsū','3':'sur�
   '6':'shikkusu','7':'sebun','8':'eito','9':'nain'};
 export const norm=(s:string)=>s.normalize('NFKC').toLowerCase().trim();
 export const ascii=(s:string)=>s.replace(/[āīūēō]/g,c=>({ā:'aa',ī:'ii',ū:'uu',ē:'ee',ō:'oo'})[c]!);
+// Split a name into the beats a reader says, each with its own romaji.
+export function beats(kana:string){
+  const parts=kana.normalize('NFKC').match(/ッ?[^ッァィゥェォャュョー][ァィゥェォャュョ]?ー?/g);
+  if(!parts||parts.join('')!==kana.normalize('NFKC'))return [{kana,romaji:reading(kana)}];
+  return parts.map(p=>({kana:p,romaji:reading(p)}));
+}
 export function reading(kana:string):string {
   const s=kana.normalize('NFKC').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
   let out='', gem=false, nasal=false;

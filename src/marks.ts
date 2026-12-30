@@ -76,6 +76,19 @@ export const installPack=async(file:File)=>{
   if(![151,251].includes(Object.keys(pack).length)||!Array.from({length:151},(_,i)=>pack['dex'+String(i+1).padStart(4,'0')]).every(Boolean))throw Error('Incomplete sprites');
   localStorage.setItem(spriteKey,JSON.stringify(pack));local=pack;
 };
+const upstream='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/';
+const mirror='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/versions/generation-v/black-white/';
+// Large Trail art. Try the moving sprite first, then the still one, then the mirror.
+export function pokeSources(id:string,shiny:boolean,moving:boolean){
+  const num=Number(id.slice(3)),still=(shiny?'shiny/':'')+num+'.png';
+  const own=!shiny&&spriteURL(id,num),pack=own&&own.startsWith('data:')?[own]:[];
+  return [...moving?[upstream+'animated/'+(shiny?'shiny/':'')+num+'.gif']:[],...pack,upstream+still,mirror+still];
+}
+export function poke(item:Item,{shiny=false,moving=true,secret=false,classes=''}={}){
+  const [first,...rest]=pokeSources(item.id,shiny,moving);
+  return '<span class="poke '+classes+(secret?' secret':'')+'"><img crossorigin="anonymous" decoding="async" alt="'+(secret?'Hidden Pokémon':item.meaning+(shiny?' · Shiny':''))+'" src="'+first+'" data-next="'+rest.join(' ')+'">'+
+    '<span hidden class="fallback" lang="ja">'+(secret?'？':item.kana[0])+'</span></span>';
+}
 const tones=['#27876a','#bc6743','#4679b5','#8464ae','#a16a10','#337688','#c05774','#50753a','#855c4c','#7855b0','#206e9a','#417a53'];
 export function mark(item:Item,kind:'art'|'front'='art',secret=false,silhouette=false){
   const num=Number(item.id.slice(3)),ref='#'+String(num).padStart(3,'0');
@@ -87,6 +100,6 @@ export function mark(item:Item,kind:'art'|'front'='art',secret=false,silhouette=
   const entry=(custom as Record<string,{art:string,front:string}>)[item.id];
   const url=entry?.[kind];
   const safe=url&&/^(?:illustrations\/|https:\/\/(?:cdn\.jsdelivr\.net|raw\.githubusercontent\.com)\/)[a-zA-Z0-9./_-]+$/.test(url);
-  const picture='<img width="96" height="96" loading="'+(secret?'eager':'lazy')+'" decoding="async" alt="'+alt+'" src="'+(safe?url:spriteURL(item.id,num))+'"><span hidden class="fallback">'+(secret||silhouette?seal:item.kana[0])+'</span>';
+  const picture='<img crossorigin="anonymous" width="96" height="96" loading="'+(secret?'eager':'lazy')+'" decoding="async" alt="'+alt+'" src="'+(safe?url:spriteURL(item.id,num))+'"><span hidden class="fallback">'+(secret||silhouette?seal:item.kana[0])+'</span>';
   return '<span class="mark '+kind+(silhouette?' silhouette':'')+'" style="color:'+tone+'">'+picture+'<small>'+ref+'</small></span>';
 }

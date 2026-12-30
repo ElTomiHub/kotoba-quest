@@ -63,7 +63,7 @@ async function check(width,height,theme){
  const measure=()=>p.evaluate(()=>[scrollY,...Array.from(document.querySelectorAll('.generator'),x=>{
    const b=x.getBoundingClientRect();return [b.y,b.height,b.width]})]);
  try{
-   await p.goto(base);
+   await p.goto(base+'#station');
    assert.ok(await p.evaluate(()=>PerformanceObserver.supportedEntryTypes.includes('layout-shift')));
    await el('buy-0').evaluate(node=>{
      node.scrollIntoView({block:'center',behavior:'instant'});node.focus({preventScroll:true});
@@ -125,7 +125,9 @@ async function check(width,height,theme){
        const r=await snapshot(),q=r.questions[j],item=cards?termById.get(q.id):vocab.find(i=>i.id===q.id);
        if(!cards&&j===0){
          await p.waitForTimeout(650);await p.waitForFunction(()=>getComputedStyle(document.querySelector('#toast')).opacity==='0');await shot('Prompt');
-         await p.locator('.speaker').click();assert.equal(await p.evaluate(()=>window.spoken.at(-1)[2]),item.kana);
+         // A reading question must not offer its own answer as audio.
+         if(q.mode==='kanaToRomaji')assert.equal(await p.locator('.question .speaker').count(),0);
+         else{await p.locator('.speaker').click();assert.equal(await p.evaluate(()=>window.spoken.at(-1)[2]),item.kana)}
        }
        const index=q.choices.indexOf(answer(item,q.mode));
        await click('answer-'+(j===1?(index+1)%4:index));await fits();
@@ -136,6 +138,10 @@ async function check(width,height,theme){
        }
        await click('continue');
      }
+     // The missed second question returns once before the round ends.
+     const again=(await snapshot()).questions[3];assert.equal(again.again,true);await fits();
+     const missed=cards?termById.get(again.id):vocab.find(i=>i.id===again.id);
+     await click('answer-'+again.choices.indexOf(answer(missed,again.mode)));await fits();await click('continue');
    }
    await click('tab-2');await click('collection-cards');
    assert.equal(await p.locator('.termEntry').count(),3);

@@ -4,7 +4,7 @@ import {termById} from './cards.ts';
 import {norm} from './kana.ts';
 export type Mode='kanaToName'|'nameToKana'|'kanaToRomaji'|'cloze';
 export type Item=Config['quiz']['courses'][number]['items'][number];
-export type Prompt={mastered?:true,before?:number,unlocked?:string,released?:bigint,variant?:string,id:string,mode:Mode,choices:string[],result?:boolean};
+export type Prompt={mastered?:true,before?:number,unlocked?:string,released?:bigint,variant?:string,picked?:string,again?:true,id:string,mode:Mode,choices:string[],result?:boolean};
 export type Round={partner?:string,rewarded?:boolean,debrief?:number,questions:Prompt[],at:number,paid:number,practice:boolean,preview:boolean};
 export type Notebook={carry?:Record<string,number>,day:number,earned:number,introduced:number,words:Word[],pending?:Round};
 export const notebook=():Notebook=>({day:-1,earned:0,introduced:0,words:[]});
@@ -140,10 +140,11 @@ export function submit(c:Config,n:Notebook,sec:number,input:string,assisted=fals
   refresh(n,sec);
   const course=c.quiz.courses.find(x=>x.id===c.quiz.activeCourse)!;
   const item=course.items.find(i=>i.id===p.id)!;
+  if(!assisted&&p.choices.includes(input))p.picked=input;
   const valid=[answer(item,p.mode),...p.mode==='kanaToRomaji'?item.aliases:[]].map(norm);
   const value=norm(input).replaceAll('’',"'");
   const clean=!assisted&&(valid.includes(value)||(p.mode==='kanaToRomaji'&&item.kana==='ニドラン♂'&&value==='nidoranosu'));
-  if(r.practice&&!r.rewarded&&!r.partner){p.result=clean;return 0}
+  if(p.again||r.practice&&!r.rewarded&&!r.partner){p.result=clean;return 0}
   if(r.debrief!==undefined)requireOk(station?.receipt?.id===r.debrief,'Debrief is no longer active');
   const w=n.words.find(x=>x.course===course.id&&x.item===item.id);
   requireOk(w||r.practice&&!r.partner,'Unseen scheduled question');
@@ -173,6 +174,13 @@ export function submit(c:Config,n:Notebook,sec:number,input:string,assisted=fals
   const q=c.quiz,full=r.at===q.roundSize-1&&!r.questions.some(x=>x.released!==undefined);
   const paid=(clean?q.kpPerFirstTry:0)+(full?q.kpFullRound:0);
   n.earned+=paid;r.paid+=paid;return paid;
+}
+// Ask a missed word once more before the round ends. The second look is a
+// lesson. It never pays, scores or moves a review.
+export function askAgain(n:Notebook,rand=Math.random){
+  const r=n.pending,p=r?.questions[r.at];
+  if(!r||!p||p.result!==false||p.again)return;
+  r.questions.push({id:p.id,mode:p.mode,choices:shuffle([...p.choices],rand),again:true,...(p.variant?{variant:p.variant}:{})});
 }
 export function advance(n:Notebook){
   const r=n.pending;requireOk(r,'No round');

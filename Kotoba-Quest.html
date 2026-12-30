@@ -70,7 +70,7 @@ aside,.content{min-width:0}
 .partner{margin-top:10px}.partner b,.partner small{display:block}.partner small{color:var(--muted)}
 .guide{gap:10px;margin-top:10px;border-radius:16px;background:var(--soft);padding:11px 13px}
 .guide .ico{color:var(--active);align-self:flex-start}.guide b,.guide p{font-size:.8rem}
-.guide p{margin:0}.guide b{color:var(--active)}.scene .eyebrow{font-weight:800}.content{margin-top:14px}
+.guide p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.guide .grow{min-width:0}.guide progress{margin-top:8px}.guide b{color:var(--active)}.scene .eyebrow{font-weight:800}.content{margin-top:14px}
 .section{gap:8px;margin:0 0 11px}
 .seg,.subnav{display:flex;gap:1px;border-radius:14px;background:color-mix(in srgb,var(--line) 62%,transparent);padding:3px}
 .seg button,.subnav button{background:transparent;color:var(--muted);padding:7px 9px;min-height:44px;border-radius:11px;font-size:.83rem}
@@ -433,6 +433,146 @@ ruby{ruby-align:center}rt{font-size:.53em;font-weight:550;color:var(--active)}
  .studying .tools button[data-act=ledger]{display:none}
  .studying #quizTitle>div{font-size:.71rem}
 }
+
+/* The Trail. One card fills the screen, and a swipe brings the next. */
+body.trailing{overflow:hidden;background:var(--paper)}
+.trailing header,.trailing aside,.trailing #homecoming{display:none}
+.trailing .shell{height:100dvh}
+.trailing main{display:block;height:100%;max-width:560px;padding:calc(10px + env(safe-area-inset-top)) 12px var(--bottom)}
+.trailing .content{height:100%;margin:0}
+.trailing nav{left:50%}
+nav button{min-width:0;padding-inline:2px}
+.trail{--card2:color-mix(in srgb,var(--tint) 26%,var(--card));height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) 46px;gap:8px;touch-action:pan-x;user-select:none;-webkit-user-select:none}
+.trail.done{grid-template-rows:minmax(0,1fr);touch-action:auto}
+.trailTop{padding:0 4px}
+.dots{display:flex;gap:4px}.dots i{flex:1;height:5px;border-radius:4px;background:var(--line)}.dots .past{background:var(--green)}.dots .here{background:var(--sun)}
+.trailStats{display:flex;justify-content:space-between;align-items:center;min-height:30px;gap:8px;font-size:.8rem;color:var(--muted);font-weight:600}
+.trailStats>span{display:flex;align-items:center;gap:8px}.trailStats [lang=ja]{font-size:.85rem}
+.combo b{font-size:1.05rem;color:var(--ink)}.combo.hot,.combo.hot b{color:var(--new)}
+@media(prefers-color-scheme:dark){.combo.hot,.combo.hot b{color:#ff9d7d}}
+.returnChest{color:var(--goldInk)}.bag{display:flex;gap:1px}.bag .prop{width:21px;height:21px}
+.stage{min-height:0;transform:translateY(var(--drag,0));transition:transform .16s ease-out}
+.trail[style*="--drag"] .stage{transition:none}
+.trail.leave .stage{transform:translateY(-112%);opacity:.3;transition:transform .17s ease-in,opacity .17s}
+.trail.enter .stage{animation:arrive .28s cubic-bezier(.2,.9,.3,1.12)}
+.trail.nudge .stage{animation:nudge .3s}
+@keyframes arrive{from{transform:translateY(62%);opacity:.2}}
+@keyframes nudge{35%{transform:translateY(-14px)}70%{transform:translateY(4px)}}
+.tcard{position:relative;height:100%;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.meadow{position:relative;flex:1 1 0;min-height:96px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 46%,#fff9 0,transparent 58%),linear-gradient(var(--card2),color-mix(in srgb,var(--tint) 58%,var(--card)));isolation:isolate}
+@media(prefers-color-scheme:dark){.meadow{background:radial-gradient(circle at 50% 46%,color-mix(in srgb,var(--tint) 40%,transparent) 0,transparent 60%),linear-gradient(#14263a,color-mix(in srgb,var(--tint) 34%,#12221f))}}
+.grass{position:absolute;inset:auto 0 -1px;width:100%;height:clamp(30px,17%,62px);fill:#3f9a6d;z-index:3;pointer-events:none}
+@media(prefers-color-scheme:dark){.grass{fill:#1f5b45}}
+.badges{position:absolute;inset:12px 12px auto;display:flex;gap:6px;z-index:4;pointer-events:none}
+.pill{display:inline-flex;align-items:center;border-radius:20px;padding:4px 10px;font-size:.76rem;font-weight:700;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.pill.r1{color:var(--blueInk)}.pill.r2{color:var(--offerInk);border-color:currentColor}.pill.r3,.pill.shine{background:#ffdf7c;color:#4b3300;border-color:#c18d13}.pill.new{background:var(--new);color:#fff;border-color:transparent;background:#c9431c}
+.pill.rp{color:var(--active)}.pill.kp,.pill.chestPill{color:var(--goldInk)}
+.poke{position:relative;display:inline-grid;place-items:center;z-index:2}
+.poke img{image-rendering:pixelated;width:calc(var(--w,80)*var(--zoom,2.6)*1px);max-width:78vw;max-height:100%;object-fit:contain;opacity:0;transition:opacity .12s}
+.poke.on img{opacity:1}.poke img[hidden]{display:none}
+.poke .fallback{font-size:64px;width:120px;aspect-ratio:1;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center}
+.meadow>.poke{max-height:92%;height:92%}
+.meadow>.poke img{max-height:100%}
+.poke.secret img{filter:brightness(0);opacity:0}.poke.secret.on img{opacity:.72}
+.poke.faded img{filter:grayscale(.7)}.poke.faded.on img{opacity:.6}
+@media(prefers-color-scheme:dark){.poke.secret.on img{filter:brightness(0) drop-shadow(0 0 5px #bfe9ff);opacity:.95}}
+.wild .meadow>.poke{animation:peek .55s ease-out}
+@keyframes peek{from{transform:translateY(45%)}60%{transform:translateY(-6%)}}
+.wild .grass{animation:sway .5s ease-in-out 2;transform-origin:50% 100%}
+@keyframes sway{25%{transform:skewX(4deg)}75%{transform:skewX(-4deg)}}
+.rustle{z-index:4;align-self:end;margin-bottom:clamp(26px,18%,74px)}
+.rustle i{display:block;font:800 clamp(38px,8dvh,62px)/1 system-ui;color:#fff;background:var(--new);border-radius:20px;padding:4px 16px;animation:hop .7s ease-out both}
+@keyframes hop{from{transform:translateY(40px) scale(.5);opacity:0}55%{transform:translateY(-14px)}75%{transform:none}87%{transform:translateY(-5px)}}
+.isShiny .meadow:after{content:"✦  ✧   ✦";position:absolute;z-index:4;top:20%;left:0;right:0;text-align:center;font-size:30px;letter-spacing:.7em;color:#ffcf3d;text-shadow:0 0 2px #7a5200;animation:twinkle 1.1s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.35;transform:scale(.94)}to{opacity:1;transform:scale(1.05)}}
+.ask{padding:12px 14px 4px;text-align:center}.cue{font-weight:680;color:var(--active)}.again .cue{color:var(--wrong)}
+@media(prefers-color-scheme:dark){.again .cue{color:#ff9f9b}}
+.who{display:flex;align-items:center;justify-content:center;gap:10px}
+.name,.name[lang=ja]{font-size:clamp(30px,10vw,46px);line-height:1.25;letter-spacing:0;overflow-wrap:anywhere}
+.name.english{font-family:Georgia,serif;letter-spacing:-.02em}
+.name.aided rt{font:650 .36em/1.2 system-ui;letter-spacing:.02em}.name.aided ruby{margin:0 .05em}
+.slip{margin:6px 0 0;font-size:.86rem;color:var(--ink)}.slip b[lang=ja]{font-size:1.1rem}
+.compare mark,.slip mark{font-size:inherit;background:color-mix(in srgb,var(--sun) 48%,transparent);color:inherit;border-radius:4px;padding:0 1px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;width:100%}
+.compare>div{border:1px solid var(--line);border-radius:14px;padding:9px 6px;display:grid;gap:2px;text-align:center;background:var(--card);min-width:0}
+.compare>div:first-child{border-color:var(--wrong)}.compare>div:last-child{border-color:var(--right)}
+.compare small{color:var(--muted)}.compare b[lang=ja]{font-size:clamp(17px,5.2vw,24px)}.compare span{font-size:.78rem;overflow-wrap:anywhere}
+.trail .choices{grid-template-rows:repeat(2,minmax(52px,8.4dvh));padding:8px 12px 14px;flex:none}
+.trail .option [lang=ja]{font-size:clamp(17px,5.4vw,24px);display:inline}
+.trail .option:disabled{text-decoration:line-through;opacity:.55;box-shadow:none}
+.bigSpeaker{width:88px;height:88px;background:var(--green);color:var(--tone)}.bigSpeaker svg{width:38px;height:38px}
+.reveal{padding:12px 16px 16px;text-align:center;display:grid;gap:6px;justify-items:center;flex:none}
+.praise{font:700 1.3rem Georgia,serif;color:var(--active)}
+.rewards{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.rewards .pill{font-size:.84rem}
+.learned{color:var(--active);font-weight:650}
+.trailFoot{display:grid;place-items:center}.walk{width:100%;color:var(--ink);font-size:.95rem;gap:9px}.walk.quiet{color:var(--muted);font-size:.83rem;font-weight:550}
+.chev{width:11px;height:11px;border:solid currentColor;border-width:3px 0 0 3px;transform:rotate(45deg);margin-top:5px;animation:lift 1s ease-in-out infinite alternate}
+@keyframes lift{from{margin-top:9px}to{margin-top:1px}}
+/* Throw, three shakes, then the reveal. feel.ts uses the same times. */
+.ball{position:absolute;top:calc(56% - 37px);width:74px;height:74px;z-index:5;opacity:0}
+.play .ball{animation:throwIt 1.12s linear both}
+@keyframes throwIt{0%{opacity:1;transform:translateY(260px) rotate(-420deg) scale(.7)}18%{transform:translateY(-52px) rotate(-90deg) scale(1.05)}28%{transform:translateY(16px) rotate(0)}36%{transform:rotate(-20deg)}46%{transform:rotate(18deg)}54%{transform:rotate(0)}62%{transform:rotate(-16deg)}72%{transform:rotate(12deg)}80%{transform:rotate(0) scale(1)}94%{opacity:1;transform:scale(1.16)}100%{opacity:0;transform:scale(1.9)}}
+.play .meadow>.poke{animation:popOut .5s 1.05s cubic-bezier(.2,.9,.3,1.35) both}
+@keyframes popOut{from{transform:scale(.1);opacity:0;filter:brightness(4)}to{transform:none;opacity:1;filter:none}}
+.play .reveal,.caught.play .badges{animation:riseIn .3s 1.12s ease-out both}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}}
+.burst{position:absolute;width:40px;height:40px;border-radius:50%;z-index:1;opacity:0;border:8px solid #fff}
+.play .burst{animation:ring .55s 1.05s ease-out both}@keyframes ring{from{opacity:1;transform:scale(.5)}to{opacity:0;transform:scale(9)}}
+.rays{position:absolute;width:150vmax;height:150vmax;border-radius:50%;z-index:-1;opacity:0;background:repeating-conic-gradient(#fff8 0 9deg,transparent 9deg 22deg)}
+.caught[data-tier="2"] .rays,.caught[data-tier="3"] .rays,.caught.isShiny .rays{opacity:.55;animation:spin 26s linear infinite}
+@media(prefers-color-scheme:dark){.rays{filter:opacity(.25)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+.prop{width:min(46%,30dvh,190px);z-index:2}.chestTap{z-index:4;background:none!important;width:100%;height:100%;border-radius:0}
+.chestTap .prop{width:min(210px,30dvh)}.chestTap span{display:grid;place-items:center;width:100%}
+.chestTap .sr{width:1px}.shake1,.shake2{animation:shake .32s}.shake2{animation-duration:.45s}
+@keyframes shake{20%{transform:rotate(-8deg) scale(1.05)}50%{transform:rotate(8deg) scale(1.08)}80%{transform:rotate(-4deg)}}
+.opened.play .prop{animation:popOut .4s cubic-bezier(.2,.9,.3,1.35)}
+.deck{padding:0 16px 16px}.deck .wide{margin:0}
+.fork{justify-content:center;background:linear-gradient(var(--card2),var(--card))}
+.paths{display:grid;gap:12px;padding:12px 16px}
+.path,.path:disabled{flex-direction:column;gap:3px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:20px;padding:18px 12px;box-shadow:var(--shadow)}
+.path [lang=ja]{font-size:32px}.path small{color:var(--muted);font-weight:500}.path.chosen{border-color:var(--active);background:var(--soft)}
+.path:disabled:not(.chosen){opacity:.45}
+.story .meadow{min-height:80px}.roots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.roots>div{border-radius:14px;padding:6px 12px;background:var(--soft);display:grid}.roots b{font-size:22px}.roots [lang=ja]{line-height:1.3}.roots small [lang=ja]{font-size:inherit}
+.story .note{border:0;background:none;box-shadow:none;padding:0;margin:0;color:var(--ink);line-height:1.45;max-height:24dvh;overflow:auto}
+.story .credit{min-height:44px;font-size:.74rem;color:var(--muted);display:inline-flex;align-items:center}
+.camp{padding:18px 16px 14px;overflow:auto;gap:12px;background:linear-gradient(color-mix(in srgb,var(--sun) 22%,var(--card)),var(--card) 44%)}
+.campTop{text-align:center}.campTop h1{margin-top:3px}
+.haul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.haul>div{border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;justify-items:center;align-content:end;padding:5px 1px;min-height:74px;overflow:hidden}
+.haul .first{border-color:var(--new)}.haul .shiny{border:2px solid var(--sun);background:color-mix(in srgb,var(--sun) 24%,var(--card))}
+.haul .poke{--zoom:.68}.haul small{font-size:.6rem;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.haul .fallback,.mini .fallback{width:50px;font-size:26px}
+.campStats{display:flex;justify-content:space-around;text-align:center}.campStats b{display:block;font-size:1.25rem}.campStats small,.remember small{color:var(--muted)}
+.remember p{color:var(--ink)}.remember b{font-size:1.15rem}
+.dexLine{display:grid;grid-template-columns:1fr auto;gap:5px;font-size:.88rem}.dexLine progress{grid-column:1/-1}
+.todayLine{text-align:center;font-size:.8rem}.camp .soft.wide{margin:0}
+.campDock{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin-top:auto;position:sticky;bottom:-14px;padding:8px 0 14px;background:var(--card)}
+.campDock button{min-height:54px;font-size:.95rem}
+#walkers{position:absolute;inset:auto 10px 2px;display:flex;justify-content:flex-end;gap:2px;align-items:flex-end;pointer-events:none}
+.walker{--zoom:.72;animation:wander 5s ease-in-out infinite alternate}.walker .fallback{display:none}
+.walker.w1{animation-duration:7s;animation-direction:alternate-reverse}.walker.w2{animation-duration:6s}.walker.w3{animation-duration:8s}
+@keyframes wander{from{transform:translateX(-5px)}to{transform:translateX(7px)}}
+.poke.mini{--zoom:.95;height:96px}.poke.mini img{max-width:100%}
+.tile.got{border-color:var(--active)}.tile.shiny{border:2px solid var(--sun)}
+.owned{display:flex;align-items:center;justify-content:center;gap:16px;min-height:120px}.owned .poke{--zoom:1.5}
+.feedbackScreen .compare{margin:0}
+@media(max-height:690px){
+ .trail{gap:4px;grid-template-rows:auto minmax(0,1fr) 44px}.ask{padding-top:8px}.reveal{gap:3px;padding:8px 12px 10px}.name,.name[lang=ja]{font-size:clamp(26px,8.6vw,38px)}
+ .trail .choices{padding-bottom:9px;gap:7px}.haul>div{min-height:62px}.path{padding:11px}
+ .meadow{min-height:70px}
+}
+@media(min-width:800px){.trailing main{max-width:520px;padding-top:22px}.trailing .shell{min-height:0}}
+@media(prefers-reduced-motion:reduce){.ball,.burst{display:none}}
+.trail button:disabled{pointer-events:none}
+.meadow>.poke{--zoom:3;align-items:end;align-self:end;margin-bottom:clamp(14px,11%,46px);max-height:80%;height:80%}
+.opened.play .reveal{animation-delay:.12s}
+.ask{display:grid;gap:4px}.name.aided{line-height:1.5}
+@media(max-height:690px){.meadow>.poke{--zoom:2.2}}
+.trail :is(img,svg){pointer-events:none;-webkit-touch-callout:none}
+.haul>div{grid-template-columns:minmax(0,1fr)}.haul .poke,.haul .poke img{max-width:100%}
+.walker img{max-width:90px}
 </style>
 </head><body><div id="app"></div><div id="effects" aria-hidden="true"></div><div role="status" id="toast"></div>
 <noscript>Enable JavaScript to open your station.</noscript>
@@ -849,6 +989,12 @@ const digits                        = {'0':'zero','1':'wan','2':'tsū','3':'sur�
   '6':'shikkusu','7':'sebun','8':'eito','9':'nain'};
 const norm=(s       )=>s.normalize('NFKC').toLowerCase().trim();
 const ascii=(s       )=>s.replace(/[āīūēō]/g,c=>({ā:'aa',ī:'ii',ū:'uu',ē:'ee',ō:'oo'})[c] );
+// Split a name into the beats a reader says, each with its own romaji.
+function beats(kana       ){
+  const parts=kana.normalize('NFKC').match(/ッ?[^ッァィゥェォャュョー][ァィゥェォャュョ]?ー?/g);
+  if(!parts||parts.join('')!==kana.normalize('NFKC'))return [{kana,romaji:reading(kana)}];
+  return parts.map(p=>({kana:p,romaji:reading(p)}));
+}
 function reading(kana       )        {
   const s=kana.normalize('NFKC').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
   let out='', gem=false, nasal=false;
@@ -875,7 +1021,7 @@ function reading(kana       )        {
   return out;
 }
 
-return {norm,ascii,reading}})();
+return {norm,ascii,beats,reading}})();
 const M_progression=(()=>{const {B,requireOk,Station,           }=M_engine;
                   
                                                                               
@@ -997,7 +1143,7 @@ const {termById}=M_cards;
 const {norm}=M_kana;
                                                                   
                                                                     
-                                                                                                                                                          
+                                                                                                                                                                                     
                                                                                                                                                 
                                                                                                                            
 const notebook=()         =>({day:-1,earned:0,introduced:0,words:[]});
@@ -1133,10 +1279,11 @@ function submit(c       ,n         ,sec       ,input       ,assisted=false,stati
   refresh(n,sec);
   const course=c.quiz.courses.find(x=>x.id===c.quiz.activeCourse) ;
   const item=course.items.find(i=>i.id===p.id) ;
+  if(!assisted&&p.choices.includes(input))p.picked=input;
   const valid=[answer(item,p.mode),...p.mode==='kanaToRomaji'?item.aliases:[]].map(norm);
   const value=norm(input).replaceAll('’',"'");
   const clean=!assisted&&(valid.includes(value)||(p.mode==='kanaToRomaji'&&item.kana==='ニドラン♂'&&value==='nidoranosu'));
-  if(r.practice&&!r.rewarded&&!r.partner){p.result=clean;return 0}
+  if(p.again||r.practice&&!r.rewarded&&!r.partner){p.result=clean;return 0}
   if(r.debrief!==undefined)requireOk(station?.receipt?.id===r.debrief,'Debrief is no longer active');
   const w=n.words.find(x=>x.course===course.id&&x.item===item.id);
   requireOk(w||r.practice&&!r.partner,'Unseen scheduled question');
@@ -1167,6 +1314,13 @@ function submit(c       ,n         ,sec       ,input       ,assisted=false,stati
   const paid=(clean?q.kpPerFirstTry:0)+(full?q.kpFullRound:0);
   n.earned+=paid;r.paid+=paid;return paid;
 }
+// Ask a missed word once more before the round ends. The second look is a
+// lesson. It never pays, scores or moves a review.
+function askAgain(n         ,rand=Math.random){
+  const r=n.pending,p=r?.questions[r.at];
+  if(!r||!p||p.result!==false||p.again)return;
+  r.questions.push({id:p.id,mode:p.mode,choices:shuffle([...p.choices],rand),again:true,...(p.variant?{variant:p.variant}:{})});
+}
 function advance(n         ){
   const r=n.pending;requireOk(r,'No round');
   if(r.preview){r.preview=false;return}
@@ -1174,7 +1328,7 @@ function advance(n         ){
   if(++r.at===r.questions.length)delete n.pending;
 }
 
-return {notebook,pauseDebrief,weakSample,refresh,items,proposals,visit,answer,readingShuffle,begin,submit,advance}})();
+return {notebook,pauseDebrief,weakSample,refresh,items,proposals,visit,answer,readingShuffle,begin,submit,askAgain,advance}})();
 const M_presentation=(()=>{const {begin,items,answer,readingShuffle,                                                        }=M_study;
 const {CARD_ID,cardModes}=M_cards;
 const {           }=M_engine;
@@ -1265,6 +1419,344 @@ function drill(parts       ,reverse        ,previous='',rand    =Math.random){
 }
 
 return {variants,similarity,candidates,openRound,layout,bank,drill}})();
+const M_trail=(()=>{const wild={"dex0001":[2,"green"],"dex0002":[2,"green"],"dex0003":[2,"green"],"dex0004":[2,"red"],"dex0005":[2,"red"],"dex0006":[2,"red"],"dex0007":[2,"blue"],"dex0008":[2,"blue"],"dex0009":[2,"blue"],"dex0010":[0,"green"],"dex0011":[0,"green"],"dex0012":[2,"white"],"dex0013":[0,"brown"],"dex0014":[0,"yellow"],"dex0015":[2,"yellow"],"dex0016":[0,"brown"],"dex0017":[0,"brown"],"dex0018":[2,"brown"],"dex0019":[0,"purple"],"dex0020":[0,"brown"],"dex0021":[0,"brown"],"dex0022":[1,"brown"],"dex0023":[0,"purple"],"dex0024":[1,"purple"],"dex0025":[0,"yellow"],"dex0026":[1,"yellow"],"dex0027":[0,"yellow"],"dex0028":[1,"yellow"],"dex0029":[0,"blue"],"dex0030":[0,"blue"],"dex0031":[2,"blue"],"dex0032":[0,"purple"],"dex0033":[0,"purple"],"dex0034":[2,"purple"],"dex0035":[0,"pink"],"dex0036":[2,"pink"],"dex0037":[0,"brown"],"dex0038":[1,"yellow"],"dex0039":[0,"pink"],"dex0040":[1,"pink"],"dex0041":[0,"purple"],"dex0042":[1,"purple"],"dex0043":[0,"blue"],"dex0044":[0,"blue"],"dex0045":[2,"red"],"dex0046":[0,"red"],"dex0047":[1,"red"],"dex0048":[0,"purple"],"dex0049":[1,"purple"],"dex0050":[0,"brown"],"dex0051":[1,"brown"],"dex0052":[0,"yellow"],"dex0053":[1,"yellow"],"dex0054":[0,"yellow"],"dex0055":[1,"blue"],"dex0056":[0,"brown"],"dex0057":[1,"brown"],"dex0058":[0,"brown"],"dex0059":[1,"brown"],"dex0060":[0,"blue"],"dex0061":[0,"blue"],"dex0062":[2,"blue"],"dex0063":[0,"brown"],"dex0064":[1,"brown"],"dex0065":[1,"brown"],"dex0066":[0,"gray"],"dex0067":[1,"gray"],"dex0068":[2,"gray"],"dex0069":[0,"green"],"dex0070":[0,"green"],"dex0071":[2,"green"],"dex0072":[0,"blue"],"dex0073":[1,"blue"],"dex0074":[0,"brown"],"dex0075":[0,"brown"],"dex0076":[2,"brown"],"dex0077":[0,"yellow"],"dex0078":[1,"yellow"],"dex0079":[0,"pink"],"dex0080":[1,"pink"],"dex0081":[0,"gray"],"dex0082":[1,"gray"],"dex0083":[2,"brown"],"dex0084":[0,"brown"],"dex0085":[2,"brown"],"dex0086":[0,"white"],"dex0087":[1,"white"],"dex0088":[0,"purple"],"dex0089":[1,"purple"],"dex0090":[0,"purple"],"dex0091":[1,"purple"],"dex0092":[0,"purple"],"dex0093":[1,"purple"],"dex0094":[2,"purple"],"dex0095":[2,"gray"],"dex0096":[0,"yellow"],"dex0097":[1,"yellow"],"dex0098":[0,"red"],"dex0099":[1,"red"],"dex0100":[0,"red"],"dex0101":[1,"red"],"dex0102":[1,"pink"],"dex0103":[2,"yellow"],"dex0104":[0,"brown"],"dex0105":[1,"brown"],"dex0106":[2,"brown"],"dex0107":[2,"brown"],"dex0108":[2,"pink"],"dex0109":[0,"purple"],"dex0110":[1,"purple"],"dex0111":[0,"gray"],"dex0112":[1,"gray"],"dex0113":[2,"pink"],"dex0114":[2,"blue"],"dex0115":[2,"brown"],"dex0116":[0,"blue"],"dex0117":[1,"blue"],"dex0118":[0,"red"],"dex0119":[1,"red"],"dex0120":[0,"brown"],"dex0121":[1,"purple"],"dex0122":[2,"pink"],"dex0123":[2,"green"],"dex0124":[2,"red"],"dex0125":[2,"yellow"],"dex0126":[2,"red"],"dex0127":[2,"brown"],"dex0128":[2,"brown"],"dex0129":[0,"red"],"dex0130":[2,"blue"],"dex0131":[2,"blue"],"dex0132":[2,"purple"],"dex0133":[2,"brown"],"dex0134":[2,"blue"],"dex0135":[2,"yellow"],"dex0136":[2,"red"],"dex0137":[2,"pink"],"dex0138":[2,"blue"],"dex0139":[2,"blue"],"dex0140":[2,"brown"],"dex0141":[2,"brown"],"dex0142":[2,"purple"],"dex0143":[2,"black"],"dex0144":[3,"blue"],"dex0145":[3,"yellow"],"dex0146":[3,"yellow"],"dex0147":[2,"blue"],"dex0148":[2,"blue"],"dex0149":[2,"brown"],"dex0150":[3,"purple"],"dex0151":[3,"pink"],"dex0152":[2,"green"],"dex0153":[2,"green"],"dex0154":[2,"green"],"dex0155":[2,"yellow"],"dex0156":[2,"yellow"],"dex0157":[2,"yellow"],"dex0158":[2,"blue"],"dex0159":[2,"blue"],"dex0160":[2,"blue"],"dex0161":[0,"brown"],"dex0162":[1,"brown"],"dex0163":[0,"brown"],"dex0164":[1,"brown"],"dex0165":[0,"red"],"dex0166":[1,"red"],"dex0167":[0,"green"],"dex0168":[1,"red"],"dex0169":[1,"purple"],"dex0170":[0,"blue"],"dex0171":[1,"blue"],"dex0172":[0,"yellow"],"dex0173":[0,"pink"],"dex0174":[0,"pink"],"dex0175":[0,"white"],"dex0176":[1,"white"],"dex0177":[0,"green"],"dex0178":[1,"green"],"dex0179":[0,"white"],"dex0180":[0,"pink"],"dex0181":[2,"yellow"],"dex0182":[2,"green"],"dex0183":[0,"blue"],"dex0184":[1,"blue"],"dex0185":[1,"brown"],"dex0186":[2,"green"],"dex0187":[0,"pink"],"dex0188":[0,"green"],"dex0189":[2,"blue"],"dex0190":[2,"purple"],"dex0191":[0,"yellow"],"dex0192":[0,"yellow"],"dex0193":[1,"red"],"dex0194":[0,"blue"],"dex0195":[1,"blue"],"dex0196":[2,"purple"],"dex0197":[2,"black"],"dex0198":[2,"black"],"dex0199":[1,"pink"],"dex0200":[2,"gray"],"dex0201":[0,"black"],"dex0202":[2,"blue"],"dex0203":[1,"yellow"],"dex0204":[0,"gray"],"dex0205":[1,"purple"],"dex0206":[0,"yellow"],"dex0207":[1,"purple"],"dex0208":[2,"gray"],"dex0209":[0,"pink"],"dex0210":[1,"purple"],"dex0211":[2,"gray"],"dex0212":[2,"red"],"dex0213":[0,"yellow"],"dex0214":[2,"blue"],"dex0215":[1,"black"],"dex0216":[0,"brown"],"dex0217":[1,"brown"],"dex0218":[0,"red"],"dex0219":[1,"red"],"dex0220":[0,"brown"],"dex0221":[1,"brown"],"dex0222":[1,"pink"],"dex0223":[0,"gray"],"dex0224":[1,"red"],"dex0225":[2,"red"],"dex0226":[2,"purple"],"dex0227":[2,"gray"],"dex0228":[0,"black"],"dex0229":[2,"black"],"dex0230":[2,"blue"],"dex0231":[0,"blue"],"dex0232":[1,"gray"],"dex0233":[2,"red"],"dex0234":[2,"brown"],"dex0235":[2,"white"],"dex0236":[1,"purple"],"dex0237":[2,"brown"],"dex0238":[2,"pink"],"dex0239":[2,"yellow"],"dex0240":[2,"red"],"dex0241":[2,"pink"],"dex0242":[2,"pink"],"dex0243":[3,"yellow"],"dex0244":[3,"brown"],"dex0245":[3,"blue"],"dex0246":[2,"green"],"dex0247":[2,"gray"],"dex0248":[2,"green"],"dex0249":[3,"white"],"dex0250":[3,"red"],"dex0251":[3,"green"]};
+const {B,UNIT,released,requireOk,tokyoDay,                        }=M_engine;
+const {answer,items,proposals,                                 }=M_study;
+const {preview,score,masteryPercent}=M_progression;
+const {similarity}=M_presentation;
+
+// The Trail is an endless walk in short runs. Each card is saved before it is
+// shown, so closing the app never loses or rerolls an encounter.
+const RUN=12;
+const SHINY_ODDS=60;
+const SHINY_SURE=120;
+const MAX_BERRIES=3;
+const rarities=['Common','Uncommon','Rare','Legendary']         ;
+const weights=[64,27,8,1];
+const table=wild                                             ;
+const rarityOf=(id       )=>table[id][0];
+const colorOf=(id       )=>table[id][1];
+                                               
+                                                                                                                                         
+                                                                                                                                                      
+                                         
+                                                                                                                           
+                                               
+                                                         
+                                                                                                                                          
+                                         
+                                                                
+                                                                                                                                                    
+const trail=()      =>({caught:{},shiny:[],pity:0,berries:0,runs:0,best:0,log:[],last:[]});
+                    
+const shuffle=   (xs    ,rand    )=>{for(let i=xs.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[xs[i],xs[j]]=[xs[j],xs[i]]}return xs};
+function weighted   (xs    ,weight              ,rand    ){
+  let draw=rand()*xs.reduce((a,x)=>a+weight(x),0);
+  for(const x of xs)if((draw-=weight(x))<0)return x;
+  return xs[xs.length-1];
+}
+// Four answers that differ on screen. The nearest names make the best decoys.
+function options(item     ,all       ,mode     ,rand    ){
+  const used=new Set([answer(item,mode)]),near       =[];
+  const ranked=all.filter(x=>x.id!==item.id).map(x=>({x,s:similarity(item,x)+rand()*.02})).sort((a,b)=>b.s-a.s);
+  for(const {x} of ranked){
+    if(used.has(answer(x,mode)))continue;
+    used.add(answer(x,mode));near.push(x);if(near.length===6)break;
+  }
+  return shuffle([item,...shuffle(near,rand).slice(0,3)],rand).map(x=>x.id);
+}
+// Words in a paused Study round stay with that round.
+const reserved=(n         )=>new Set(n.pending?.questions.map(q=>q.id)??[]);
+function encounter(c       ,n         ,t      ,run    ,sec       ,region       ,rand    =Math.random,listening=false)     {
+  const all=items(c,region),held=reserved(n),recent=run.seen.slice(-2);
+  const word=(id       )=>n.words.find(w=>w.item===id);
+  const due=all.filter(i=>!held.has(i.id)&&!recent.includes(i.id)&&(word(i.id)?.due??Infinity)<=sec)
+    .sort((a,b)=>word(a.id) .due-word(b.id) .due);
+  const fresh=proposals(c,n,region).filter(id=>!run.seen.includes(id)&&!held.has(id));
+  let pick               ;
+  const hunting=!!run.path&&run.path!=='treasure';
+  if(due.length&&rand()<(hunting?.45:.75))pick=due[0];
+  else if(fresh.length&&rand()<(hunting?.2:.5))pick=all.find(i=>i.id===fresh[0]);
+  if(!pick){
+    let pool=all.filter(i=>!run.seen.includes(i.id));
+    if(run.path==='new'){const unseen=pool.filter(i=>!t.caught[i.id]);if(unseen.length)pool=unseen}
+    const luck=(1+Math.min(run.combo,10)*.15)*(run.path==='rare'?3:1)*(run.step===RUN-1?2.5:1);
+    // Pick a tier first. Otherwise a region with many rare names has no commons.
+    const tiers=[0,1,2,3].filter(r=>pool.some(i=>rarityOf(i.id)===r));
+    const tier=weighted(tiers,r=>weights[r]*(r>=2?luck:1),rand);
+    pick=weighted(pool.filter(i=>rarityOf(i.id)===tier),()=>1,rand);
+  }
+  const w=word(pick.id),meet=!w&&!t.caught[pick.id];
+  const modes       =['kanaToName','nameToKana','kanaToRomaji'];
+  const mode=meet?'kanaToName':weighted(modes,m=>w?.wins.includes(modes.indexOf(m))?1:w&&w.due<=sec?9:1,rand);
+  const shiny=++t.pity>=SHINY_SURE||rand()<1/SHINY_ODDS;
+  if(shiny)t.pity=0;
+  run.seen.push(pick.id);
+  if(run.pathLeft&&!--run.pathLeft)delete run.path;
+  return {kind:'wild',id:pick.id,shiny,first:!t.caught[pick.id],meet,mode,choices:options(pick,all,mode,rand),misses:[],
+    ...(listening&&!meet&&mode==='kanaToName'&&rand()<.5?{listen:true         }:{})};
+}
+const specials=[3,6,9]; // Zero-based steps. The other nine cards are Pokémon.
+function next(c       ,n         ,t      ,run    ,sec       ,region       ,rand    ,listening        )     {
+  const slot=specials.indexOf(run.step);
+  if(run.path==='treasure'){delete run.path;run.pathLeft=0;return {kind:'chest',tier:weighted([1,2],x=>x===1?3:1,rand),taps:0}}
+  if(slot===1)return {kind:'fork',paths:shuffle(['rare','new','treasure']          ,rand).slice(0,2)               };
+  if(slot>=0){
+    const all=items(c,region),known=run.haul.filter(h=>all.find(i=>i.id===h.id)?.origin.note&&!t.last.includes(h.id));
+    const bag         =['chest',...t.berries<MAX_BERRIES?['berry','berry']:[],...known.length?['story','story']:[]];
+    const kind=bag[Math.floor(rand()*bag.length)];
+    if(kind==='berry')return {kind};
+    if(kind==='story'){
+      const id=known[known.length-1].id;t.last=[...t.last,id].slice(-20);
+      return {kind,id};
+    }
+    return {kind:'chest',tier:weighted([0,1,2],x=>[70,25,5][x],rand),taps:0};
+  }
+  return encounter(c,n,t,run,sec,region,rand,listening);
+}
+function startRun(c       ,n         ,t      ,sec       ,region       ,rand    =Math.random,listening=false){
+  const run={step:0,combo:0,best:0,seen:[],haul:[],missed:[],rp:0n,kp:0,read:0,pathLeft:0}                  ;
+  run.card=next(c,n,t,run,sec,region,rand,listening);
+  t.run=run;return run;
+}
+function settled(card     ){
+  return card.kind==='wild'?!!card.result:card.kind==='berry'?!!card.done:card.kind==='chest'?card.rp!==undefined:card.kind==='fork'?!!card.picked:true;
+}
+function today(t      ,sec       )    {
+  const day=tokyoDay(sec);
+  let entry=t.log.at(-1);
+  if(entry?.day!==day){entry={day,runs:0,sec:0,read:0};t.log.push(entry);t.log=t.log.slice(-60)}
+  return entry;
+}
+// Swiping past an unanswered Pokémon lets it go. It costs nothing but the card.
+function walk(c       ,n         ,t      ,sec       ,region       ,rand    =Math.random,listening=false){
+  const run=t.run;requireOk(run&&!run.done,'Start a walk first');
+  const card=run.card;
+  requireOk(settled(card)||card.kind==='wild','Finish this card first');
+  if(++run.step>=RUN){
+    if(card.kind==='wild')card.result??='left';
+    run.done=true;t.runs++;t.best=Math.max(t.best,run.best);today(t,sec).runs++;return;
+  }
+  run.card=next(c,n,t,run,sec,region,rand,listening);
+}
+// A run's income follows the station so rewards stay useful in later regions.
+function income(s        ,seconds       ){
+  const floor=B(seconds)*UNIT*B(s.cfg.regions[s.meta.region].yieldScale);
+  const earned=s.automated*B(seconds);
+  return earned>floor?earned:floor;
+}
+const caughtIn=(t      ,dex         )=>dex.filter(id=>t.caught[id]).length;
+function catchQuality(ms       )        {return ms<3000?'excellent':ms<6000?'great':'nice'}
+function answerWild(s        ,n         ,t      ,id       ,ms       ,sec       ){
+  const c=s.cfg,run=t.run,card=run?.card;
+  requireOk(run&&card?.kind==='wild'&&!card.result,'Nothing to catch');
+  requireOk(card.choices.includes(id)&&!card.misses.includes(id),'Pick another answer');
+  const right=id===card.id,first=!card.misses.length,region=s.meta.region;
+  const w=n.words.find(x=>x.item===card.id&&x.course===c.quiz.activeCourse);
+  if(first){
+    // Only a due word counts as a review, and only its first try. Anything
+    // else is a free encounter that leaves the schedule and mastery alone.
+    if(w&&w.due<=sec&&!reserved(n).has(w.item)){
+      const learning=w.rank<2,open=learning?proposals(c,n,region).length:0;
+      card.before=masteryPercent(w);
+      w.mode=(['kanaToName','nameToKana','kanaToRomaji']          ).indexOf(card.mode);
+      score(c,w,sec,right);card.after=masteryPercent(w);
+      if(learning&&w.rank>=2){
+        card.mastered=true;
+        const unlocked=proposals(c,n,region)[open];if(unlocked)card.unlocked=unlocked;
+      }
+    }else if(!w&&proposals(c,n,region).includes(card.id)){
+      // A first meeting shows the reading, so it is a lesson and not a test.
+      // The name returns on its own a minute later as the first real review.
+      const entry=preview(c.quiz.activeCourse,card.id,sec);entry.due=sec+60;n.words.push(entry);n.introduced++;
+    }
+  }
+  run.read++;today(t,sec).read++;
+  if(!right){
+    card.misses.push(id);
+    if(!run.missed.includes(card.id))run.missed.push(card.id);
+    // A shiny waits for one more try. Two misses end any other meeting.
+    if(card.misses.length>(card.shiny?2:1))card.result='fled';
+    else if(t.berries){t.berries--;card.shield=true}
+    else run.combo=0;
+    return false;
+  }
+  card.result='caught';card.quality=first?catchQuality(ms):'nice';
+  if(first){run.combo++;run.best=Math.max(run.best,run.combo)}
+  t.caught[card.id]=(t.caught[card.id]??0)+1;
+  if(card.shiny&&!t.shiny.includes(card.id))t.shiny.push(card.id);
+  run.haul.push({id:card.id,shiny:card.shiny,first:card.first});
+  const seconds={nice:12,great:18,excellent:25}[card.quality]*[1,1.5,3,8][rarityOf(card.id)]*(card.shiny?5:1);
+  card.rp=income(s,Math.round(seconds));s.gain(card.rp);run.rp+=card.rp;
+  if(first){
+    s.kp++;run.kp++;
+    // Reading on the Trail also opens the chest left from time away.
+    if(s.receipt){card.chest=s.release(s.receipt.id);run.rp+=card.chest}
+  }
+  return true;
+}
+function pickBerry(t      ){
+  const card=t.run?.card;requireOk(card?.kind==='berry'&&!card.done,'No berry here');
+  card.done=true;t.berries=Math.min(MAX_BERRIES,t.berries+1);
+}
+const CHEST_TAPS=3;
+function tapChest(s        ,t      ){
+  const run=t.run,card=run?.card;requireOk(run&&card?.kind==='chest'&&card.rp===undefined,'No chest here');
+  if(++card.taps<CHEST_TAPS)return false;
+  card.rp=income(s,[60,180,600][card.tier]);s.gain(card.rp);run.rp+=card.rp;
+  const kp=[1,2,5][card.tier];s.kp+=B(kp);run.kp+=kp;return true;
+}
+function pickPath(t      ,path     ){
+  const run=t.run,card=run?.card;requireOk(run&&card?.kind==='fork'&&!card.picked&&card.paths.includes(path),'No fork here');
+  card.picked=path;run.path=path;run.pathLeft=path==='treasure'?1:3;
+}
+const chestLeft=(s        )=>s.receipt?{left:s.receipt.required-s.receipt.correct,rp:s.receipt.amount-released(s.receipt)}:undefined;
+
+// Mark the characters of a that have no partner in b, in order.
+function differing(a       ,b       ){
+  const table=Array.from({length:a.length+1},()=>Array        (b.length+1).fill(0));
+  for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)
+    table[i][j]=a[i]===b[j]?table[i+1][j+1]+1:Math.max(table[i+1][j],table[i][j+1]);
+  const out                           =[];
+  for(let i=0,j=0;i<a.length;){
+    if(j<b.length&&a[i]===b[j]&&table[i][j]===table[i+1][j+1]+1){out.push({ch:a[i],diff:false});i++;j++}
+    else if(j<b.length&&table[i][j+1]>table[i+1][j])j++;
+    else out.push({ch:a[i++],diff:true});
+  }
+  return out;
+}
+// Saves are editable text, so check every field that reaches the page.
+function validTrail(t      ,regionDex         ){
+  const int=(x        ,max=Number.MAX_SAFE_INTEGER,min=0)=>typeof x==='number'&&Number.isSafeInteger(x)&&x>=min&&x<=max;
+  const real=(id        )=>typeof id==='string'&&Object.hasOwn(table,id),here=(id        )=>regionDex.includes(id          );
+  const list=(x        ,ok                 ,max=300)=>Array.isArray(x)&&x.length<=max&&x.every(ok);
+  const money=(x        )=>x===undefined||typeof x==='bigint'&&x>=0n;
+  const flag=(x        )=>x===undefined||x===true,paths=['rare','new','treasure'];
+  if(!t||typeof t!=='object'||!t.caught||typeof t.caught!=='object')return false;
+  if(!Object.entries(t.caught).every(([k,v])=>real(k)&&int(v,1e9,1)))return false;
+  if(!list(t.shiny,real)||!list(t.last,real,20)||!int(t.pity,SHINY_SURE)||!int(t.berries,MAX_BERRIES)||!int(t.runs)||!int(t.best))return false;
+  if(!list(t.log,d=>d&&[d.day,d.runs,d.sec,d.read].every(v=>int(v)),60))return false;
+  const r=t.run;if(r===undefined)return true;
+  if(!r||!int(r.step,RUN)||![r.combo,r.best,r.kp,r.read].every(v=>int(v))||!int(r.pathLeft,3)||typeof r.rp!=='bigint'||r.rp<0n||!flag(r.done))return false;
+  if((r.step===RUN)!==!!r.done||r.path!==undefined&&!paths.includes(r.path))return false;
+  if(!list(r.seen,here)||!list(r.missed,here)||!list(r.haul,h=>h&&here(h.id)&&typeof h.shiny==='boolean'&&typeof h.first==='boolean'))return false;
+  const k=r.card;if(!k)return false;
+  if(k.kind==='berry')return flag(k.done);
+  if(k.kind==='story')return here(k.id);
+  if(k.kind==='chest')return int(k.tier,2)&&int(k.taps,CHEST_TAPS)&&money(k.rp);
+  if(k.kind==='fork')return list(k.paths,p=>paths.includes(p),2)&&k.paths.length===2&&(k.picked===undefined||k.paths.includes(k.picked));
+  return k.kind==='wild'&&here(k.id)&&typeof k.shiny==='boolean'&&typeof k.first==='boolean'&&typeof k.meet==='boolean'&&
+    ['kanaToName','nameToKana','kanaToRomaji'].includes(k.mode)&&list(k.choices,here,4)&&new Set(k.choices).size===4&&k.choices.includes(k.id)&&
+    list(k.misses,x=>k.choices.includes(x)&&x!==k.id,3)&&(k.result===undefined||['caught','fled','left'].includes(k.result))&&
+    (k.quality===undefined||['nice','great','excellent'].includes(k.quality))&&money(k.rp)&&money(k.chest)&&flag(k.listen)&&flag(k.shield)&&flag(k.mastered)&&
+    [k.before,k.after].every(v=>v===undefined||int(v,100))&&(k.unlocked===undefined||real(k.unlocked));
+}
+
+return {RUN,SHINY_ODDS,SHINY_SURE,MAX_BERRIES,rarities,weights,rarityOf,colorOf,trail,encounter,startRun,settled,today,walk,income,caughtIn,catchQuality,answerWild,pickBerry,CHEST_TAPS,tapChest,pickPath,chestLeft,differing,validTrail}})();
+const M_goal=(()=>{const {B,sites,                      }=M_engine;
+const {permit,                         }=M_progression;
+// The one next thing worth doing at the station, with live progress.
+                                                        
+const siteNames                    ={camp:'Ranger Camp',garden:'Berry Garden',nursery:'Nursery',lab:'Fossil Lab',museum:'Field Museum'};
+const ratio=(have       ,need       )=>need<=0n?1:Math.min(1,Number(have*1000n/need)/1000);
+function goal(s        ,fmt                   ,atlas            ,now=0,words       =[])     {
+  const g=s.survey.generators,start=s.count[0];
+  if(!start)return {title:'Start your first survey',text:'The notebook pays '+g[0].cycleRP+' RP every five seconds.',part:0};
+  const pay=(title       ,rp       ,pd=0)                   =>({title,cost:rp,part:Math.min(ratio(s.rp,rp),pd?ratio(s.pd,B(pd)):1),
+    text:fmt(s.rp<rp?s.rp:rp)+' / '+fmt(rp)+' RP'+(pd?' · '+fmt(s.pd<B(pd)?s.pd:B(pd))+' / '+pd+' PD':'')});
+  const options                       =[];
+  const need=s.cfg.economy.previousRowManagedUnits;
+  for(let i=0;i<g.length;i++){
+    if(!s.count[i]){
+      const have=s.count[i-1];
+      if(have<need)options.push({title:'Reach '+need+' × '+g[i-1].label,text:have+' / '+need+' to unlock the '+g[i].label.toLowerCase(),part:have/need,cost:s.cost(i-1,need-have)});
+      else options.push(pay('Buy your first '+g[i].label.toLowerCase(),s.cost(i,1)));
+      break;
+    }
+    if(!s.managed[i]){options.push(pay('Hire a manager for the '+g[i].label.toLowerCase(),B(g[i].managerRP),g[i].managerPD));break}
+  }
+  for(const k of sites)if(s.ready(k))options.push(pay('Build the '+siteNames[k],B(s.ind[k].priceRP),s.ind[k].pricePD));
+  if(options.length){
+    const {cost,...best}=options.reduce((a,b)=>b.cost<a.cost?b:a);return best;
+  }
+  if(!s.opened.has('museum')){
+    const goal=s.ind.museum.requiresG5Units;
+    return {title:'Reach '+goal+' × '+g[4].label,text:s.count[4]+' / '+goal+' to open the Field Museum',part:s.count[4]/goal};
+  }
+  const pages=s.cfg.regions[s.meta.region].pages;
+  const open=pages.map((p,i)=>({p,i,units:Math.min(1,s.count[i]/s.goals[i]),pd:ratio(s.pd,B(s.ind.museum.pagePD[i]))})).filter(x=>!s.pages.has(x.i))
+    .sort((a,b)=>Math.min(b.units,b.pd)-Math.min(a.units,a.pd))[0];
+  if(open){
+    const short=open.units<1;
+    return {title:'File the '+open.p+' page',part:Math.min(open.units,open.pd),
+      text:short?s.count[open.i]+' / '+s.goals[open.i]+' × '+g[open.i].label:fmt(s.pd)+' / '+s.ind.museum.pagePD[open.i]+' PD'};
+  }
+  const bind=atlas?.binds[s.cfg.regions[s.meta.region].id],next=s.cfg.regions[s.meta.region+1];
+  if(!next)return {title:'Every habitat page is filed',text:'Keep walking the Trail to complete your Dex.',part:1};
+  if(!bind)return {title:'Bind your finished volume',text:'Open the Atlas to start your travel permit.',part:1};
+  const left=permit(s.cfg,bind.at,now,words,s.meta.region);
+  return left?{title:'Travel permit for '+next.label,text:'Ready in '+Math.ceil(left/3600)+' h. Mastered names shorten the wait.',part:1-left/s.cfg.prestige.permitSec}:
+    {title:'Depart for '+next.label,text:'Your permit is ready in the Atlas.',part:1};
+}
+
+return {siteNames,goal}})();
+const M_feel=(()=>{// Every sound is synthesized here, so there is nothing to download.
+let ctx                       ,out                   ;
+let sound=true,buzz=true;
+function feelSettings(s        ,b        ){sound=s;buzz=b}
+const canBuzz=()=>typeof navigator.vibrate==='function';
+// Browsers only start audio from a tap, so this runs on the first one.
+function wake(){
+  if(!sound)return;
+  try{
+    if(!ctx){
+      ctx=new AudioContext();out=ctx.createGain();out.gain.value=.34;
+      const soft=ctx.createDynamicsCompressor();out.connect(soft);soft.connect(ctx.destination);
+    }
+    if(ctx.state!=='running')void ctx.resume().catch(()=>{});
+  }catch{ctx=undefined}
+}
+function note(freq       ,at       ,len       ,type               ='triangle',vol=.5,to=freq){
+  if(!ctx||!out)return;
+  const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+at;
+  o.type=type;o.frequency.setValueAtTime(freq,t);if(to!==freq)o.frequency.exponentialRampToValueAtTime(to,t+len);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+  o.connect(g);g.connect(out);o.start(t);o.stop(t+len+.03);
+}
+function rustle(at       ,len       ,freq       ,vol=.3){
+  if(!ctx||!out)return;
+  const size=Math.ceil(ctx.sampleRate*len),buffer=ctx.createBuffer(1,size,ctx.sampleRate),data=buffer.getChannelData(0);
+  for(let i=0;i<size;i++)data[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/size);
+  const src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+  src.buffer=buffer;f.type='bandpass';f.frequency.value=freq;f.Q.value=.8;g.gain.value=vol;
+  src.connect(f);f.connect(g);g.connect(out);src.start(ctx.currentTime+at);
+}
+const vibrate=(pattern                )=>{if(buzz&&canBuzz())try{navigator.vibrate(pattern)}catch{}};
+const step=(combo       )=>2**([0,2,4,7,9,12,14,16,19,21,24][Math.min(10,Math.max(0,combo-1))]/12);
+// The times match the catch animation in style.css.
+const CATCH_MS=1250;
+function play(kind                                                                  ,combo=0){
+  if(kind==='catch'||kind==='shiny')vibrate([1,330,18,260,22,260,22,150,55]);
+  else if(kind==='miss')vibrate([35,40,35]);
+  else if(kind==='chest')vibrate([20,40,20,40,90]);
+  else if(kind!=='step')vibrate(12);
+  if(!sound||!ctx||ctx.state!=='running')return;
+  if(kind==='step')rustle(0,.22,2400,.35);
+  else if(kind==='tap')note(330,0,.08,'triangle',.4,240);
+  else if(kind==='berry'){note(660,0,.09);note(990,.08,.16)}
+  else if(kind==='miss')note(210,0,.24,'triangle',.45,140);
+  else if(kind==='fled'){rustle(0,.4,1500,.5);note(240,.05,.35,'triangle',.35,110)}
+  else if(kind==='chest')[523,659,784,1047].forEach((f,i)=>note(f,i*.07,.3));
+  else if(kind==='camp')[392,523,659,784].forEach((f,i)=>note(f,i*.13,.55,'sine',.5));
+  else{
+    rustle(0,.28,1100,.45);
+    note(170,.34,.09,'square',.13,120);note(170,.62,.09,'square',.13,120);note(1150,.9,.05,'square',.12);
+    const k=step(combo);[523,659,784].forEach((f,i)=>note(f*k,1.05+i*.075,.32));
+    if(kind==='shiny')[1568,1976,2349,3136,2637,3136].forEach((f,i)=>note(f,1.3+i*.085,.35,'sine',.32));
+  }
+}
+
+return {feelSettings,canBuzz,wake,CATCH_MS,play}})();
 const M_marks=(()=>{const custom={};
 const {         }=M_study;
 
@@ -1343,6 +1835,19 @@ const installPack=async(file     )=>{
   if(![151,251].includes(Object.keys(pack).length)||!Array.from({length:151},(_,i)=>pack['dex'+String(i+1).padStart(4,'0')]).every(Boolean))throw Error('Incomplete sprites');
   localStorage.setItem(spriteKey,JSON.stringify(pack));local=pack;
 };
+const upstream='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/';
+const mirror='https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/versions/generation-v/black-white/';
+// Large Trail art. Try the moving sprite first, then the still one, then the mirror.
+function pokeSources(id       ,shiny        ,moving        ){
+  const num=Number(id.slice(3)),still=(shiny?'shiny/':'')+num+'.png';
+  const own=!shiny&&spriteURL(id,num),pack=own&&own.startsWith('data:')?[own]:[];
+  return [...moving?[upstream+'animated/'+(shiny?'shiny/':'')+num+'.gif']:[],...pack,upstream+still,mirror+still];
+}
+function poke(item     ,{shiny=false,moving=true,secret=false,classes=''}={}){
+  const [first,...rest]=pokeSources(item.id,shiny,moving);
+  return '<span class="poke '+classes+(secret?' secret':'')+'"><img crossorigin="anonymous" decoding="async" alt="'+(secret?'Hidden Pokémon':item.meaning+(shiny?' · Shiny':''))+'" src="'+first+'" data-next="'+rest.join(' ')+'">'+
+    '<span hidden class="fallback" lang="ja">'+(secret?'？':item.kana[0])+'</span></span>';
+}
 const tones=['#27876a','#bc6743','#4679b5','#8464ae','#a16a10','#337688','#c05774','#50753a','#855c4c','#7855b0','#206e9a','#417a53'];
 function mark(item     ,kind              ='art',secret=false,silhouette=false){
   const num=Number(item.id.slice(3)),ref='#'+String(num).padStart(3,'0');
@@ -1354,18 +1859,130 @@ function mark(item     ,kind              ='art',secret=false,silhouette=false){
   const entry=(custom                                            )[item.id];
   const url=entry?.[kind];
   const safe=url&&/^(?:illustrations\/|https:\/\/(?:cdn\.jsdelivr\.net|raw\.githubusercontent\.com)\/)[a-zA-Z0-9./_-]+$/.test(url);
-  const picture='<img width="96" height="96" loading="'+(secret?'eager':'lazy')+'" decoding="async" alt="'+alt+'" src="'+(safe?url:spriteURL(item.id,num))+'"><span hidden class="fallback">'+(secret||silhouette?seal:item.kana[0])+'</span>';
+  const picture='<img crossorigin="anonymous" width="96" height="96" loading="'+(secret?'eager':'lazy')+'" decoding="async" alt="'+alt+'" src="'+(safe?url:spriteURL(item.id,num))+'"><span hidden class="fallback">'+(secret||silhouette?seal:item.kana[0])+'</span>';
   return '<span class="mark '+kind+(silhouette?' silhouette':'')+'" style="color:'+tone+'">'+picture+'<small>'+ref+'</small></span>';
 }
 
-return {spriteSource,spriteURL,installPack,mark}})();
+return {spriteSource,spriteURL,installPack,pokeSources,poke,mark}})();
+const M_trailview=(()=>{const {UNIT,            }=M_engine;
+const {answer,items,                       }=M_study;
+const {beats}=M_kana;
+const {poke}=M_marks;
+const {RUN,CHEST_TAPS,caughtIn,chestLeft,colorOf,differing,rarities,rarityOf,settled,today,                                        }=M_trail;
+                                                                                                                                                       
+                             
+const tints                      ={black:'#8d93a8',blue:'#5aa6e6',brown:'#c79a62',gray:'#9fb0b8',green:'#66c18c',pink:'#f0a0b8',purple:'#a98be0',red:'#ee8066',white:'#c9d6e2',yellow:'#f1c84e'};
+const plain=(t       )=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const ball='<svg class="ball" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#fffaf0"/><path d="M4 32a28 28 0 0156 0z" fill="#e4572e"/><path d="M4 32h56" stroke="#17332e" stroke-width="5"/><circle cx="32" cy="32" r="28" fill="none" stroke="#17332e" stroke-width="4"/><circle cx="32" cy="32" r="8.5" fill="#fffaf0" stroke="#17332e" stroke-width="4"/></svg>';
+const berry='<svg class="prop" viewBox="0 0 96 96" aria-hidden="true"><path d="M48 30c-26-8-38 14-28 36 7 15 19 20 28 20s21-5 28-20c10-22-2-44-28-36z" fill="#4f86d9" stroke="#17332e" stroke-width="4"/><path d="M48 31c-2-10 2-18 11-23M48 30c-9-9-19-9-25-5 5 8 14 11 25 5zM49 30c8-9 17-10 24-5-5 8-13 11-24 5z" fill="#66c18c" stroke="#17332e" stroke-width="4" stroke-linejoin="round"/><path d="M29 50c-2 8 1 15 5 20" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6" fill="none"/></svg>';
+const chestArt=(tier       ,open        )=>{
+  const c=['#c98a4b','#b9c6cf','#f1c13f'][tier];
+  return '<svg class="prop chest" viewBox="0 0 112 96" aria-hidden="true" stroke="#17332e" stroke-width="4" stroke-linejoin="round">'+
+    (open?'<path d="M14 44L24 10h64l10 34z" fill="'+c+'"/><path d="M22 44h68l-7 8H29z" fill="#fff3b5" stroke="none"/><path d="M28 40l8-22m20 20V14m28 26l-8-22" stroke="#fff3b5" stroke-width="6" stroke-linecap="round"/>':'<path d="M14 44q0-28 22-28h40q22 0 22 28z" fill="'+c+'"/>')+
+    '<rect x="12" y="44" width="88" height="42" rx="6" fill="'+c+'"/><path d="M28 46v38M84 46v38" opacity=".35"/><rect x="46" y="38" width="20" height="22" rx="5" fill="#fffaf0"/><path d="M56 47v5" stroke-linecap="round"/></svg>';
+};
+const signs                                                                 ={
+  rare:{jp:'どうくつ',reading:'doukutsu',title:'Cave',text:'Rare Pokémon are three times as likely for 3 meetings'},
+  new:{jp:'くさむら',reading:'kusamura',title:'Tall grass',text:'Look for Pokémon you have not caught for 3 meetings'},
+  treasure:{jp:'たからもの',reading:'takaramono',title:'Treasure',text:'A silver or gold chest comes next'}};
+const marked=(a       ,b       )=>differing(a,b).map(x=>x.diff?'<mark>'+x.ch+'</mark>':x.ch).join('');
+function compare(picked     ,right     ){
+  return '<div class="compare"><div><small>You picked</small><b lang="ja">'+marked(picked.kana,right.kana)+'</b><span>'+plain(picked.meaning)+' · '+picked.romaji+'</span></div>'+
+    '<div><small>This was</small><b lang="ja">'+marked(right.kana,picked.kana)+'</b><span>'+plain(right.meaning)+' · '+right.romaji+'</span></div></div>';
+}
+const grass='<svg class="grass" viewBox="0 0 390 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V40Q6 40 7 13Q8 36 13 40Q19 40 20 16Q21 36 26 40Q33 40 35 8Q36 36 42 40Q48 40 49 6Q50 36 55 40Q61 40 62 16Q63 36 68 40Q77 40 78 13Q80 36 87 40Q93 40 94 11Q95 36 100 40Q109 40 110 21Q112 36 119 40Q126 40 128 12Q129 36 135 40Q141 40 142 7Q143 36 148 40Q155 40 157 10Q158 36 164 40Q170 40 171 12Q172 36 177 40Q184 40 186 10Q187 36 193 40Q199 40 200 13Q201 36 206 40Q213 40 215 15Q216 36 222 40Q228 40 229 14Q230 36 235 40Q244 40 245 16Q247 36 254 40Q263 40 264 11Q266 36 273 40Q279 40 280 11Q281 36 286 40Q293 40 295 12Q296 36 302 40Q308 40 309 21Q310 36 315 40Q322 40 324 4Q325 36 331 40Q338 40 340 22Q341 36 347 40Q356 40 357 13Q359 36 366 40Q375 40 376 10Q378 36 385 40Q387 40 388 17Q388 36 390 40V70z"/></svg>';
+function kanaLine(item     ,aid        ){
+  if(!aid)return '<h1 class="name" lang="ja">'+item.kana+'</h1>';
+  return '<h1 class="name aided" lang="ja">'+beats(item.kana).map(b=>'<ruby>'+b.kana+'<rt>'+b.romaji+'</rt></ruby>').join('')+'</h1>';
+}
+const pill=(text       ,kind='')=>'<span class="pill '+kind+'">'+text+'</span>';
+function wildCard(card     ,all       ,ui      ,fresh        ){
+  const find=(id       )=>all.find(i=>i.id===id) ,item=find(card.id),tier=rarityOf(card.id);
+  const badges='<div class="badges">'+pill(rarities[tier],'r'+tier)+(card.shiny?pill('✦ Shiny','shine'):'')+(card.first?pill('New','new'):'')+'</div>';
+  const speaker=ui.btn('speak-'+item.id,ui.icon('audio')+'<span class="sr">Play Japanese pronunciation</span>',false,'speaker');
+  if(card.result==='caught'){
+    const praise={nice:'Caught!',great:'Great catch!',excellent:'Excellent catch!'}[card.quality ];
+    const rewards=[pill('+'+ui.short(card.rp /UNIT)+' RP','rp'),...card.misses.length?[]:[pill('+1 KP','kp')],...card.chest?[pill('Return chest +'+ui.short(card.chest/UNIT)+' RP','chestPill')]:[]].join('');
+    const progress=card.after===undefined?'':'<p class="learned">'+(card.mastered?'★ Name mastered'+(card.unlocked?' · '+plain(all.find(i=>i.id===card.unlocked)?.meaning??'')+' joins your lessons':''):
+      card.after>card.before ?'Memory '+card.before+'% → '+card.after+'%':'Review done')+'</p>';
+    return '<article class="tcard caught'+(fresh?' play':'')+(card.shiny?' isShiny':'')+'" data-tier="'+tier+'">'+badges+
+      '<div class="meadow"><i class="rays"></i>'+poke(item,{shiny:card.shiny})+(fresh?ball+'<i class="burst"></i>':'')+grass+'</div>'+
+      '<div class="reveal"><p class="praise" role="status">'+praise+'</p><h1 class="name" lang="ja">'+item.kana+'</h1><div class="who"><b>'+plain(item.meaning)+' · '+item.romaji+'</b>'+speaker+'</div>'+
+      '<div class="rewards">'+rewards+'</div>'+progress+'</div></article>';
+  }
+  if(card.result){
+    const picked=card.misses.at(-1);
+    return '<article class="tcard fled" data-tier="'+tier+'">'+badges+'<div class="meadow">'+poke(item,{shiny:card.shiny,classes:'faded'})+grass+'</div>'+
+      '<div class="reveal"><p class="praise" role="status">It slipped away</p>'+(picked?compare(find(picked),item):'')+'<p>It will be back. Look at the marked characters.</p>'+speaker+'</div></article>';
+  }
+  const missed=card.misses.length>0,shadow=card.meet||card.mode==='kanaToRomaji';
+  const hear=!!card.listen&&ui.voice&&!missed;
+  const scene=card.mode==='nameToKana'?poke(item,{shiny:card.shiny}):shadow?poke(item,{shiny:card.shiny,moving:false,secret:true}):'<span class="rustle" aria-hidden="true"><i>！</i></span>';
+  const cue=missed?(card.shield?'Your berry kept the combo. Try again':'Not quite. One more try'):card.meet?'First meeting. Sound it out':hear?'Listen. Who is it?':
+    card.mode==='nameToKana'?'Which name is right?':card.mode==='kanaToRomaji'?'How do you read it?':'Who is it?';
+  const prompt=card.mode==='nameToKana'?'<h1 class="name english">'+plain(item.meaning)+'</h1>':
+    hear?ui.btn('speak-'+item.id,ui.icon('audio')+'<span class="sr">Play the name again</span>',false,'speaker bigSpeaker'):kanaLine(item,card.meet);
+  const wrong=missed?find(card.misses.at(-1) ):undefined;
+  const hint=wrong?'<p class="slip">'+(card.mode==='kanaToRomaji'?'<b>'+wrong.romaji+'</b> is <b lang="ja">'+marked(wrong.kana,item.kana)+'</b>':card.mode==='nameToKana'?
+    '<b lang="ja">'+marked(wrong.kana,item.kana)+'</b> is '+plain(wrong.meaning):plain(wrong.meaning)+' is <b lang="ja">'+marked(wrong.kana,item.kana)+'</b>')+'</p>':'';
+  return '<article class="tcard wild'+(card.shiny?' isShiny':'')+(missed?' again':'')+'" data-tier="'+tier+'">'+badges+
+    '<div class="meadow">'+scene+grass+'</div><div class="ask"><p class="cue" role="status">'+cue+'</p><div class="who">'+prompt+
+    (card.mode==='kanaToName'&&!hear?speaker:'')+'</div>'+hint+'</div>'+
+    '<div class="choices">'+card.choices.map((id,i)=>{
+      const text=answer(find(id),card.mode);
+      return ui.btn('catch-'+i,card.mode==='nameToKana'?'<span lang="ja">'+text+'</span>':plain(text),card.misses.includes(id),'option');
+    }).join('')+'</div></article>';
+}
+function special(card                   ,all       ,ui      ,fresh        ,berries       ){
+  if(card.kind==='berry')return '<article class="tcard find">'+'<div class="meadow">'+berry+grass+'</div><div class="reveal"><h1 lang="ja" class="name">きのみ</h1><p class="who"><b>Berry · kinomi</b></p>'+
+    '<p>'+(card.done?'In your bag: '+berries+' of 3.':'It saves your combo after one wrong answer.')+'</p></div>'+(card.done?'':'<div class="deck">'+ui.btn('berry','Pick it up',false,'wide')+'</div>')+'</article>';
+  if(card.kind==='chest'){
+    const open=card.rp!==undefined,name=['Wooden','Silver','Golden'][card.tier];
+    return '<article class="tcard find t'+card.tier+(open?' opened':'')+(fresh?' play':'')+'"><div class="meadow">'+ui.btn('chest','<span class="sr">Tap the chest</span><span class="shake'+card.taps+'">'+chestArt(card.tier,open)+'</span>',open,'chestTap')+grass+'</div>'+
+      '<div class="reveal"><h1 lang="ja" class="name">たからばこ</h1><p class="who"><b>'+name+' treasure chest · takarabako</b></p>'+(open?'<div class="rewards">'+pill('+'+ui.short(card.rp /UNIT)+' RP','rp')+pill('+'+[1,2,5][card.tier]+' KP','kp')+'</div>':
+      '<p>Tap it '+(CHEST_TAPS-card.taps)+(card.taps?' more':'')+(CHEST_TAPS-card.taps===1?' time':' times')+' to open.</p>')+'</div></article>';
+  }
+  if(card.kind==='fork')return '<article class="tcard fork"><div class="reveal"><h1 lang="ja" class="name">わかれみち</h1><p class="who"><b>A fork in the path · wakaremichi</b></p></div>'+
+    '<div class="paths">'+card.paths.map(p=>ui.btn('path-'+p,'<span lang="ja">'+signs[p].jp+'</span><b>'+signs[p].title+' · '+signs[p].reading+'</b><small>'+signs[p].text+'</small>',!!card.picked,'path'+(card.picked===p?' chosen':''))).join('')+'</div></article>';
+  const item=all.find(i=>i.id===card.id) ;
+  return '<article class="tcard story"><div class="meadow">'+poke(item)+grass+'</div><div class="reveal"><p class="cue">Why this name?</p><h1 class="name" lang="ja">'+item.kana+'</h1>'+
+    '<div class="roots">'+item.origin.parts.slice(0,4).map(p=>'<div><b lang="ja">'+p.jp+'</b><small>'+(p.reading===p.jp?'':'<span lang="ja">'+p.reading+'</span> · ')+plain(p.en)+'</small></div>').join('')+'</div>'+
+    '<p class="note">'+plain(item.origin.note)+'</p><a class="credit" href="'+item.origin.source+'" target="_blank" rel="noopener noreferrer">Bulbapedia · CC BY-NC-SA</a></div></article>';
+}
+function camp(t      ,s        ,all       ,ui      ){
+  const run=t.run ,day=today(t,ui.now),dex=all.map(i=>i.id),count=caughtIn(t,dex),fresh=run.haul.filter(h=>h.first).length;
+  const find=(id       )=>all.find(i=>i.id===id) ;
+  const stat=(v       ,k       )=>'<div><b>'+v+'</b><small>'+k+'</small></div>';
+  return '<article class="tcard camp"><div class="campTop"><p class="cue">You reached camp</p><h1>'+(run.haul.length?run.haul.length+' caught'+(fresh?', '+fresh+' new':''):'A quiet walk')+'</h1></div>'+
+    '<div class="haul">'+run.haul.map(h=>'<div class="'+(h.shiny?'shiny':h.first?'first':'')+'">'+poke(find(h.id),{shiny:h.shiny,moving:false})+'<small lang="ja">'+find(h.id).kana+'</small></div>').join('')+'</div>'+
+    '<div class="campStats">'+stat(String(run.best),'Best combo')+stat('+'+ui.short(run.rp/UNIT),'RP')+stat('+'+run.kp,'KP')+'</div>'+
+    (run.missed.length?'<div class="remember"><small>Worth another look</small>'+run.missed.slice(0,3).map(id=>'<p><b lang="ja">'+find(id).kana+'</b> '+plain(find(id).meaning)+'</p>').join('')+'</div>':'')+
+    '<div class="dexLine"><span>'+s.cfg.regions[s.meta.region].label+' Dex</span><b>'+count+' / '+dex.length+'</b><progress max="'+dex.length+'" value="'+count+'"></progress></div>'+
+    '<p class="todayLine">Today: '+day.runs+(day.runs===1?' walk':' walks')+' · '+Math.max(1,Math.round(day.sec/60))+' min · '+day.read+' names read</p>'+
+    (ui.backup?ui.btn('backup',ui.icon('save')+'Save a backup of your progress',false,'soft wide'):'')+
+    '<div class="campDock">'+ui.btn('rest','Rest at the station',false,'soft')+ui.btn('newRun','Walk on '+ui.icon('next'),false,'')+'</div></article>';
+}
+function trailView(t      ,s        ,n         ,ui      ,fresh        ){
+  const run=t.run ,all=items(s.cfg,s.meta.region),card=run.card,ready=settled(card),chest=chestLeft(s);
+  const tint=tints[card.kind==='wild'||card.kind==='story'?(card.kind==='wild'&&!card.result&&card.mode!=='nameToKana'?'green':colorOf(card.id)):card.kind==='chest'?'yellow':card.kind==='berry'?'blue':'green'];
+  if(run.done)return '<div class="trail done" style="--tint:'+tints.yellow+'">'+camp(t,s,all,ui)+'</div>';
+  const foot=ready?ui.btn('walk','<i class="chev" aria-hidden="true"></i>Swipe up',false,'plain walk'):card.kind==='wild'?ui.btn('walk','Let it go',false,'plain walk quiet'):'';
+  return '<div class="trail" style="--tint:'+tint+'"><div class="trailTop"><div class="dots" role="img" aria-label="Card '+(run.step+1)+' of '+RUN+'">'+Array.from({length:RUN},(_,i)=>'<i class="'+(i<run.step?'past':i===run.step?'here':'')+'"></i>').join('')+'</div>'+
+    '<div class="trailStats"><span class="combo'+(run.combo>=3?' hot':'')+'">'+(run.combo?'Combo <b>'+run.combo+'</b>':'Combo starts with a clean catch')+'</span><span>'+
+    (chest?'<span class="returnChest">Return chest · '+chest.left+' to go</span>':run.path?'<span lang="ja">'+signs[run.path].jp+'</span>':'')+
+    (t.berries?'<span class="bag" title="Berries">'+berry.repeat(t.berries)+'<span class="sr">'+t.berries+' berries</span></span>':'')+'</span></div></div>'+
+    '<div class="stage">'+(card.kind==='wild'?wildCard(card,all,ui,fresh):special(card,all,ui,fresh,t.berries))+'</div><div class="trailFoot">'+foot+'</div></div>';
+}
+
+return {ball,compare,trailView}})();
 const M_save=(()=>{const {Station,config,requireOk,sites,sum,B,UNIT}=M_engine;
 const {candidates}=M_presentation;
 const {readingShuffle,notebook,refresh,pauseDebrief,items,answer,             }=M_study;
 const {cardModes,CARD_ID,terms,termById,courseBonus}=M_cards;
+const {validTrail,          }=M_trail;
 const {                grantMenu,achievements}=M_progression;
 const KEY='kana.fieldwork.v3';
-                                                                                                                                    
+                                                                                                                                                 
                                                                 
 function fresh(now=Date.now())     {
   return {s:new Station(config()),n:notebook(),stamp:now,created:now,version:3,revision:0};
@@ -1391,7 +2008,7 @@ function decode(raw       ){
 }
 function hydrate(x     )     {
   requireOk(x?.version===3,'Unsupported save version. This build reads version 3.');
-  keys(x,['atlas','s','n','stamp','created','version','revision','partner','recent','seenAt']);
+  keys(x,['trail','atlas','s','n','stamp','created','version','revision','partner','recent','seenAt']);
   check(int(x.stamp)&&int(x.created,x.stamp)&&int(x.revision)&&x.s&&x.n);
   const {s,n}=x,c=config(),q=c.quiz,region=s.meta?.region;
   check(int(region,c.regions.length-1));
@@ -1477,11 +2094,15 @@ function hydrate(x     )     {
     keys(n.carry,itinerary.map(r=>r.id));
     for(const r of itinerary)if(Object.hasOwn(n.carry,r.id))check(int(n.carry[r.id],r.dex.length-q.initialNames,r.id===regionId?Math.max(1,overflow):1));
   }
+  if(x.trail!==undefined)check(validTrail(x.trail,c.regions[region].dex));
   if(x.partner!==undefined)check(ids.has(x.partner)&&n.words.some(w=>w.item===x.partner&&w.rank>=2));
   if(n.pending!==undefined){
     const r=n.pending;
     check(r&&typeof r.practice==='boolean'&&typeof r.preview==='boolean'&&int(r.paid,4)&&Array.isArray(r.questions)&&
-      int(r.questions.length,q.roundSize,1)&&int(r.at,r.questions.length-1)&&new Set(r.questions.map(p=>p.id)).size===r.questions.length);
+      int(r.questions.length,q.roundSize*2,1)&&int(r.at,r.questions.length-1));
+    const asked=r.questions.filter(p=>!p.again),ask=new Set(asked.map(p=>p.id));
+    check(asked.length>0&&asked.length<=q.roundSize&&ask.size===asked.length&&
+      r.questions.every((p,i)=>p.again===undefined||p.again===true&&i>=asked.length&&ask.has(p.id)));
     if(r.partner!==undefined)check(r.practice&&!r.rewarded&&!r.preview&&r.debrief===undefined&&r.paid===0&&
       n.words.some(w=>w.item===r.partner&&w.rank>=2)&&r.questions.some(p=>p.id===r.partner));
     check(r.rewarded===undefined||r.rewarded===true&&r.practice);
@@ -1495,6 +2116,7 @@ function hydrate(x     )     {
       check(p.before===undefined||p.result!==undefined&&int(p.before,100));
       check(p.unlocked===undefined||p.mastered&&validIds.has(p.unlocked));
       check(p.released===undefined||money(p.released)&&p.result!==undefined);
+      check(p.picked===undefined||p.result!==undefined&&Array.isArray(p.choices)&&p.choices.includes(p.picked));
       check(p.variant===undefined||typeof p.variant==='string');
       check(validIds.has(p.id)&&(card?cardModes:['kanaToName','nameToKana','kanaToRomaji']).includes(p.mode)&&Array.isArray(p.choices)&&
         (r.practice&&!r.partner||seen.has(p.id)));
@@ -1567,12 +2189,16 @@ return {KEY,fresh,pack,unpack,BACKUP_VERSION,exportSave,inspectSave,restoreSave,
 const M_app=(()=>{const {B,UNIT,released,                      sites,          config,requireOk}=M_engine;
 const {KEY,unpack,elapse,commit,fresh,updateMastery,exportSave,inspectSave,restoreSave,         }=M_save;
 const {rows:expected,ledger}=M_ledger;
-const {answer,submit,advance,items,visit,pauseDebrief,proposals,                                }=M_study;
+const {answer,submit,advance,askAgain,items,visit,pauseDebrief,proposals,                                }=M_study;
 const {openRound,layout,drill,bank}=M_presentation;
 const {cycle,cycleLabel,hireTimes,rowRate}=M_cycles;
-const {mark,installPack,spriteSource}=M_marks;
+const {mark,poke,pokeSources,installPack,spriteSource}=M_marks;
 const {         }=M_study;
 const {cardConfig,cardCourse,terms,termById,ruby,         }=M_cards;
+const {startRun,walk:walkOn,answerWild,pickBerry,tapChest,pickPath,settled,today,trail,caughtIn,RUN,SHINY_ODDS,SHINY_SURE,weights,         }=M_trail;
+const {trailView,compare,          }=M_trailview;
+const {goal}=M_goal;
+const {play,wake,feelSettings,canBuzz,CATCH_MS}=M_feel;
 const {labels,masteryPercent,bind,book,depart,permit,grantMenu}=M_progression;
 const rows                =[];
 ledger(config(),'plain',true,rows);
@@ -1583,6 +2209,7 @@ const paths                      ={
  info:'M21 12a9 9 0 11-18 0 9 9 0 0118 0M12 11v5M12 8v.4',
  settings:'M4 7h9m4 0h3M4 17h3m4 0h9M17 7a2 2 0 11-4 0 2 2 0 014 0M11 17a2 2 0 11-4 0 2 2 0 014 0',
  reading:'M4 6h16M4 12h16M4 18h8m3 0 2 2 4-5',
+ trail:'M4 21c0-5 14-5 14-10S8 7 8 3M4 21h4M15 3l3 3-3 3',
  station:'M3 20h18M5 20V10l7-6 7 6v10M2 12l10-9 10 9M10 20v-6h4v6',
  study:'M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14',
  dex:'M4 5a2 2 0 012-2h14v18H6a2 2 0 01-2-2zM8 3v18M11 15c6 0 6-4 6-7-4 0-7 2-6 7z',
@@ -1614,9 +2241,10 @@ const elapsed=(seconds       )=>[Math.floor(seconds/3600),Math.floor(seconds/60)
 const delay=(sec       )=>sec>=86400?Math.ceil(sec/86400)+'d':sec>=3600?Math.ceil(sec/3600)+'h':sec>=60?Math.ceil(sec/60)+' min':Math.ceil(sec)+'s';
 const btn=(key       ,label       ,disabled=false,classes='')=>'<button type="button" data-act="'+key+'" class="'+classes+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
 const bar=(n       ,d       )=>'<progress value="'+Math.min(n,d)+'" max="'+d+'"></progress>';
-const tabs=['Station','Study','Dex','Atlas'],modes       =['kanaToName','nameToKana','kanaToRomaji'];
+const tabs=['Station','Study','Dex','Atlas','Trail'],order=[4,0,1,2,3],TRAIL=4,modes       =['kanaToName','nameToKana','kanaToRomaji'];
 const modeLabels=['Kana → English','English → Kana','Choose the romaji'];
-let tab=0,qty=1,overlay='',ledgerIndex=0,tipTimer=0,blocked='',selected='',savedAt=0,bg=document.hidden;
+// The game opens on a playable card. Add #station to the address to start at the station.
+let tab=location.hash==='#station'?0:TRAIL,qty=1,overlay='',ledgerIndex=0,tipTimer=0,blocked='',selected='',savedAt=0,bg=document.hidden;
 let g     ;
 try{const raw=localStorage.getItem(KEY);g=raw?unpack(raw):fresh();elapse(g,Date.now(),true);updateMastery(g)}
 catch(e){blocked='Could not open the local save. '+String(e);g=fresh()}
@@ -1643,6 +2271,38 @@ const dueTotal=()=>visit(c,n,now(),s.meta.region).due+visit(cardRules,n,now(),s.
 let listening=pref('listen')==='on';
 function japaneseVoice(){
   return window.speechSynthesis?.getVoices().find(v=>/^ja([-_]|$)/i.test(v.lang));
+}
+let soundOn=pref('sound')!=='off',buzzOn=pref('buzz')!=='off';
+feelSettings(soundOn,buzzOn);
+let justWon=false,entering=false,moving=false,shownAt=0,lastTouch=0,voiceTimer=0,primed=false;
+const road=()=>g.trail??=trail();
+const canHear=()=>listening&&!!japaneseVoice();
+// Walking reads one card at a time. Each is saved before it appears.
+function ready(){
+  const t=road();
+  if(!t.run)startRun(c,n,t,now(),s.meta.region,Math.random,canHear());
+  return t;
+}
+const week=7*86400000;
+const needsBackup=()=>Object.keys(g.trail?.caught??{}).length>=10&&Date.now()-Math.max(Number(pref('backupAt')),g.created)>week;
+const tools=()      =>({btn,icon,short,voice:canHear(),backup:needsBackup(),now:now()});
+// Count only attentive time: a card left open adds at most twenty seconds.
+function touchTrail(){
+  const time=Date.now();
+  if(lastTouch)today(road(),now()).sec+=Math.min(20,Math.max(0,Math.round((time-lastTouch)/1000)));
+  lastTouch=time;
+}
+function firstTap(){
+  wake();
+  if(primed)return;
+  primed=true;
+  void navigator.storage?.persist?.().catch(()=>false);
+  // Some phones only allow speech that begins with a tap. A silent word unlocks it.
+  if(soundOn&&japaneseVoice())try{const u=new SpeechSynthesisUtterance('あ');u.volume=0;speechSynthesis.speak(u)}catch{}
+}
+function preload(){
+  const card=g.trail?.run?.card;if(card?.kind!=='wild'||card.result)return;
+  const img=new Image();img.crossOrigin='anonymous';img.src=pokeSources(card.id,card.shiny,true)[0];
 }
 function speaker(id       ){
   return btn('speak-'+id,icon('audio')+'<span class="sr">Play Japanese pronunciation</span>',false,'speaker');
@@ -1711,7 +2371,7 @@ function showReturn(){
   welcomeTimer=window.setTimeout(()=>{if(!expanded){welcome=undefined;if(!blocked)updateFragment($('homecoming'),'')}},5000);
 }
 function arrival(){
-  if(!welcome)return '';
+  if(!welcome||tab===TRAIL)return '';
   const w=welcome;
   return '<section class="arrival">'+btn('arrival',icon('leaf')+'Welcome back · +'+fmt(w.rp/UNIT)+' RP'+icon('next'),false,'arrivalMain')+
     (expanded?'<div class="trip"><p>'+delay(w.duration/1000)+' away · +'+fmt(w.pd)+' PD · '+dueText(summary().due)+'</p>'+closeBtn('dismissWelcome','Dismiss welcome')+'</div>':'')+'</section>';
@@ -1725,7 +2385,7 @@ function recoveryLine(o      ){
 }
 function debrief(){
   const o=hasOffer();
-  if(!o||pref('dismiss.'+receiptKey())||tab===1&&(panel==='offers'||panel==='review'&&n.pending||part))return '';
+  if(!o||tab===TRAIL||pref('dismiss.'+receiptKey())||tab===1&&(panel==='offers'||panel==='review'&&n.pending||part))return '';
   return '<div class="floatOffer">'+btn('viewOffer',recoveryLine(o),false,'chipAction')+closeBtn('dismiss','Dismiss Debrief chip')+'</div>';
 }
 function recoveryHeader(){
@@ -1741,10 +2401,17 @@ function wallet(){
     '<b>'+short(v          )+'</b><small>'+String(k).toUpperCase()+'</small></div>').join('');
 }
 function hero(){
-  return '<div class="land"><div class="scene"><div class="eyebrow">Region '+String(s.meta.region+1).padStart(2,'0')+' <span>·</span> Day <span id="day"></span></div><h1>'+region.label+'</h1></div></div>'+
+  return '<div class="land"><div class="scene"><div class="eyebrow">Region '+String(s.meta.region+1).padStart(2,'0')+' <span>·</span> Day <span id="day"></span></div><h1>'+region.label+'</h1><div id="walkers" aria-hidden="true"></div></div></div>'+
     '<div class="stats"><strong>'+icon('up')+'<span id="rate">'+rateText()+'</span></strong>'+
     btn('info',icon('time')+'<span id="clock">'+clockText()+'</span>'+icon('info'),false,'plain clock')+'</div>'+
     '<div id="clockHelp" class="explain" role="tooltip" hidden></div>';
+}
+// The latest arrivals and one shiny keep the cabin company.
+function walkers(){
+  const t=g.trail;if(!t)return '';
+  const here=Object.keys(t.caught).filter(id=>vocab.some(i=>i.id===id)),sparkly=t.shiny.filter(id=>here.includes(id)).at(-1);
+  const recent=[...new Set([...(t.run?.haul??[]).map(h=>h.id).reverse(),...here.reverse()])].filter(id=>id!==sparkly&&here.includes(id));
+  return [...sparkly?[sparkly]:[],...recent].slice(0,4).map((id,i)=>poke(byId(id)        ,{shiny:t.shiny.includes(id),classes:'walker w'+i})).join('');
 }
 function rateText(){
   const rate=s.automated*(s.focusUntil>s.now?B(c.bonuses.focus.multiplier):1n);
@@ -1859,13 +2526,24 @@ function practiceParts(){
     '<div class="quizFoot">'+btn('leavePart','Exit practice',false,'plain')+'</div></div>';
 }
 function feedback(right        ){
-  return '<div role="status" class="result '+(right?'right':'wrong')+'">'+(right?'✓ Correct':'✕ Try again next time')+'</div>';
+  return '<div role="status" class="result '+(right?'right':'wrong')+'">'+(right?'✓ Correct':'✕ Not this time')+'</div>';
+}
+// Put the picked answer beside the right one. The marked characters are the lesson.
+function slip(q       ){
+  if(q.result!==false||q.picked===undefined)return '';
+  const term=termById.get(q.id),find=(x            )=>answer(x        ,q.mode)===q.picked;
+  if(term){
+    const other=terms.find(t=>find(t));
+    return other?'<p class="slip">You picked <b lang="ja">'+other.written+'</b> · '+other.reading+' · '+other.meaning+'</p>':'';
+  }
+  const other=vocab.find(find);
+  return other?compare(other,byId(q.id)        ):'';
 }
 function quizHeading(){
   const r=n.pending;
   if(part||!r)return '<strong>Word parts</strong><small>Free practice</small>';
   const guest=r.preview&&r.practice,paid=r.questions[r.at].released!==undefined;
-  const title=guest?'Guest Pokémon':r.preview?(cardStudy?'Card terms':'Meet the names'):r.debrief||paid?'Debrief':r.partner?'Partner training':r.practice?'Practice':'Review';
+  const title=r.questions[r.at].again?'Once more':guest?'Guest Pokémon':r.preview?(cardStudy?'Card terms':'Meet the names'):r.debrief||paid?'Debrief':r.partner?'Partner training':r.practice?'Practice':'Review';
   const count=r.questions.length;
   return '<div><strong>'+title+'</strong><small>'+(r.preview?(guest?'1 new':count+(cardStudy?(count===1?' term':' terms'):(count===1?' name':' names'))):(r.at+1)+' / '+count)+'</small></div>'+bar(r.preview?0:r.at+1,count);
 }
@@ -1889,7 +2567,7 @@ function session(){
   if(q.result!==undefined){
     const reward=q.released===undefined?'':'<p class="earnedRP">'+(q.result?'+'+cycleLabel(q.released).slice(1)+' recovered'+(s.receipt?'':' · Complete'):'No RP this time · Your progress is safe')+'</p>';
     const info=!word(item.id)?'<p>Guest Pokémon · No review scheduled</p>':r.practice?'':'<p>Next review in '+delay(Math.max(0,word(item.id) .due-now()))+'</p>';
-    return '<div class="quizScreen feedbackScreen"><div class="answerBody">'+feedback(q.result)+reward+quizCard(item)+progressNote(q)+info+'</div>'+
+    return '<div class="quizScreen feedbackScreen"><div class="answerBody">'+feedback(q.result)+slip(q)+(q.picked!==undefined&&q.result===false&&!termById.has(item.id)?'':quizCard(item))+(q.again?'':reward+progressNote(q)+info)+(q.result===false&&!q.again?'<p>You will see it once more this round.</p>':'')+'</div>'+
       '<div class="actionDock">'+btn('continue',(r.debrief?'Continue Debrief':r.at+1===r.questions.length?'Finish round':'Next')+' '+icon('next'),false,'wide')+'</div>'+foot+'</div>';
   }
   const term=termById.get(item.id);
@@ -1900,7 +2578,7 @@ function session(){
   const prompt=hear?'<div class="listenBackup" '+(canListen?'hidden':'')+'>'+backup+'</div>':variant==='mark'||variant==='recall'?mark(item,'art',true):variant==='both'?mark(item,'art',true)+'<h1>'+item.meaning+'</h1>':
     variant==='english'?'<h1>'+item.meaning+'</h1>':'<h1 lang="ja" class="'+(variant==='spaced'?'spaced':'')+'">'+item.kana+'</h1>';
   const cue=canListen?(variant==='listenMark'?'Listen and choose the Pokémon':'Listen and choose the kana'):variant==='chooseMark'||variant==='listenMark'?'Choose the Pokémon':q.mode==='kanaToRomaji'?'Choose the romaji reading':q.mode==='nameToKana'?'Choose the kana':'Choose the English name';
-  return '<div class="quizScreen promptScreen"><article class="lesson question" data-variant="'+variant+'"><p>'+cue+'</p>'+prompt+speaker(item.id)+'</article>'+
+  return '<div class="quizScreen promptScreen"><article class="lesson question" data-variant="'+variant+'"><p>'+cue+'</p>'+prompt+(q.mode==='kanaToRomaji'?'':speaker(item.id))+'</article>'+
     '<div class="choices">'+q.choices.map((x,j)=>{
       const opt=vocab.find(i=>answer(i,q.mode)===x) ;
       const option=variant==='chooseMark'||variant==='listenMark'?mark(opt,'art',true):q.mode==='nameToKana'?kanaChoice(x):x;
@@ -1961,17 +2639,16 @@ function row(i       ){
     '<div class="milestone">'+bar(0,1)+'<small></small></div>'+btn('hire-'+i,manager,true,'wide soft hire')+'</article>';
 }
 function guide(){
-  return '<div class="guide">'+icon('bolt')+'<div><b></b><p></p></div></div>';
+  return '<div class="guide">'+icon('bolt')+'<div class="grow"><b></b><p></p>'+bar(0,100)+'</div></div>';
 }
 function refreshStation(){
   const v=summary(),q=$('queueText'),resume=!!n.pending;
   label(q,resume?'Resume round':v.fresh?v.fresh+(' new '+(cardStudy?'term':'name')+(v.fresh===1?'':'s'))+' · about '+v.fresh*10+' s':v.due?dueText(v.due):'All caught up');
   label($('queueSub'),resume?'Continue in Study':v.due?(v.fresh?dueText(v.due)+' first':'Review in Study'):v.fresh?'All caught up on reviews':v.next?'Next review in '+delay(v.next-now()):'Practice in Study');
   const guide=document.querySelector('.guide') ;
-  label(guide.querySelector('b') ,s.managed[0]?'Next objective':'Getting started');
-  label(guide.querySelector('p') ,!s.count[0]?'Start your first survey. The notebook pays 5 RP after five seconds.':
-    !s.managed[0]?s.rp>=15n?'Hire the first manager to earn while you’re away.':'Finish three surveys and save 15 RP to hire your manager.':
-    s.count[0]<5?'Reach five notebooks to double their rate and earn 2 PD.':s.count[0]<10?'Ten managed notebooks unlock the camera trap.':'Open the Atlas to build facilities and file your habitat pages.');
+  const target=goal(s,short,g.atlas,now(),n.words);
+  label(guide.querySelector('b') ,target.title);label(guide.querySelector('p') ,target.text);
+  setBar(guide.querySelector('progress') ,Math.round(target.part*100),100);
   for(const size of [1,5,0])control('qty-'+size).classList.toggle('sel',size===qty);
   const list=$('rows');
   for(let i=0;i<s.count.length;i++){
@@ -2034,9 +2711,13 @@ function refreshOffers(){
     label(button,b[key].costKP+' KP');unavailable(button,off||!s.managed.some(Boolean)||s.kp<B(b[key].costKP));
   }
 }
+function owned(item     ){
+  const t=road(),times=t.caught[item.id]??0;if(!times)return '';
+  return '<div class="owned">'+poke(item,{shiny:t.shiny.includes(item.id)})+'<p>Caught '+times+(times===1?' time':' times')+(t.shiny.includes(item.id)?' · ✦ Shiny':'')+'</p></div>';
+}
 function dex(){
   const stats=updateMastery(g),parts=partList(),current=vocab.find(x=>x.id===selected);
-  const header='<div class="section"><h2>Regional Dex</h2><b>'+stats.mastered+' / '+vocab.length+'</b></div>'+
+  const header='<div class="section"><h2>Regional Dex</h2><b>'+caughtIn(road(),vocab.map(i=>i.id))+' / '+vocab.length+' caught</b></div>'+
     subnav(['dex','bank','cards'],['Collection','Word bank · '+parts.length,'Card terms'],collection,'collection');
   if(collection==='cards')return header+cardDex();
   if(collection==='bank')return header+(parts.length?btn('parts','Practice word parts',parts.length<2,'wide'):'<p>Meet new names in Study to collect word parts here.</p>')+
@@ -2049,15 +2730,16 @@ function dex(){
     '<details><summary>How mastery works</summary><p>Get all three question types right on scheduled reviews and reach stage 3. Each first mastery unlocks a new name.</p><p>After that, a miss or reveal costs 25 points. A correct answer restores 25. Your badge, unlocked names and RP bonus are permanent. Regional mastery averages every name, including unseen ones.</p></details></article>'+
     (!stats.mastered||(!current&&g.partner)?partner():'')+
     (!current&&stats.mastered&&!g.partner?'<p class="partnerHelp">Tap any Mastered or Gold name to choose a field partner and train together.</p>':'')+
-    (current&&word(current.id)?'<section id="entry">'+vocabulary(current)+
+    (current&&!word(current.id)&&road().caught[current.id]?'<section id="entry">'+owned(current)+vocabulary(current)+'<p class="partnerHelp">Caught on the Trail. Its name joins your reviews when a learning place opens.</p></section>':'')+
+    (current&&word(current.id)?'<section id="entry">'+owned(current)+vocabulary(current)+
     meter(current.id)+'<p>'+(word(current.id) .due<=now()?'Due now':'Review in '+delay(word(current.id) .due-now()))+'</p>'+
     (word(current.id) .rank>=2?
       (g.partner===current.id?partner()+'<p class="partnerHelp">Choose another Mastered or Gold name below to switch partners.</p>':
       '<p class="partnerHelp">Train with '+current.meaning+' and up to two of your weakest names. Practice can restore lost mastery. No KP or review changes.</p>'+
       btn('partner-'+current.id,g.partner?'Switch to '+current.meaning:'Choose partner',false,'wide')):'')+'</section>':'')+
     '<div class="dex">'+vocab.map(i=>{
-      const w=word(i.id),rank=w?.rank??-1;
-      return btn('dex-'+i.id,mark(i,'art',false,rank<1)+'<b>'+(rank<0?(next.includes(i.id)?'Ready':'Unseen'):i.meaning)+'</b><small>'+(w?(g.partner===i.id?'★ ':'')+labels[w.rank]+' · '+masteryPercent(w)+'%':next.includes(i.id)?'In Study':'—')+'</small>',!w,'tile rank'+rank)
+      const w=word(i.id),rank=w?.rank??-1,times=road().caught[i.id]??0,shiny=road().shiny.includes(i.id);
+      return btn('dex-'+i.id,(shiny?poke(i,{shiny,moving:false,classes:'mini'}):mark(i,'art',false,!times&&rank<1))+'<b>'+(rank<0&&!times?(next.includes(i.id)?'Ready':'Unseen'):i.meaning)+'</b><small>'+(w?(g.partner===i.id?'★ ':'')+labels[w.rank]+' · '+masteryPercent(w)+'%':times?'Caught ×'+times:next.includes(i.id)?'In Study':'—')+'</small>',!w&&!times,'tile rank'+rank+(times?' got':'')+(shiny?' shiny':''))
     }).join('')+'</div>';
 }
 const facility                             ={
@@ -2143,8 +2825,8 @@ function popup(){
     '<div class="lesson"><div class="eyebrow">'+elapsed(r.sec).slice(3)+' · '+(ledgerIndex+1)+' / '+rows.length+'</div><h3>'+r.action+'</h3><h2>'+fmt(v[2])+' RP</h2><p>+'+fmt(v[0])+' earned · '+fmt(v[1])+' spent</p><p>'+fmt(v[3])+' RP/s · '+v[4]+' PD</p></div>'+
     '<div class="split">'+btn('prev','Previous',ledgerIndex===0,'soft')+btn('next','Next entry',ledgerIndex===rows.length-1)+'</div>'+btn('last','Jump to 30:00',false,'textbtn'));
   if(overlay==='backup')return dialog('Save & restore','<p>Keep a copy of your station, study progress and current round. Save version 3 · economy '+c.balanceVersion+'</p>'+
-    btn('copy','Copy save to clipboard',false,'wide')+'<p id="copyStatus" role="status"></p><textarea readonly hidden aria-label="Copy this save" id="manual"></textarea>'+
-    '<label for="paste">Restore a backup</label><textarea id="paste" placeholder="Paste your save here" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="1000000"></textarea>'+
+    btn('download',icon('save')+'Save a backup file',false,'wide')+btn('copy','Copy save to clipboard',false,'wide soft')+'<p id="copyStatus" role="status"></p><textarea readonly hidden aria-label="Copy this save" id="manual"></textarea>'+
+    '<label class="importPack">Open a backup file<input type="file" accept=".json,application/json,text/plain" id="backupFile"></label><label for="paste">Or paste a backup</label><textarea id="paste" placeholder="Paste your save here" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="1000000"></textarea>'+
     '<p class="warning" id="problem" role="alert"></p>'+btn('check','Check backup',false,'wide soft'));
   if(overlay==='restore'){
     const data=inspectSave(draft);
@@ -2156,7 +2838,12 @@ function popup(){
   if(overlay==='trade')return dialog('Trade max','<p>'+fmt(offer.count)+(offer.count===1n?' analysis':' analyses')+' at '+fmt(offer.price)+' RP each</p>'+
     '<article class="lesson"><div class="eyebrow">Fossil Lab</div><h2>+'+fmt(offer.pd)+' PD</h2><p>Spend '+fmt(offer.total)+' RP · '+fmt(s.rp-offer.total)+' RP left at quote</p></article>'+
     '<div class="split">'+btn('close','Cancel',false,'soft')+btn('confirm','Confirm trade')+'</div>');
+  const log=(g.trail?.log??[]).filter(d=>d.runs||d.read).slice(-14).reverse();
   return dialog('Settings','<p>Theme follows your device automatically.</p>'+
+    btn('toggleSound','Sound <b>'+(soundOn?'On':'Off')+'</b>',false,'wide soft')+
+    (canBuzz()?btn('toggleBuzz','Vibration <b>'+(buzzOn?'On':'Off')+'</b>',false,'wide soft'):'')+
+    '<details class="origin"><summary>'+icon('history')+'Your last walks'+icon('next')+'</summary>'+(log.length?log.map(d=>'<p>'+new Date((d.day*86400-9*3600)*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Tokyo'})+' · '+d.runs+(d.runs===1?' walk':' walks')+' · '+Math.round(d.sec/60)+' min · '+d.read+' names read</p>').join(''):'<p>Your daily walks, minutes and names read will appear here. They stay on this device.</p>')+'</details>'+
+    '<details class="origin"><summary>'+icon('star')+'How the odds work'+icon('next')+'</summary><p>Every meeting has a 1 in '+SHINY_ODDS+' chance to be shiny. If '+(SHINY_SURE-1)+' pass without one, the next is certain. Common, uncommon, rare and legendary start at '+weights.slice(0,3).join(', ')+' and '+weights[3]+' in 100. A combo of 10 makes the last two 2.5 times as likely to be drawn, and the cave triples them. Reviews that are due come first, whatever their rarity.</p></details>'+
     '<p>Each first mastery unlocks another name in Study. No daily limit.</p>'+
     btn('toggleListen','Listen and choose <b>'+(listening?'On':'Off')+'</b>',false,'wide soft')+
     '<p id="voiceHint">'+(japaneseVoice()?'Japanese voice ready · Pokémon names':'No Japanese voice available. Install a Japanese voice to use listening questions.')+'</p>'+
@@ -2165,10 +2852,16 @@ function popup(){
     btn('backup',icon('save')+' Save & restore',false,'mode')+btn('ledger',icon('history')+' Opening ledger',false,'mode')+
     '<p>Word origins adapted from Bulbapedia contributors · <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noopener">CC BY-NC-SA 2.5</a></p>');
 }
+function downloadBackup(){
+  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([exportSave(g)],{type:'application/json'}));
+  link.href=url;link.download='kotoba-quest-'+new Date().toISOString().slice(0,10)+'.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  pref('backupAt',String(Date.now()));$('copyStatus').textContent='Backup file saved to your downloads.';
+}
 async function copyBackup(){
   const area=$('manual')                       ,status=$('copyStatus'),text=exportSave(g);
   area.hidden=true;
-  try{await navigator.clipboard.writeText(text);status.textContent='Save copied. Store it somewhere safe.'}
+  try{await navigator.clipboard.writeText(text);pref('backupAt',String(Date.now()));status.textContent='Save copied. Store it somewhere safe.'}
   catch{area.hidden=false;area.value=text;area.focus();area.select();status.textContent='Clipboard unavailable. Copy the selected text below.'}
 }
 // The shell, header, nav and live controls stay mounted. Only explicit
@@ -2180,7 +2873,7 @@ function updateFragment(node        ,markup       ){
   node.innerHTML=markup;fragments.set(node,markup);
 }
 function shell(){
-  const nav=tabs.map((t,i)=>btn('tab-'+i,icon(t.toLowerCase())+t+(i===1?'<span id="due"></span>':''))).join('');
+  const nav=order.map(i=>[tabs[i],i]         ).map(([t,i])=>btn('tab-'+i,icon(t.toLowerCase())+t+(i===1?'<span id="due"></span>':''))).join('');
   $('app').innerHTML='<div class="shell" id="shell"><header><div class="head"><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjMwIiBmaWxsPSIjMTIzZTM3Ii8+PGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNDMiIHN0cm9rZT0iI2ZmZGI4MiIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIi8+PGNpcmNsZSBjeD0iNzciIGN5PSI0OCIgcj0iMTMiIGZpbGw9IiNmZmJmNTgiLz48cGF0aCBkPSJNMjQgNzhMNTIgNDMgNzggNzQgOTEgNjIgMTA1IDc4UTcxIDExMSAyNCA3OCIgZmlsbD0iIzliZGRhZCIvPjxwYXRoIGQ9Ik0yNiA4MlE0OSA2NiA2NiA4MFQxMDMgNzhRNjkgMTM2IDI2IDgyWiIgZmlsbD0iIzNjOTU4MCIvPjxwYXRoIGQ9Ik0zOSA4OFE2NCA2OSA4OCA4Nk00OSA5NVE2NCA4NCA4MCA5NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZlZGJhIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" width="30" height="30" alt="Kotoba Quest emblem"><span>Kotoba Quest</span></div>'+
     '<div id="quizTitle"></div><div id="wallet">'+wallet()+'</div><div class="tools">'+btn('ledger',icon('history')+'<span>Ledger</span>',false,'plain')+btn('backup',icon('save')+'<span>Save</span>',false,'plain')+btn('settings',icon('settings')+'<span class="sr">Settings</span>',false,'plain')+closeBtn('exitQuiz','Close study')+'</div></div></header>'+
     '<div id="homecoming" aria-live="polite"></div><main><aside>'+hero()+'<div id="stationInfo"></div></aside>'+
@@ -2206,11 +2899,13 @@ function floaters(){
 function render(){
   if(blocked){$('app').innerHTML='<div class="dialog"><h2>Save paused</h2><p id="error"></p><button data-act="reload">Reload</button></div>';$('error').textContent=blocked;return}
   if(!$('shell'))shell();
+  if(tab===TRAIL)ready();
+  document.body.classList.toggle('trailing',tab===TRAIL);
   const r=n.pending,active=tab===1&&(panel==='review'&&!!r||!!part);
   document.body.classList.toggle('studying',active);
   const key=tab===1?part?'parts/'+part.target.jp+'/'+part.reverse+'/'+part.picked:
     active&&r?['quiz',r.questions[0].id,r.at,r.preview,r.questions[r.at].result,r.debrief,!!s.receipt].join('/'):'study/'+panel+'/'+cardStudy:
-    tab===2?'dex/'+collection+'/'+selected+'/'+g.partner:String(tab);
+    tab===TRAIL?trailKey():tab===2?'dex/'+collection+'/'+selected+'/'+g.partner:String(tab);
   if(mounted!==key){
     const changedTab=mounted==='0'||tab===0;
     mounted=key;
@@ -2221,7 +2916,8 @@ function render(){
     for(let i=0;i<tabs.length;i++)control('tab-'+i).classList.toggle('current',i===tab);
     $('quizTitle').innerHTML=active?quizHeading():'';
     const keyboard=document.activeElement?.matches(':focus-visible');
-    $('content').innerHTML=[station,study,dex,atlas][tab]();
+    $('content').innerHTML=tab===TRAIL?trailView(road(),s,n,tools(),justWon):[station,study,dex,atlas][tab]();
+    if(tab===TRAIL)trailShown(!!keyboard);
     if(active&&r&&!r.preview&&!part){
       const p=r.questions[r.at];lastVariant=layout(p,word(p.id)?.stage??0);pref('last',lastVariant);
       if(lastVariant.startsWith('listen')&&p.result===undefined&&listening)say(p.id);
@@ -2233,6 +2929,7 @@ function render(){
   }
   $('clockHelp').hidden=!help;
   control('info').setAttribute('aria-expanded',String(help));
+  if(tab===0)updateFragment($('walkers'),walkers());
   floaters();paintOverlay();refreshView();
 }
 function refreshCounters(){
@@ -2261,6 +2958,82 @@ function burst(amount       ){
   const span=document.createElement('span');span.textContent='+'+short(amount)+' RP';$('effects').appendChild(span);
   setTimeout(()=>span.remove(),1150);
 }
+function trailKey(){
+  const t=road(),r=t.run ,k=r.card;
+  return ['trail',t.runs,r.step,!!r.done,k.kind,k.kind==='wild'?k.misses.length+(k.result??''):k.kind==='chest'?k.taps:settled(k),needsBackup()].join('/');
+}
+function trailShown(keyboard        ){
+  const view=document.querySelector             ('.trail') ,card=road().run .card;
+  if(entering){view.classList.add('enter');shownAt=performance.now()}
+  if(!shownAt)shownAt=performance.now();
+  if(card.kind==='wild'&&!card.result&&card.listen&&!card.misses.length&&canHear())say(card.id);
+  if(justWon&&card.kind==='wild'&&card.result==='caught'&&soundOn&&japaneseVoice())voiceTimer=window.setTimeout(()=>{if(tab===TRAIL&&!overlay&&!bg)say(card.id)},CATCH_MS+250);
+  if(keyboard)view.querySelector             ('.option:not(:disabled),[data-act=newRun],[data-act=walk]')?.focus({preventScroll:true});
+  justWon=entering=false;preload();
+}
+function trailAct(k       ,arg       ){
+  const t=road(),card=t.run?.card;
+  if(k==='catch'&&card?.kind==='wild'){
+    const right=answerWild(s,n,t,card.choices[Number(arg)],performance.now()-shownAt,now());
+    updateMastery(g);justWon=right;
+    play(right?(card.shiny?'shiny':'catch'):card.result?'fled':'miss',t.run .combo);
+  }else if(k==='walk'){
+    walkOn(c,n,t,now(),s.meta.region,Math.random,canHear());entering=true;play(t.run .done?'camp':'step');
+  }else if(k==='newRun'){startRun(c,n,t,now(),s.meta.region,Math.random,canHear());entering=true;play('step')}
+  else if(k==='berry'){pickBerry(t);play('berry')}
+  else if(k==='chest'){justWon=tapChest(s,t);play(justWon?'chest':'tap')}
+  else if(k==='path'){pickPath(t,arg        );play('berry')}
+  else if(k==='rest'){tab=0;window.scrollTo(0,0)}
+  else return false;
+  return true;
+}
+// Slide the old card out before the next one is drawn.
+function stepOn(){
+  const run=g.trail?.run;
+  if(moving||overlay||blocked||tab!==TRAIL||!run)return;
+  if(!run.done&&!settled(run.card)&&run.card.kind!=='wild')return nudge();
+  const view=document.querySelector             ('.trail');
+  moving=true;view?.style.removeProperty('--drag');view?.classList.add('leave');
+  setTimeout(()=>{moving=false;if(tab===TRAIL)safe(run.done?'newRun':'walk')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:170);
+}
+function nudge(){
+  const view=document.querySelector             ('.trail');if(!view)return;
+  view.style.removeProperty('--drag');view.classList.remove('nudge');void view.offsetWidth;view.classList.add('nudge');
+}
+let grip                                                      ,ateClick=0,wheelAt=0;
+document.addEventListener('pointerdown',e=>{
+  const card=(e.target           ).closest?.('.trail');
+  if(!card||overlay||moving||!e.isPrimary||(e.target           ).closest('.camp'))return;
+  grip={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+});
+document.addEventListener('pointermove',e=>{
+  if(!grip||e.pointerId!==grip.id)return;
+  const dy=e.clientY-grip.y;
+  if(!grip.moved&&Math.abs(dy)<10)return;
+  grip.moved=true;
+  document.querySelector             ('.trail')?.style.setProperty('--drag',(dy<0?dy:dy*.2)+'px');
+});
+function letGo(e             ){
+  if(!grip||e.pointerId!==grip.id)return;
+  const {moved,y,x}=grip,dy=e.clientY-y;grip=undefined;
+  if(!moved)return;
+  ateClick=performance.now();
+  if(e.type==='pointerup'&&dy<-56&&Math.abs(dy)>Math.abs(e.clientX-x))stepOn();
+  else document.querySelector             ('.trail')?.style.removeProperty('--drag');
+}
+// A mouse would otherwise pick up the picture or link under it.
+document.addEventListener('dragstart',e=>{if((e.target           ).closest?.('.trail'))e.preventDefault()});
+document.addEventListener('pointerup',letGo);document.addEventListener('pointercancel',letGo);
+document.addEventListener('wheel',e=>{
+  if(tab!==TRAIL||overlay||e.deltaY<24||(e.target           ).closest?.('.camp'))return;
+  const time=performance.now(),quiet=time-wheelAt>220;wheelAt=time;
+  if(quiet)stepOn();
+},{passive:true});
+document.addEventListener('keydown',e=>{
+  if(tab!==TRAIL||overlay||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(/^[1-4]$/.test(e.key))document.querySelectorAll                   ('.trail .option')[Number(e.key)-1]?.click();
+  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();stepOn()}
+});
 function openStudy(mode      ,extra       ){
   $('toast').classList.remove('show');tab=1;panel='review';part=undefined;openRound(courseRules(),n,now(),s.meta.region,lastVariant,mode,Math.random,extra,listening&&!!japaneseVoice());
 }
@@ -2303,12 +3076,14 @@ function liveTick(){
 function act(action       ){
   if(action==='reload'){location.reload();return}
   if(blocked||bg)return;
+  if(tab===TRAIL&&!overlay)touchTrail();
   if(action.startsWith('speak-')){say(action.slice(6));return}
-  window.speechSynthesis?.cancel();
+  window.speechSynthesis?.cancel();clearTimeout(voiceTimer);
   elapse(g,Date.now());const before=s.rp;
   const [k,arg]=action.split('-'),i=Number(arg);
   if(!overlay&&['panel','tab','summary','begin','practice','train','extra','debrief','parts'].includes(k))roundSummary='';
   if(k!=='info')help=false;
+  if(k==='download'){save();if(!blocked)downloadBackup();return}
   if(k==='copy'){save();if(!blocked)void copyBackup();return}
   if(k==='check'){
     pasted=($('paste')                       ).value;
@@ -2322,6 +3097,9 @@ function act(action       ){
   else if(k==='dismiss'){pref('dismiss.'+receiptKey(),'1');updateFragment($('float'),'');document.body.classList.remove('floating');return}
   else if(k==='exitQuiz'){panel=part?'practice':'break';part=undefined}
   else if(k==='settings')overlay='settings';
+  else if(k==='toggleSound'){soundOn=!soundOn;pref('sound',soundOn?'on':'off');feelSettings(soundOn,buzzOn);wake();play('berry')}
+  else if(k==='toggleBuzz'){buzzOn=!buzzOn;pref('buzz',buzzOn?'on':'off');feelSettings(soundOn,buzzOn);play('tap')}
+  else if(TRAIL===tab&&trailAct(k,arg)){}
   else if(k==='toggleListen'){listening=!listening;pref('listen',listening?'on':'off')}
   else if(k==='toggleWelcome'){quiet=!quiet;pref('welcome',quiet?'off':'on');if(quiet)welcome=undefined}
   else if(k==='summary'){tab=1;part=undefined;panel='review';window.scrollTo(0,0)}
@@ -2365,7 +3143,7 @@ function act(action       ){
   }
   else if(k==='depart'){
     requireOk(overlay==='travel'&&g.atlas&&!n.pending,'Finish your round first');
-    g.s=depart(s,g.atlas,now(),n.words,[...pickedGrants]);delete g.partner;
+    g.s=depart(s,g.atlas,now(),n.words,[...pickedGrants]);delete g.partner;delete g.trail?.run;
     updateMastery(g);commit(g,localStorage);bg=true;location.reload();return;
   }
   else if(k==='offer')s.redeem(arg         ,now());
@@ -2382,19 +3160,21 @@ function act(action       ){
   else if(k==='begin'||k==='practice'){openStudy(k==='practice'?(i===3?'cloze':modes[i]):undefined);window.scrollTo(0,0)}
   else if(k==='leave'&&n.pending?.practice){delete n.pending;panel='practice'}
   else if(k==='continue'){
-    const round=n.pending ,recover=round.debrief,wasRecovery=round.questions[round.at].released!==undefined;
+    const round=n.pending ,recover=round.debrief,wasRecovery=round.questions.some(q=>q.released!==undefined);
     advance(n);
     if(!n.pending){
       if(recover&&s.receipt)openStudy(undefined,s.receipt);
       else if(wasRecovery){panel='review';roundSummary='Debrief complete'}
-      else if(round.partner){panel='practice';roundSummary='Training complete · '+round.questions.filter(q=>q.result).length+' / '+round.questions.length+' correct'}
+      else if(round.partner){panel='practice';roundSummary='Training complete · '+round.questions.filter(q=>q.result&&!q.again).length+' / '+round.questions.filter(q=>!q.again).length+' correct'}
       else if(round.practice&&!round.rewarded){panel='practice';roundSummary='Practice complete'}
       else roundSummary='Round complete · +'+round.paid+' KP';
     }
   }else if(k==='answer'||k==='hint'){
     const r=n.pending ,q=r.questions[r.at];
-    s.kp+=B(submit(courseRules(),n,now(),k==='answer'?q.choices[i]:'',k==='hint',s));updateMastery(g);
+    s.kp+=B(submit(courseRules(),n,now(),k==='answer'?q.choices[i]:'',k==='hint',s));askAgain(n);updateMastery(g);
+    play(q.result?'berry':'miss');
   }
+  if(tab===TRAIL)ready();
   save();render();
   if(['start','buy','hire'].includes(k)){
     const node=$('rows').children[k==='start'?0:i];
@@ -2402,9 +3182,12 @@ function act(action       ){
   }
   if(['dex','fromBank','showPartner','partner'].includes(k))$('entry')?.scrollIntoView({block:'nearest'});
   if(k==='fromBank')$('entry')?.querySelector('details')?.setAttribute('open','');
+  if(['buy','hire','start'].includes(k))play('tap');
+  else if(k==='site'||k==='file')play('chest');
   if(s.rp>before)burst(s.rp-before);
 
 }
+document.addEventListener('pointerup',firstTap);document.addEventListener('keydown',firstTap);
 function safe(action       ){
   try{act(action)}catch(e){tip((e         ).message);render()}
 }
@@ -2431,16 +3214,23 @@ window.visualViewport?.addEventListener('scroll',fitKeyboard);
 document.addEventListener('focusin',fitKeyboard);
 document.addEventListener('focusout',fitKeyboard);
 document.addEventListener('input',e=>{if((e.target           ).id==='paste')pasted=(e.target                       ).value});
-document.addEventListener('click',e=>{const b=(e.target           ).closest                   ('button[data-act]');if(b&&!b.disabled&&!b.hasAttribute('aria-disabled'))safe(b.dataset.act )});
+document.addEventListener('click',e=>{if(performance.now()-ateClick<60)return;const b=(e.target           ).closest                   ('button[data-act]');if(b?.dataset.act==='walk'||b?.dataset.act==='newRun'){stepOn();return}if(b&&!b.disabled&&!b.hasAttribute('aria-disabled'))safe(b.dataset.act )});
 document.addEventListener('change',async e=>{
   const input=e.target                    ;
   if(input.id==='course'&&!n.pending){cardStudy=input.value==='cards';pref('course',input.value);roundSummary='';render();$('course')?.focus({preventScroll:true});return}
+  if(input.id==='backupFile'&&input.files?.length){
+    try{
+      const file=input.files[0];if(file.size>1000000)throw Error('This file is too large to be a backup.');
+      pasted=await file.text();inspectSave(pasted);draft=pasted;overlay='restore';render();
+    }catch(err){$('problem').textContent=(err         ).message}
+    return;
+  }
   if(input.id!=='spritePack'||!input.files?.length)return;
   const status=$('spriteStatus');status.textContent='Checking front sprites…';
   try{await installPack(input.files[0]);mounted='';lastDialog='';render();tip('Sprites installed')}
   catch{status.textContent='Could not install this pack. Choose the original PKMN.NETSR4.zip.'}
 });
-function hide(){if(bg||blocked)return;elapse(g,Date.now());bg=true;endings.length=0;save()}
+function hide(){if(bg||blocked)return;lastTouch=0;clearTimeout(voiceTimer);elapse(g,Date.now());bg=true;endings.length=0;save()}
 function resume(){
   if(!bg||document.hidden||blocked)return;
   bg=false;elapse(g,Date.now(),true);showReturn();save();render();
@@ -2449,7 +3239,18 @@ document.addEventListener('visibilitychange',()=>document.hidden?hide():resume()
 window.addEventListener('pagehide',hide);window.addEventListener('pageshow',resume);
 
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&JSON.parse(e.newValue).revision>g.revision){blocked='The station changed in another tab. Reload to use that save.';render()}});
+document.addEventListener('load',e=>{
+  // Sprites vary from 30 to 110 pixels. Scale them by whole pixels, not to one size.
+  const img=e.target;
+  if(!(img instanceof HTMLImageElement)||!img.parentElement?.classList.contains('poke'))return;
+  img.style.setProperty('--w',String(img.naturalWidth));img.parentElement.classList.add('on');
+},true);
 document.addEventListener('error',e=>{
+  if(e.target instanceof HTMLImageElement&&e.target.parentElement?.classList.contains('poke')){
+    const img=e.target,[next,...rest]=(img.dataset.next??'').split(' ').filter(Boolean);
+    if(next){img.dataset.next=rest.join(' ');img.src=next;return}
+    img.hidden=true;(img.nextElementSibling               ).hidden=false;return;
+  }
   if(e.target instanceof HTMLImageElement&&e.target.closest('.mark')){
     const upstream='https://raw.githubusercontent.com/PokeAPI/sprites/master/';
     if(e.target.src.startsWith(upstream)&&navigator.onLine){
@@ -2465,7 +3266,7 @@ window.speechSynthesis?.addEventListener('voiceschanged',()=>{
   if($('voiceHint')&&japaneseVoice())label($('voiceHint'),'Japanese voice ready · Pokémon names');
 });
 showReturn();
-if(!blocked)save();
+if(!blocked){if(tab===TRAIL)ready();save()}
 render();window.setInterval(liveTick,1000);window.setInterval(animateStation,100);
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>tip('Offline cache unavailable. Keep this tab open.'));
 

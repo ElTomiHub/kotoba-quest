@@ -38,7 +38,7 @@ async function setup(width,height,theme,save=pack(g)){
    let seed=79;Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
    if(!localStorage.getItem('kana.fieldwork.v3'))localStorage.setItem('kana.fieldwork.v3',val);
  },[save,spritePack]);
- await p.goto(base);await p.waitForSelector('main');return p;
+ await p.goto(base+'#station');await p.waitForSelector('main');return p;
 }
 const click=(p,key)=>p.locator('[data-act="'+key+'"]').first().click();
 const snap=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('kana.fieldwork.v3')));
@@ -92,7 +92,7 @@ try{
  assert.ok(await off.locator('[data-act="continue"]:focus').count());
  await click(off,'settings');await click(off,'toggleWelcome');await click(off,'close');
  await off.goto(base+'manifest.webmanifest');
- await off.clock.setFixedTime(new Date(time+61000));await off.goto(base);await off.waitForSelector('main');
+ await off.clock.setFixedTime(new Date(time+61000));await off.goto(base+'#station');await off.waitForSelector('main');
  assert.equal(await off.locator('.arrival').count(),0);
  await off.context().close();
  // Test the actual rows and phase after a reload at a non-integral hire time.
@@ -108,7 +108,7 @@ try{
  assert.equal(await live.innerText('.g1 .tap'),'Tap');
  await live.clock.setFixedTime(new Date(time+11873));await click(live,'hire-1');
  await live.goto(base+'manifest.webmanifest');
- await live.clock.setFixedTime(new Date(time+11873+21850));await live.goto(base);
+ await live.clock.setFixedTime(new Date(time+11873+21850));await live.goto(base+'#station');
  await live.waitForSelector('.g1 .fill');
  assert.equal(await live.locator('.g1 .fill').evaluate(el=>el.style.width),'18.5%');
  assert.equal(await live.innerText('.g1 .seconds'),'9s');
@@ -164,6 +164,8 @@ try{
    }
    await click(buddy,'continue');
  }
+ // All three came back once. The second look leaves mastery alone.
+ for(let j=0;j<3;j++){await click(buddy,'hint');await click(buddy,'continue')}
  const done=await snap(buddy);
  assert.equal(done.n.words[0].recall,3);assert.equal(done.s.kp.int,started.s.kp.int);
  assert.deepEqual(done.n.words.map(w=>w.due),started.n.words.map(w=>w.due));

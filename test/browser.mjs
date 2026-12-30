@@ -38,7 +38,7 @@ try{
     }}});
   });
   await p.clock.install({time:new Date(clock)});await jump(0);
-  await p.goto(base);await p.waitForSelector('[data-act=start]');
+  await p.goto(base+'#station');await p.waitForSelector('[data-act=start]');
   assert.equal(await p.title(),'Kotoba Quest');
   assert.equal(await p.locator('.brand').innerText(),'Kotoba Quest');
   await p.evaluate(async()=>{await navigator.serviceWorker.ready});
@@ -68,7 +68,7 @@ try{
     await click('practice-'+j);await correct();await click('leave');
     assert.equal((await snap()).s.kp.int,'4');await fit();
   }
-  await p.goto('about:blank');await jump(28800);await p.goto(base);await p.waitForSelector('.arrival');
+  await p.goto('about:blank');await jump(28800);await p.goto(base+'#station');await p.waitForSelector('.arrival');
   const a=(await snap()).s;
   assert.equal(await p.locator('[role=dialog]').count(),0);
   assert.match(await p.innerText('.arrival'),/Welcome back/);
@@ -135,7 +135,7 @@ try{
   assert.equal((await snap()).s.raw.int,String(lab.s.raw-offer.total*UNIT));
   await p.reload();await p.waitForSelector('main');assert.equal((await snap()).s.analyses,18);
   await ctx.setOffline(false);
-  await p.goto(pathToFileURL('Kotoba-Quest-v0.3.1.html').href);
+  await p.goto(pathToFileURL('Kotoba-Quest.html').href+'#station');
   await click('start');await click('tab-1');await click('panel-practice');await click('practice-2');await correct();
   assert.deepEqual(errs,[]);
   console.log('Chrome OK · ledger, manual to hire, all 3 tap-only modes, resume, offline shell, 8h, Debrief, summary, clipboard stub + denial, invalid version, offline restore, Lab cancel + confirm, 4 widths, standalone');

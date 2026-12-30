@@ -1,10 +1,24 @@
 # Kotoba Quest
 
-**[Play Kotoba Quest](https://eltomihub.github.io/kotoba-quest/)** · v0.3.2
+**[Play Kotoba Quest](https://eltomihub.github.io/kotoba-quest/)** · v0.4.0
 
 Learn katakana and Japanese card vocabulary in short rounds as your research station grows. Read Japanese names, match them to English, then tap the matching romaji reading. All quiz answers are multiple choice, including practice and Debrief. Check in twice a day or play at your own pace.
 
 Progress lives in your browser. To bring a save from Kana Fieldwork v0.3.1, use **Save → Copy save to clipboard** there, then **Save → Restore a backup** here. Existing version-3 saves are upgraded in place.
+
+## The Trail
+
+The game opens on the Trail, a walk of 12 cards. Read or hear a Japanese name to catch the Pokémon, then swipe up. The mouse wheel, arrow keys and keys 1 to 4 also work.
+
+* **First meetings** show the reading above each character. Later meetings hide it.
+* **Due words come first.** A due word's first answer is its normal review. Every other meeting is free and leaves the review dates, stages and mastery alone. The six learning places are unchanged.
+* **A miss** compares both names and gives one more try. A second miss ends the meeting. A shiny gives one extra try.
+* **Shinies** have a 1 in 60 chance, and the 120th meeting in a row without one is certain. **Settings → How the odds work** lists every chance.
+* **A combo** of clean catches raises the odds of rare Pokémon. A berry saves it once.
+* **Camp** ends each walk. **Settings → Your last walks** keeps a private log of walks, minutes and names read.
+* **Return chest.** Clean catches also recover the RP missed while away. The older Debrief remains under **Study → Offers**.
+
+Add `#station` to the address to open on the Station instead. The rules live in **src/trail.ts**, the cards in **src/trailview.ts** and the sounds in **src/feel.ts**. **data/wild.json** holds a rarity and color for each Pokémon, derived from the PokéAPI species table.
 
 ## What's included
 
@@ -12,7 +26,7 @@ This package includes the portable game, an installable PWA, TypeScript source, 
 
 ## Play and keep your progress
 
-Open **Kotoba-Quest-v0.3.1.html** in a modern browser for the portable edition. The filename stays stable for existing file-based saves. It makes no network requests for course data. File-based storage can depend on the browser and file location. Copy your save before moving a file or clearing browser data.
+Open **Kotoba-Quest.html** in a modern browser for the portable edition. The filename stays stable for existing file-based saves. It makes no network requests for course data. File-based storage can depend on the browser and file location. Copy your save before moving a file or clearing browser data.
 
 For the PWA, extract the full archive and run the following in this directory with Node 24.
 
@@ -26,7 +40,7 @@ Open [the station on this computer](http://127.0.0.1:4173/). The server listens 
 
 1. Keep the old files and save until you have confirmed your progress. Close any old tabs. A PWA on the same browser, origin and port reads the same version-3 save. Reload after the new service worker activates if an older copy is still visible.
 2. To move a v0.3 portable save to the new standalone file, keep the old path and name for the new file after backing up the original file, using the same browser and profile. If the browser isolates file storage, open the old game and copy the value of `kana.fieldwork.v3` from the browser's Local Storage panel. The new version accepts that raw JSON.
-3. In v0.3.1, use **Save → Copy save to clipboard**. If the browser denies access, copy the selected text. On the destination, paste into **Restore a backup**, then choose **Check backup**. Review the date and balances before **Replace save**. Copy the destination's current save first if you want to keep it.
+3. Use **Save → Save a backup file**, and **Open a backup file** on the destination. You can also use **Copy save to clipboard**. If the browser denies access, copy the selected text. On the destination, paste into **Restore a backup**, then choose **Check backup**. Review the date and balances before **Replace save**. Copy the destination's current save first if you want to keep it.
 
 A backup has format `kana-fieldwork`, backup version 1, game version 3 and economy version 0.3.2. This build also imports economy 0.3.0. It includes the pending question and already-awarded answers. It contains no executable content, account credentials or external account link. Local backups are editable, unencrypted game data. Validation checks compatibility and structural integrity. A backup is not proof of fair play.
 
@@ -93,6 +107,7 @@ For the optional browser and static checks, install the development dependencies
 npm install
 npm run typecheck
 node test/browser.mjs
+node test/trail.mjs
 node test/layout.mjs ../study-captures
 node test/visual.mjs ../kotoba-captures
 ```

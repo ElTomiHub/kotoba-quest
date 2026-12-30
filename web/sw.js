@@ -1,9 +1,9 @@
 const CACHE='__CACHE__',ASSETS=__FILES__;
-const ART='kotoba-quest.art.v1';
+const ART='kotoba-quest.art.v2';
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   const keys=await caches.keys();
-  await Promise.all(keys.filter(k=>k.startsWith('kotoba-quest-')&&k!==CACHE).map(k=>caches.delete(k)));
+  await Promise.all(keys.filter(k=>(k.startsWith('kotoba-quest-')||k.startsWith('kotoba-quest.art.'))&&k!==CACHE&&k!==ART).map(k=>caches.delete(k)));
   await self.clients.claim();
 })()));
 self.addEventListener('fetch',e=>{
@@ -16,7 +16,8 @@ self.addEventListener('fetch',e=>{
       const hit=await cache.match(e.request);if(hit)return hit;
       try{
         const res=await fetch(e.request);
-        if(res.ok||res.type==='opaque')await cache.put(e.request,res.clone()).catch(()=>{});
+        // An opaque reply can hide an error page. Only keep a picture we know loaded.
+        if(res.ok)await cache.put(e.request,res.clone()).catch(()=>{});
         return res;
       }catch{return Response.error()}
     })());return;

@@ -1,12 +1,16 @@
 import {B,UNIT,released,type Offer,type Bonus,sites,type Site,config,requireOk} from './engine.ts';
 import {KEY,unpack,elapse,commit,fresh,updateMastery,exportSave,inspectSave,restoreSave,type Game} from './save.ts';
 import {rows as expected,ledger} from './ledger.ts';
-import {answer,submit,advance,items,visit,pauseDebrief,proposals,type Extra,type Mode,type Prompt} from './study.ts';
+import {answer,submit,advance,askAgain,items,visit,pauseDebrief,proposals,type Extra,type Mode,type Prompt} from './study.ts';
 import {openRound,layout,drill,bank} from './presentation.ts';
 import {cycle,cycleLabel,hireTimes,rowRate} from './cycles.ts';
-import {mark,installPack,spriteSource} from './marks.ts';
+import {mark,poke,pokeSources,installPack,spriteSource} from './marks.ts';
 import {type Item} from './study.ts';
 import {cardConfig,cardCourse,terms,termById,ruby,type Term} from './cards.ts';
+import {startRun,walk as walkOn,answerWild,pickBerry,tapChest,pickPath,settled,today,trail,caughtIn,RUN,SHINY_ODDS,SHINY_SURE,weights,type Path} from './trail.ts';
+import {trailView,compare,type Tools} from './trailview.ts';
+import {goal} from './goal.ts';
+import {play,wake,feelSettings,canBuzz,CATCH_MS} from './feel.ts';
 import {labels,masteryPercent,bind,book,depart,permit,grantMenu} from './progression.ts';
 const rows:typeof expected=[];
 ledger(config(),'plain',true,rows);
@@ -17,6 +21,7 @@ const paths:Record<string,string>={
  info:'M21 12a9 9 0 11-18 0 9 9 0 0118 0M12 11v5M12 8v.4',
  settings:'M4 7h9m4 0h3M4 17h3m4 0h9M17 7a2 2 0 11-4 0 2 2 0 014 0M11 17a2 2 0 11-4 0 2 2 0 014 0',
  reading:'M4 6h16M4 12h16M4 18h8m3 0 2 2 4-5',
+ trail:'M4 21c0-5 14-5 14-10S8 7 8 3M4 21h4M15 3l3 3-3 3',
  station:'M3 20h18M5 20V10l7-6 7 6v10M2 12l10-9 10 9M10 20v-6h4v6',
  study:'M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14',
  dex:'M4 5a2 2 0 012-2h14v18H6a2 2 0 01-2-2zM8 3v18M11 15c6 0 6-4 6-7-4 0-7 2-6 7z',
@@ -48,9 +53,10 @@ const elapsed=(seconds:number)=>[Math.floor(seconds/3600),Math.floor(seconds/60)
 const delay=(sec:number)=>sec>=86400?Math.ceil(sec/86400)+'d':sec>=3600?Math.ceil(sec/3600)+'h':sec>=60?Math.ceil(sec/60)+' min':Math.ceil(sec)+'s';
 const btn=(key:string,label:string,disabled=false,classes='')=>'<button type="button" data-act="'+key+'" class="'+classes+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
 const bar=(n:number,d:number)=>'<progress value="'+Math.min(n,d)+'" max="'+d+'"></progress>';
-const tabs=['Station','Study','Dex','Atlas'],modes:Mode[]=['kanaToName','nameToKana','kanaToRomaji'];
+const tabs=['Station','Study','Dex','Atlas','Trail'],order=[4,0,1,2,3],TRAIL=4,modes:Mode[]=['kanaToName','nameToKana','kanaToRomaji'];
 const modeLabels=['Kana → English','English → Kana','Choose the romaji'];
-let tab=0,qty=1,overlay='',ledgerIndex=0,tipTimer=0,blocked='',selected='',savedAt=0,bg=document.hidden;
+// The game opens on a playable card. Add #station to the address to start at the station.
+let tab=location.hash==='#station'?0:TRAIL,qty=1,overlay='',ledgerIndex=0,tipTimer=0,blocked='',selected='',savedAt=0,bg=document.hidden;
 let g:Game;
 try{const raw=localStorage.getItem(KEY);g=raw?unpack(raw):fresh();elapse(g,Date.now(),true);updateMastery(g)}
 catch(e){blocked='Could not open the local save. '+String(e);g=fresh()}
@@ -77,6 +83,38 @@ const dueTotal=()=>visit(c,n,now(),s.meta.region).due+visit(cardRules,n,now(),s.
 let listening=pref('listen')==='on';
 function japaneseVoice(){
   return window.speechSynthesis?.getVoices().find(v=>/^ja([-_]|$)/i.test(v.lang));
+}
+let soundOn=pref('sound')!=='off',buzzOn=pref('buzz')!=='off';
+feelSettings(soundOn,buzzOn);
+let justWon=false,entering=false,moving=false,shownAt=0,lastTouch=0,voiceTimer=0,primed=false;
+const road=()=>g.trail??=trail();
+const canHear=()=>listening&&!!japaneseVoice();
+// Walking reads one card at a time. Each is saved before it appears.
+function ready(){
+  const t=road();
+  if(!t.run)startRun(c,n,t,now(),s.meta.region,Math.random,canHear());
+  return t;
+}
+const week=7*86400000;
+const needsBackup=()=>Object.keys(g.trail?.caught??{}).length>=10&&Date.now()-Math.max(Number(pref('backupAt')),g.created)>week;
+const tools=():Tools=>({btn,icon,short,voice:canHear(),backup:needsBackup(),now:now()});
+// Count only attentive time: a card left open adds at most twenty seconds.
+function touchTrail(){
+  const time=Date.now();
+  if(lastTouch)today(road(),now()).sec+=Math.min(20,Math.max(0,Math.round((time-lastTouch)/1000)));
+  lastTouch=time;
+}
+function firstTap(){
+  wake();
+  if(primed)return;
+  primed=true;
+  void navigator.storage?.persist?.().catch(()=>false);
+  // Some phones only allow speech that begins with a tap. A silent word unlocks it.
+  if(soundOn&&japaneseVoice())try{const u=new SpeechSynthesisUtterance('あ');u.volume=0;speechSynthesis.speak(u)}catch{}
+}
+function preload(){
+  const card=g.trail?.run?.card;if(card?.kind!=='wild'||card.result)return;
+  const img=new Image();img.crossOrigin='anonymous';img.src=pokeSources(card.id,card.shiny,true)[0];
 }
 function speaker(id:string){
   return btn('speak-'+id,icon('audio')+'<span class="sr">Play Japanese pronunciation</span>',false,'speaker');
@@ -145,7 +183,7 @@ function showReturn(){
   welcomeTimer=window.setTimeout(()=>{if(!expanded){welcome=undefined;if(!blocked)updateFragment($('homecoming'),'')}},5000);
 }
 function arrival(){
-  if(!welcome)return '';
+  if(!welcome||tab===TRAIL)return '';
   const w=welcome;
   return '<section class="arrival">'+btn('arrival',icon('leaf')+'Welcome back · +'+fmt(w.rp/UNIT)+' RP'+icon('next'),false,'arrivalMain')+
     (expanded?'<div class="trip"><p>'+delay(w.duration/1000)+' away · +'+fmt(w.pd)+' PD · '+dueText(summary().due)+'</p>'+closeBtn('dismissWelcome','Dismiss welcome')+'</div>':'')+'</section>';
@@ -159,7 +197,7 @@ function recoveryLine(o:Offer){
 }
 function debrief(){
   const o=hasOffer();
-  if(!o||pref('dismiss.'+receiptKey())||tab===1&&(panel==='offers'||panel==='review'&&n.pending||part))return '';
+  if(!o||tab===TRAIL||pref('dismiss.'+receiptKey())||tab===1&&(panel==='offers'||panel==='review'&&n.pending||part))return '';
   return '<div class="floatOffer">'+btn('viewOffer',recoveryLine(o),false,'chipAction')+closeBtn('dismiss','Dismiss Debrief chip')+'</div>';
 }
 function recoveryHeader(){
@@ -175,10 +213,17 @@ function wallet(){
     '<b>'+short(v as bigint)+'</b><small>'+String(k).toUpperCase()+'</small></div>').join('');
 }
 function hero(){
-  return '<div class="land"><div class="scene"><div class="eyebrow">Region '+String(s.meta.region+1).padStart(2,'0')+' <span>·</span> Day <span id="day"></span></div><h1>'+region.label+'</h1></div></div>'+
+  return '<div class="land"><div class="scene"><div class="eyebrow">Region '+String(s.meta.region+1).padStart(2,'0')+' <span>·</span> Day <span id="day"></span></div><h1>'+region.label+'</h1><div id="walkers" aria-hidden="true"></div></div></div>'+
     '<div class="stats"><strong>'+icon('up')+'<span id="rate">'+rateText()+'</span></strong>'+
     btn('info',icon('time')+'<span id="clock">'+clockText()+'</span>'+icon('info'),false,'plain clock')+'</div>'+
     '<div id="clockHelp" class="explain" role="tooltip" hidden></div>';
+}
+// The latest arrivals and one shiny keep the cabin company.
+function walkers(){
+  const t=g.trail;if(!t)return '';
+  const here=Object.keys(t.caught).filter(id=>vocab.some(i=>i.id===id)),sparkly=t.shiny.filter(id=>here.includes(id)).at(-1);
+  const recent=[...new Set([...(t.run?.haul??[]).map(h=>h.id).reverse(),...here.reverse()])].filter(id=>id!==sparkly&&here.includes(id));
+  return [...sparkly?[sparkly]:[],...recent].slice(0,4).map((id,i)=>poke(byId(id) as Item,{shiny:t.shiny.includes(id),classes:'walker w'+i})).join('');
 }
 function rateText(){
   const rate=s.automated*(s.focusUntil>s.now?B(c.bonuses.focus.multiplier):1n);
@@ -293,13 +338,24 @@ function practiceParts(){
     '<div class="quizFoot">'+btn('leavePart','Exit practice',false,'plain')+'</div></div>';
 }
 function feedback(right:boolean){
-  return '<div role="status" class="result '+(right?'right':'wrong')+'">'+(right?'✓ Correct':'✕ Try again next time')+'</div>';
+  return '<div role="status" class="result '+(right?'right':'wrong')+'">'+(right?'✓ Correct':'✕ Not this time')+'</div>';
+}
+// Put the picked answer beside the right one. The marked characters are the lesson.
+function slip(q:Prompt){
+  if(q.result!==false||q.picked===undefined)return '';
+  const term=termById.get(q.id),find=(x:{id:string})=>answer(x as Item,q.mode)===q.picked;
+  if(term){
+    const other=terms.find(t=>find(t));
+    return other?'<p class="slip">You picked <b lang="ja">'+other.written+'</b> · '+other.reading+' · '+other.meaning+'</p>':'';
+  }
+  const other=vocab.find(find);
+  return other?compare(other,byId(q.id) as Item):'';
 }
 function quizHeading(){
   const r=n.pending;
   if(part||!r)return '<strong>Word parts</strong><small>Free practice</small>';
   const guest=r.preview&&r.practice,paid=r.questions[r.at].released!==undefined;
-  const title=guest?'Guest Pokémon':r.preview?(cardStudy?'Card terms':'Meet the names'):r.debrief||paid?'Debrief':r.partner?'Partner training':r.practice?'Practice':'Review';
+  const title=r.questions[r.at].again?'Once more':guest?'Guest Pokémon':r.preview?(cardStudy?'Card terms':'Meet the names'):r.debrief||paid?'Debrief':r.partner?'Partner training':r.practice?'Practice':'Review';
   const count=r.questions.length;
   return '<div><strong>'+title+'</strong><small>'+(r.preview?(guest?'1 new':count+(cardStudy?(count===1?' term':' terms'):(count===1?' name':' names'))):(r.at+1)+' / '+count)+'</small></div>'+bar(r.preview?0:r.at+1,count);
 }
@@ -323,7 +379,7 @@ function session(){
   if(q.result!==undefined){
     const reward=q.released===undefined?'':'<p class="earnedRP">'+(q.result?'+'+cycleLabel(q.released).slice(1)+' recovered'+(s.receipt?'':' · Complete'):'No RP this time · Your progress is safe')+'</p>';
     const info=!word(item.id)?'<p>Guest Pokémon · No review scheduled</p>':r.practice?'':'<p>Next review in '+delay(Math.max(0,word(item.id)!.due-now()))+'</p>';
-    return '<div class="quizScreen feedbackScreen"><div class="answerBody">'+feedback(q.result)+reward+quizCard(item)+progressNote(q)+info+'</div>'+
+    return '<div class="quizScreen feedbackScreen"><div class="answerBody">'+feedback(q.result)+slip(q)+(q.picked!==undefined&&q.result===false&&!termById.has(item.id)?'':quizCard(item))+(q.again?'':reward+progressNote(q)+info)+(q.result===false&&!q.again?'<p>You will see it once more this round.</p>':'')+'</div>'+
       '<div class="actionDock">'+btn('continue',(r.debrief?'Continue Debrief':r.at+1===r.questions.length?'Finish round':'Next')+' '+icon('next'),false,'wide')+'</div>'+foot+'</div>';
   }
   const term=termById.get(item.id);
@@ -334,7 +390,7 @@ function session(){
   const prompt=hear?'<div class="listenBackup" '+(canListen?'hidden':'')+'>'+backup+'</div>':variant==='mark'||variant==='recall'?mark(item,'art',true):variant==='both'?mark(item,'art',true)+'<h1>'+item.meaning+'</h1>':
     variant==='english'?'<h1>'+item.meaning+'</h1>':'<h1 lang="ja" class="'+(variant==='spaced'?'spaced':'')+'">'+item.kana+'</h1>';
   const cue=canListen?(variant==='listenMark'?'Listen and choose the Pokémon':'Listen and choose the kana'):variant==='chooseMark'||variant==='listenMark'?'Choose the Pokémon':q.mode==='kanaToRomaji'?'Choose the romaji reading':q.mode==='nameToKana'?'Choose the kana':'Choose the English name';
-  return '<div class="quizScreen promptScreen"><article class="lesson question" data-variant="'+variant+'"><p>'+cue+'</p>'+prompt+speaker(item.id)+'</article>'+
+  return '<div class="quizScreen promptScreen"><article class="lesson question" data-variant="'+variant+'"><p>'+cue+'</p>'+prompt+(q.mode==='kanaToRomaji'?'':speaker(item.id))+'</article>'+
     '<div class="choices">'+q.choices.map((x,j)=>{
       const opt=vocab.find(i=>answer(i,q.mode)===x)!;
       const option=variant==='chooseMark'||variant==='listenMark'?mark(opt,'art',true):q.mode==='nameToKana'?kanaChoice(x):x;
@@ -395,17 +451,16 @@ function row(i:number){
     '<div class="milestone">'+bar(0,1)+'<small></small></div>'+btn('hire-'+i,manager,true,'wide soft hire')+'</article>';
 }
 function guide(){
-  return '<div class="guide">'+icon('bolt')+'<div><b></b><p></p></div></div>';
+  return '<div class="guide">'+icon('bolt')+'<div class="grow"><b></b><p></p>'+bar(0,100)+'</div></div>';
 }
 function refreshStation(){
   const v=summary(),q=$('queueText'),resume=!!n.pending;
   label(q,resume?'Resume round':v.fresh?v.fresh+(' new '+(cardStudy?'term':'name')+(v.fresh===1?'':'s'))+' · about '+v.fresh*10+' s':v.due?dueText(v.due):'All caught up');
   label($('queueSub'),resume?'Continue in Study':v.due?(v.fresh?dueText(v.due)+' first':'Review in Study'):v.fresh?'All caught up on reviews':v.next?'Next review in '+delay(v.next-now()):'Practice in Study');
   const guide=document.querySelector('.guide')!;
-  label(guide.querySelector('b')!,s.managed[0]?'Next objective':'Getting started');
-  label(guide.querySelector('p')!,!s.count[0]?'Start your first survey. The notebook pays 5 RP after five seconds.':
-    !s.managed[0]?s.rp>=15n?'Hire the first manager to earn while you’re away.':'Finish three surveys and save 15 RP to hire your manager.':
-    s.count[0]<5?'Reach five notebooks to double their rate and earn 2 PD.':s.count[0]<10?'Ten managed notebooks unlock the camera trap.':'Open the Atlas to build facilities and file your habitat pages.');
+  const target=goal(s,short,g.atlas,now(),n.words);
+  label(guide.querySelector('b')!,target.title);label(guide.querySelector('p')!,target.text);
+  setBar(guide.querySelector('progress')!,Math.round(target.part*100),100);
   for(const size of [1,5,0])control('qty-'+size).classList.toggle('sel',size===qty);
   const list=$('rows');
   for(let i=0;i<s.count.length;i++){
@@ -468,9 +523,13 @@ function refreshOffers(){
     label(button,b[key].costKP+' KP');unavailable(button,off||!s.managed.some(Boolean)||s.kp<B(b[key].costKP));
   }
 }
+function owned(item:Item){
+  const t=road(),times=t.caught[item.id]??0;if(!times)return '';
+  return '<div class="owned">'+poke(item,{shiny:t.shiny.includes(item.id)})+'<p>Caught '+times+(times===1?' time':' times')+(t.shiny.includes(item.id)?' · ✦ Shiny':'')+'</p></div>';
+}
 function dex(){
   const stats=updateMastery(g),parts=partList(),current=vocab.find(x=>x.id===selected);
-  const header='<div class="section"><h2>Regional Dex</h2><b>'+stats.mastered+' / '+vocab.length+'</b></div>'+
+  const header='<div class="section"><h2>Regional Dex</h2><b>'+caughtIn(road(),vocab.map(i=>i.id))+' / '+vocab.length+' caught</b></div>'+
     subnav(['dex','bank','cards'],['Collection','Word bank · '+parts.length,'Card terms'],collection,'collection');
   if(collection==='cards')return header+cardDex();
   if(collection==='bank')return header+(parts.length?btn('parts','Practice word parts',parts.length<2,'wide'):'<p>Meet new names in Study to collect word parts here.</p>')+
@@ -483,15 +542,16 @@ function dex(){
     '<details><summary>How mastery works</summary><p>Get all three question types right on scheduled reviews and reach stage 3. Each first mastery unlocks a new name.</p><p>After that, a miss or reveal costs 25 points. A correct answer restores 25. Your badge, unlocked names and RP bonus are permanent. Regional mastery averages every name, including unseen ones.</p></details></article>'+
     (!stats.mastered||(!current&&g.partner)?partner():'')+
     (!current&&stats.mastered&&!g.partner?'<p class="partnerHelp">Tap any Mastered or Gold name to choose a field partner and train together.</p>':'')+
-    (current&&word(current.id)?'<section id="entry">'+vocabulary(current)+
+    (current&&!word(current.id)&&road().caught[current.id]?'<section id="entry">'+owned(current)+vocabulary(current)+'<p class="partnerHelp">Caught on the Trail. Its name joins your reviews when a learning place opens.</p></section>':'')+
+    (current&&word(current.id)?'<section id="entry">'+owned(current)+vocabulary(current)+
     meter(current.id)+'<p>'+(word(current.id)!.due<=now()?'Due now':'Review in '+delay(word(current.id)!.due-now()))+'</p>'+
     (word(current.id)!.rank>=2?
       (g.partner===current.id?partner()+'<p class="partnerHelp">Choose another Mastered or Gold name below to switch partners.</p>':
       '<p class="partnerHelp">Train with '+current.meaning+' and up to two of your weakest names. Practice can restore lost mastery. No KP or review changes.</p>'+
       btn('partner-'+current.id,g.partner?'Switch to '+current.meaning:'Choose partner',false,'wide')):'')+'</section>':'')+
     '<div class="dex">'+vocab.map(i=>{
-      const w=word(i.id),rank=w?.rank??-1;
-      return btn('dex-'+i.id,mark(i,'art',false,rank<1)+'<b>'+(rank<0?(next.includes(i.id)?'Ready':'Unseen'):i.meaning)+'</b><small>'+(w?(g.partner===i.id?'★ ':'')+labels[w.rank]+' · '+masteryPercent(w)+'%':next.includes(i.id)?'In Study':'—')+'</small>',!w,'tile rank'+rank)
+      const w=word(i.id),rank=w?.rank??-1,times=road().caught[i.id]??0,shiny=road().shiny.includes(i.id);
+      return btn('dex-'+i.id,(shiny?poke(i,{shiny,moving:false,classes:'mini'}):mark(i,'art',false,!times&&rank<1))+'<b>'+(rank<0&&!times?(next.includes(i.id)?'Ready':'Unseen'):i.meaning)+'</b><small>'+(w?(g.partner===i.id?'★ ':'')+labels[w.rank]+' · '+masteryPercent(w)+'%':times?'Caught ×'+times:next.includes(i.id)?'In Study':'—')+'</small>',!w&&!times,'tile rank'+rank+(times?' got':'')+(shiny?' shiny':''))
     }).join('')+'</div>';
 }
 const facility:Record<Site,[string,string]>={
@@ -577,8 +637,8 @@ function popup(){
     '<div class="lesson"><div class="eyebrow">'+elapsed(r.sec).slice(3)+' · '+(ledgerIndex+1)+' / '+rows.length+'</div><h3>'+r.action+'</h3><h2>'+fmt(v[2])+' RP</h2><p>+'+fmt(v[0])+' earned · '+fmt(v[1])+' spent</p><p>'+fmt(v[3])+' RP/s · '+v[4]+' PD</p></div>'+
     '<div class="split">'+btn('prev','Previous',ledgerIndex===0,'soft')+btn('next','Next entry',ledgerIndex===rows.length-1)+'</div>'+btn('last','Jump to 30:00',false,'textbtn'));
   if(overlay==='backup')return dialog('Save & restore','<p>Keep a copy of your station, study progress and current round. Save version 3 · economy '+c.balanceVersion+'</p>'+
-    btn('copy','Copy save to clipboard',false,'wide')+'<p id="copyStatus" role="status"></p><textarea readonly hidden aria-label="Copy this save" id="manual"></textarea>'+
-    '<label for="paste">Restore a backup</label><textarea id="paste" placeholder="Paste your save here" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="1000000"></textarea>'+
+    btn('download',icon('save')+'Save a backup file',false,'wide')+btn('copy','Copy save to clipboard',false,'wide soft')+'<p id="copyStatus" role="status"></p><textarea readonly hidden aria-label="Copy this save" id="manual"></textarea>'+
+    '<label class="importPack">Open a backup file<input type="file" accept=".json,application/json,text/plain" id="backupFile"></label><label for="paste">Or paste a backup</label><textarea id="paste" placeholder="Paste your save here" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="1000000"></textarea>'+
     '<p class="warning" id="problem" role="alert"></p>'+btn('check','Check backup',false,'wide soft'));
   if(overlay==='restore'){
     const data=inspectSave(draft);
@@ -590,7 +650,12 @@ function popup(){
   if(overlay==='trade')return dialog('Trade max','<p>'+fmt(offer.count)+(offer.count===1n?' analysis':' analyses')+' at '+fmt(offer.price)+' RP each</p>'+
     '<article class="lesson"><div class="eyebrow">Fossil Lab</div><h2>+'+fmt(offer.pd)+' PD</h2><p>Spend '+fmt(offer.total)+' RP · '+fmt(s.rp-offer.total)+' RP left at quote</p></article>'+
     '<div class="split">'+btn('close','Cancel',false,'soft')+btn('confirm','Confirm trade')+'</div>');
+  const log=(g.trail?.log??[]).filter(d=>d.runs||d.read).slice(-14).reverse();
   return dialog('Settings','<p>Theme follows your device automatically.</p>'+
+    btn('toggleSound','Sound <b>'+(soundOn?'On':'Off')+'</b>',false,'wide soft')+
+    (canBuzz()?btn('toggleBuzz','Vibration <b>'+(buzzOn?'On':'Off')+'</b>',false,'wide soft'):'')+
+    '<details class="origin"><summary>'+icon('history')+'Your last walks'+icon('next')+'</summary>'+(log.length?log.map(d=>'<p>'+new Date((d.day*86400-9*3600)*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Tokyo'})+' · '+d.runs+(d.runs===1?' walk':' walks')+' · '+Math.round(d.sec/60)+' min · '+d.read+' names read</p>').join(''):'<p>Your daily walks, minutes and names read will appear here. They stay on this device.</p>')+'</details>'+
+    '<details class="origin"><summary>'+icon('star')+'How the odds work'+icon('next')+'</summary><p>Every meeting has a 1 in '+SHINY_ODDS+' chance to be shiny. If '+(SHINY_SURE-1)+' pass without one, the next is certain. Common, uncommon, rare and legendary start at '+weights.slice(0,3).join(', ')+' and '+weights[3]+' in 100. A combo of 10 makes the last two 2.5 times as likely to be drawn, and the cave triples them. Reviews that are due come first, whatever their rarity.</p></details>'+
     '<p>Each first mastery unlocks another name in Study. No daily limit.</p>'+
     btn('toggleListen','Listen and choose <b>'+(listening?'On':'Off')+'</b>',false,'wide soft')+
     '<p id="voiceHint">'+(japaneseVoice()?'Japanese voice ready · Pokémon names':'No Japanese voice available. Install a Japanese voice to use listening questions.')+'</p>'+
@@ -599,10 +664,16 @@ function popup(){
     btn('backup',icon('save')+' Save & restore',false,'mode')+btn('ledger',icon('history')+' Opening ledger',false,'mode')+
     '<p>Word origins adapted from Bulbapedia contributors · <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/" target="_blank" rel="noopener">CC BY-NC-SA 2.5</a></p>');
 }
+function downloadBackup(){
+  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([exportSave(g)],{type:'application/json'}));
+  link.href=url;link.download='kotoba-quest-'+new Date().toISOString().slice(0,10)+'.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  pref('backupAt',String(Date.now()));$('copyStatus').textContent='Backup file saved to your downloads.';
+}
 async function copyBackup(){
   const area=$('manual') as HTMLTextAreaElement,status=$('copyStatus'),text=exportSave(g);
   area.hidden=true;
-  try{await navigator.clipboard.writeText(text);status.textContent='Save copied. Store it somewhere safe.'}
+  try{await navigator.clipboard.writeText(text);pref('backupAt',String(Date.now()));status.textContent='Save copied. Store it somewhere safe.'}
   catch{area.hidden=false;area.value=text;area.focus();area.select();status.textContent='Clipboard unavailable. Copy the selected text below.'}
 }
 // The shell, header, nav and live controls stay mounted. Only explicit
@@ -614,7 +685,7 @@ function updateFragment(node:Element,markup:string){
   node.innerHTML=markup;fragments.set(node,markup);
 }
 function shell(){
-  const nav=tabs.map((t,i)=>btn('tab-'+i,icon(t.toLowerCase())+t+(i===1?'<span id="due"></span>':''))).join('');
+  const nav=order.map(i=>[tabs[i],i] as const).map(([t,i])=>btn('tab-'+i,icon(t.toLowerCase())+t+(i===1?'<span id="due"></span>':''))).join('');
   $('app').innerHTML='<div class="shell" id="shell"><header><div class="head"><div class="brand"><img src="icon.svg" width="30" height="30" alt="Kotoba Quest emblem"><span>Kotoba Quest</span></div>'+
     '<div id="quizTitle"></div><div id="wallet">'+wallet()+'</div><div class="tools">'+btn('ledger',icon('history')+'<span>Ledger</span>',false,'plain')+btn('backup',icon('save')+'<span>Save</span>',false,'plain')+btn('settings',icon('settings')+'<span class="sr">Settings</span>',false,'plain')+closeBtn('exitQuiz','Close study')+'</div></div></header>'+
     '<div id="homecoming" aria-live="polite"></div><main><aside>'+hero()+'<div id="stationInfo"></div></aside>'+
@@ -640,11 +711,13 @@ function floaters(){
 function render(){
   if(blocked){$('app').innerHTML='<div class="dialog"><h2>Save paused</h2><p id="error"></p><button data-act="reload">Reload</button></div>';$('error').textContent=blocked;return}
   if(!$('shell'))shell();
+  if(tab===TRAIL)ready();
+  document.body.classList.toggle('trailing',tab===TRAIL);
   const r=n.pending,active=tab===1&&(panel==='review'&&!!r||!!part);
   document.body.classList.toggle('studying',active);
   const key=tab===1?part?'parts/'+part.target.jp+'/'+part.reverse+'/'+part.picked:
     active&&r?['quiz',r.questions[0].id,r.at,r.preview,r.questions[r.at].result,r.debrief,!!s.receipt].join('/'):'study/'+panel+'/'+cardStudy:
-    tab===2?'dex/'+collection+'/'+selected+'/'+g.partner:String(tab);
+    tab===TRAIL?trailKey():tab===2?'dex/'+collection+'/'+selected+'/'+g.partner:String(tab);
   if(mounted!==key){
     const changedTab=mounted==='0'||tab===0;
     mounted=key;
@@ -655,7 +728,8 @@ function render(){
     for(let i=0;i<tabs.length;i++)control('tab-'+i).classList.toggle('current',i===tab);
     $('quizTitle').innerHTML=active?quizHeading():'';
     const keyboard=document.activeElement?.matches(':focus-visible');
-    $('content').innerHTML=[station,study,dex,atlas][tab]();
+    $('content').innerHTML=tab===TRAIL?trailView(road(),s,n,tools(),justWon):[station,study,dex,atlas][tab]();
+    if(tab===TRAIL)trailShown(!!keyboard);
     if(active&&r&&!r.preview&&!part){
       const p=r.questions[r.at];lastVariant=layout(p,word(p.id)?.stage??0);pref('last',lastVariant);
       if(lastVariant.startsWith('listen')&&p.result===undefined&&listening)say(p.id);
@@ -667,6 +741,7 @@ function render(){
   }
   $('clockHelp').hidden=!help;
   control('info').setAttribute('aria-expanded',String(help));
+  if(tab===0)updateFragment($('walkers'),walkers());
   floaters();paintOverlay();refreshView();
 }
 function refreshCounters(){
@@ -695,6 +770,82 @@ function burst(amount:bigint){
   const span=document.createElement('span');span.textContent='+'+short(amount)+' RP';$('effects').appendChild(span);
   setTimeout(()=>span.remove(),1150);
 }
+function trailKey(){
+  const t=road(),r=t.run!,k=r.card;
+  return ['trail',t.runs,r.step,!!r.done,k.kind,k.kind==='wild'?k.misses.length+(k.result??''):k.kind==='chest'?k.taps:settled(k),needsBackup()].join('/');
+}
+function trailShown(keyboard:boolean){
+  const view=document.querySelector<HTMLElement>('.trail')!,card=road().run!.card;
+  if(entering){view.classList.add('enter');shownAt=performance.now()}
+  if(!shownAt)shownAt=performance.now();
+  if(card.kind==='wild'&&!card.result&&card.listen&&!card.misses.length&&canHear())say(card.id);
+  if(justWon&&card.kind==='wild'&&card.result==='caught'&&soundOn&&japaneseVoice())voiceTimer=window.setTimeout(()=>{if(tab===TRAIL&&!overlay&&!bg)say(card.id)},CATCH_MS+250);
+  if(keyboard)view.querySelector<HTMLElement>('.option:not(:disabled),[data-act=newRun],[data-act=walk]')?.focus({preventScroll:true});
+  justWon=entering=false;preload();
+}
+function trailAct(k:string,arg:string){
+  const t=road(),card=t.run?.card;
+  if(k==='catch'&&card?.kind==='wild'){
+    const right=answerWild(s,n,t,card.choices[Number(arg)],performance.now()-shownAt,now());
+    updateMastery(g);justWon=right;
+    play(right?(card.shiny?'shiny':'catch'):card.result?'fled':'miss',t.run!.combo);
+  }else if(k==='walk'){
+    walkOn(c,n,t,now(),s.meta.region,Math.random,canHear());entering=true;play(t.run!.done?'camp':'step');
+  }else if(k==='newRun'){startRun(c,n,t,now(),s.meta.region,Math.random,canHear());entering=true;play('step')}
+  else if(k==='berry'){pickBerry(t);play('berry')}
+  else if(k==='chest'){justWon=tapChest(s,t);play(justWon?'chest':'tap')}
+  else if(k==='path'){pickPath(t,arg as Path);play('berry')}
+  else if(k==='rest'){tab=0;window.scrollTo(0,0)}
+  else return false;
+  return true;
+}
+// Slide the old card out before the next one is drawn.
+function stepOn(){
+  const run=g.trail?.run;
+  if(moving||overlay||blocked||tab!==TRAIL||!run)return;
+  if(!run.done&&!settled(run.card)&&run.card.kind!=='wild')return nudge();
+  const view=document.querySelector<HTMLElement>('.trail');
+  moving=true;view?.style.removeProperty('--drag');view?.classList.add('leave');
+  setTimeout(()=>{moving=false;if(tab===TRAIL)safe(run.done?'newRun':'walk')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:170);
+}
+function nudge(){
+  const view=document.querySelector<HTMLElement>('.trail');if(!view)return;
+  view.style.removeProperty('--drag');view.classList.remove('nudge');void view.offsetWidth;view.classList.add('nudge');
+}
+let grip:{id:number,x:number,y:number,moved:boolean}|undefined,ateClick=0,wheelAt=0;
+document.addEventListener('pointerdown',e=>{
+  const card=(e.target as Element).closest?.('.trail');
+  if(!card||overlay||moving||!e.isPrimary||(e.target as Element).closest('.camp'))return;
+  grip={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+});
+document.addEventListener('pointermove',e=>{
+  if(!grip||e.pointerId!==grip.id)return;
+  const dy=e.clientY-grip.y;
+  if(!grip.moved&&Math.abs(dy)<10)return;
+  grip.moved=true;
+  document.querySelector<HTMLElement>('.trail')?.style.setProperty('--drag',(dy<0?dy:dy*.2)+'px');
+});
+function letGo(e:PointerEvent){
+  if(!grip||e.pointerId!==grip.id)return;
+  const {moved,y,x}=grip,dy=e.clientY-y;grip=undefined;
+  if(!moved)return;
+  ateClick=performance.now();
+  if(e.type==='pointerup'&&dy<-56&&Math.abs(dy)>Math.abs(e.clientX-x))stepOn();
+  else document.querySelector<HTMLElement>('.trail')?.style.removeProperty('--drag');
+}
+// A mouse would otherwise pick up the picture or link under it.
+document.addEventListener('dragstart',e=>{if((e.target as Element).closest?.('.trail'))e.preventDefault()});
+document.addEventListener('pointerup',letGo);document.addEventListener('pointercancel',letGo);
+document.addEventListener('wheel',e=>{
+  if(tab!==TRAIL||overlay||e.deltaY<24||(e.target as Element).closest?.('.camp'))return;
+  const time=performance.now(),quiet=time-wheelAt>220;wheelAt=time;
+  if(quiet)stepOn();
+},{passive:true});
+document.addEventListener('keydown',e=>{
+  if(tab!==TRAIL||overlay||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(/^[1-4]$/.test(e.key))document.querySelectorAll<HTMLButtonElement>('.trail .option')[Number(e.key)-1]?.click();
+  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();stepOn()}
+});
 function openStudy(mode?:Mode,extra?:Extra){
   $('toast').classList.remove('show');tab=1;panel='review';part=undefined;openRound(courseRules(),n,now(),s.meta.region,lastVariant,mode,Math.random,extra,listening&&!!japaneseVoice());
 }
@@ -737,12 +888,14 @@ function liveTick(){
 function act(action:string){
   if(action==='reload'){location.reload();return}
   if(blocked||bg)return;
+  if(tab===TRAIL&&!overlay)touchTrail();
   if(action.startsWith('speak-')){say(action.slice(6));return}
-  window.speechSynthesis?.cancel();
+  window.speechSynthesis?.cancel();clearTimeout(voiceTimer);
   elapse(g,Date.now());const before=s.rp;
   const [k,arg]=action.split('-'),i=Number(arg);
   if(!overlay&&['panel','tab','summary','begin','practice','train','extra','debrief','parts'].includes(k))roundSummary='';
   if(k!=='info')help=false;
+  if(k==='download'){save();if(!blocked)downloadBackup();return}
   if(k==='copy'){save();if(!blocked)void copyBackup();return}
   if(k==='check'){
     pasted=($('paste') as HTMLTextAreaElement).value;
@@ -756,6 +909,9 @@ function act(action:string){
   else if(k==='dismiss'){pref('dismiss.'+receiptKey(),'1');updateFragment($('float'),'');document.body.classList.remove('floating');return}
   else if(k==='exitQuiz'){panel=part?'practice':'break';part=undefined}
   else if(k==='settings')overlay='settings';
+  else if(k==='toggleSound'){soundOn=!soundOn;pref('sound',soundOn?'on':'off');feelSettings(soundOn,buzzOn);wake();play('berry')}
+  else if(k==='toggleBuzz'){buzzOn=!buzzOn;pref('buzz',buzzOn?'on':'off');feelSettings(soundOn,buzzOn);play('tap')}
+  else if(TRAIL===tab&&trailAct(k,arg)){}
   else if(k==='toggleListen'){listening=!listening;pref('listen',listening?'on':'off')}
   else if(k==='toggleWelcome'){quiet=!quiet;pref('welcome',quiet?'off':'on');if(quiet)welcome=undefined}
   else if(k==='summary'){tab=1;part=undefined;panel='review';window.scrollTo(0,0)}
@@ -799,7 +955,7 @@ function act(action:string){
   }
   else if(k==='depart'){
     requireOk(overlay==='travel'&&g.atlas&&!n.pending,'Finish your round first');
-    g.s=depart(s,g.atlas,now(),n.words,[...pickedGrants]);delete g.partner;
+    g.s=depart(s,g.atlas,now(),n.words,[...pickedGrants]);delete g.partner;delete g.trail?.run;
     updateMastery(g);commit(g,localStorage);bg=true;location.reload();return;
   }
   else if(k==='offer')s.redeem(arg as Bonus,now());
@@ -816,19 +972,21 @@ function act(action:string){
   else if(k==='begin'||k==='practice'){openStudy(k==='practice'?(i===3?'cloze':modes[i]):undefined);window.scrollTo(0,0)}
   else if(k==='leave'&&n.pending?.practice){delete n.pending;panel='practice'}
   else if(k==='continue'){
-    const round=n.pending!,recover=round.debrief,wasRecovery=round.questions[round.at].released!==undefined;
+    const round=n.pending!,recover=round.debrief,wasRecovery=round.questions.some(q=>q.released!==undefined);
     advance(n);
     if(!n.pending){
       if(recover&&s.receipt)openStudy(undefined,s.receipt);
       else if(wasRecovery){panel='review';roundSummary='Debrief complete'}
-      else if(round.partner){panel='practice';roundSummary='Training complete · '+round.questions.filter(q=>q.result).length+' / '+round.questions.length+' correct'}
+      else if(round.partner){panel='practice';roundSummary='Training complete · '+round.questions.filter(q=>q.result&&!q.again).length+' / '+round.questions.filter(q=>!q.again).length+' correct'}
       else if(round.practice&&!round.rewarded){panel='practice';roundSummary='Practice complete'}
       else roundSummary='Round complete · +'+round.paid+' KP';
     }
   }else if(k==='answer'||k==='hint'){
     const r=n.pending!,q=r.questions[r.at];
-    s.kp+=B(submit(courseRules(),n,now(),k==='answer'?q.choices[i]:'',k==='hint',s));updateMastery(g);
+    s.kp+=B(submit(courseRules(),n,now(),k==='answer'?q.choices[i]:'',k==='hint',s));askAgain(n);updateMastery(g);
+    play(q.result?'berry':'miss');
   }
+  if(tab===TRAIL)ready();
   save();render();
   if(['start','buy','hire'].includes(k)){
     const node=$('rows').children[k==='start'?0:i];
@@ -836,9 +994,12 @@ function act(action:string){
   }
   if(['dex','fromBank','showPartner','partner'].includes(k))$('entry')?.scrollIntoView({block:'nearest'});
   if(k==='fromBank')$('entry')?.querySelector('details')?.setAttribute('open','');
+  if(['buy','hire','start'].includes(k))play('tap');
+  else if(k==='site'||k==='file')play('chest');
   if(s.rp>before)burst(s.rp-before);
 
 }
+document.addEventListener('pointerup',firstTap);document.addEventListener('keydown',firstTap);
 function safe(action:string){
   try{act(action)}catch(e){tip((e as Error).message);render()}
 }
@@ -865,16 +1026,23 @@ window.visualViewport?.addEventListener('scroll',fitKeyboard);
 document.addEventListener('focusin',fitKeyboard);
 document.addEventListener('focusout',fitKeyboard);
 document.addEventListener('input',e=>{if((e.target as Element).id==='paste')pasted=(e.target as HTMLTextAreaElement).value});
-document.addEventListener('click',e=>{const b=(e.target as Element).closest<HTMLButtonElement>('button[data-act]');if(b&&!b.disabled&&!b.hasAttribute('aria-disabled'))safe(b.dataset.act!)});
+document.addEventListener('click',e=>{if(performance.now()-ateClick<60)return;const b=(e.target as Element).closest<HTMLButtonElement>('button[data-act]');if(b?.dataset.act==='walk'||b?.dataset.act==='newRun'){stepOn();return}if(b&&!b.disabled&&!b.hasAttribute('aria-disabled'))safe(b.dataset.act!)});
 document.addEventListener('change',async e=>{
   const input=e.target as HTMLInputElement;
   if(input.id==='course'&&!n.pending){cardStudy=input.value==='cards';pref('course',input.value);roundSummary='';render();$('course')?.focus({preventScroll:true});return}
+  if(input.id==='backupFile'&&input.files?.length){
+    try{
+      const file=input.files[0];if(file.size>1000000)throw Error('This file is too large to be a backup.');
+      pasted=await file.text();inspectSave(pasted);draft=pasted;overlay='restore';render();
+    }catch(err){$('problem').textContent=(err as Error).message}
+    return;
+  }
   if(input.id!=='spritePack'||!input.files?.length)return;
   const status=$('spriteStatus');status.textContent='Checking front sprites…';
   try{await installPack(input.files[0]);mounted='';lastDialog='';render();tip('Sprites installed')}
   catch{status.textContent='Could not install this pack. Choose the original PKMN.NETSR4.zip.'}
 });
-function hide(){if(bg||blocked)return;elapse(g,Date.now());bg=true;endings.length=0;save()}
+function hide(){if(bg||blocked)return;lastTouch=0;clearTimeout(voiceTimer);elapse(g,Date.now());bg=true;endings.length=0;save()}
 function resume(){
   if(!bg||document.hidden||blocked)return;
   bg=false;elapse(g,Date.now(),true);showReturn();save();render();
@@ -883,7 +1051,18 @@ document.addEventListener('visibilitychange',()=>document.hidden?hide():resume()
 window.addEventListener('pagehide',hide);window.addEventListener('pageshow',resume);
 
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&JSON.parse(e.newValue).revision>g.revision){blocked='The station changed in another tab. Reload to use that save.';render()}});
+document.addEventListener('load',e=>{
+  // Sprites vary from 30 to 110 pixels. Scale them by whole pixels, not to one size.
+  const img=e.target;
+  if(!(img instanceof HTMLImageElement)||!img.parentElement?.classList.contains('poke'))return;
+  img.style.setProperty('--w',String(img.naturalWidth));img.parentElement.classList.add('on');
+},true);
 document.addEventListener('error',e=>{
+  if(e.target instanceof HTMLImageElement&&e.target.parentElement?.classList.contains('poke')){
+    const img=e.target,[next,...rest]=(img.dataset.next??'').split(' ').filter(Boolean);
+    if(next){img.dataset.next=rest.join(' ');img.src=next;return}
+    img.hidden=true;(img.nextElementSibling as HTMLElement).hidden=false;return;
+  }
   if(e.target instanceof HTMLImageElement&&e.target.closest('.mark')){
     const upstream='https://raw.githubusercontent.com/PokeAPI/sprites/master/';
     if(e.target.src.startsWith(upstream)&&navigator.onLine){
@@ -899,6 +1078,6 @@ window.speechSynthesis?.addEventListener('voiceschanged',()=>{
   if($('voiceHint')&&japaneseVoice())label($('voiceHint'),'Japanese voice ready · Pokémon names');
 });
 showReturn();
-if(!blocked)save();
+if(!blocked){if(tab===TRAIL)ready();save()}
 render();window.setInterval(liveTick,1000);window.setInterval(animateStation,100);
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>tip('Offline cache unavailable. Keep this tab open.'));
