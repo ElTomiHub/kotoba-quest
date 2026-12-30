@@ -1,8 +1,8 @@
 # Kotoba Quest
 
-**[Play Kotoba Quest](https://eltomihub.github.io/kotoba-quest/)** · v0.5.0
+**[Play Kotoba Quest](https://eltomihub.github.io/kotoba-quest/)** · v0.6.0
 
-Learn katakana and Japanese card vocabulary in short rounds as your research station grows. Read Japanese names, match them to English, then tap the matching romaji reading. All quiz answers are multiple choice, including practice and Debrief. Check in twice a day or play at your own pace.
+Catch Pokémon by reading their Japanese names. Swipe along the Trail, evolve what you catch, win gym battles and grow your research station.
 
 Progress lives in your browser. To bring a save from Kana Fieldwork v0.3.1, use **Save → Copy save to clipboard** there, then **Save → Restore a backup** here. Existing version-3 saves are upgraded in place.
 
@@ -16,7 +16,7 @@ The game opens on the Trail, a walk of 12 cards. Read or hear a Japanese name to
 * **Shinies** have a 1 in 60 chance, and the 120th meeting in a row without one is certain. **Settings → How the odds work** lists every chance.
 * **A combo** of clean catches raises the odds of rare Pokémon. A berry saves it once.
 * **Camp** ends each walk. **Settings → Your last walks** keeps a private log of walks, minutes and names read.
-* **Return chest.** Clean catches also recover the RP missed while away. The older Debrief remains under **Study → Offers**.
+* **Return chest.** Clean catches also recover the RP missed while away.
 
 ## Growing, gyms and goals
 
@@ -26,15 +26,14 @@ The game opens on the Trail, a walk of 12 cards. Read or hear a Japanese name to
 * **Gyms.** Each region has five. They open as the regional Dex fills. Answers are attacks: speed, combo, power and type decide the damage, and a miss or slow answer lets the rival strike. Types are shown in Japanese. Battles never change the review schedule, and losing costs nothing.
 * **Goals.** Three at a time with no deadline. A finished set is replaced on a later day.
 * **Card words** from the TCG course appear on the Trail under the normal review rules. Turn them off in Settings.
-* **Practice room.** The former Study tab now opens from the Dex. The Trail covers the same reviews.
 
-The rules live in **src/bond.ts**, **src/gym.ts** and **src/goals.ts**, and their screens in **src/gymview.ts**. Saves from 0.4 are upgraded when opened: past catches count as candy and clean reads.
+The rules live in **src/bond.ts**, **src/gym.ts**, **src/goals.ts**, **src/lab.ts** and **src/drill.ts**, and their screens in the matching **view** files. Saves from 0.4 are upgraded when opened: past catches count as candy and clean reads.
 
 Add `#station` to the address to open on the Station instead. The rules live in **src/trail.ts**, the cards in **src/trailview.ts** and the sounds in **src/feel.ts**. **data/wild.json** holds a rarity and color for each Pokémon, derived from the PokéAPI species table, with its types and earlier form. **data/types.json** is the type chart.
 
 ## What's included
 
-This package includes the portable game, an installable PWA, TypeScript source, 251 Pokémon names, 69 Japanese TCG terms and a reproducible simulator. See the [current 35% results](reports/personal-35.md) and [Appendix A notes](reference/appendix-a-notes.md). The [earlier pacing report](Kotoba-Quest-v0.3.1.md) documents the previous balance. Play through Greenbelt, Tideglass Coast and Johto. File all five habitat pages in the Atlas. After binding, the permit starts at 36 hours. Each mastered regional name saves two hours and Gold saves another hour, down to 12 hours. On departure you can spend GP on grants or save them. Your notebook and KP travel with you. See the [two-visit results](reports/courses.md).
+This package includes the portable game, an installable PWA, TypeScript source, 251 Pokémon names, 69 Japanese TCG terms and a reproducible simulator of the station economy. See the [current 35% results](reports/personal-35.md) and [two-visit results](reports/courses.md). Play through Greenbelt, Tideglass Coast and Johto.
 
 ## Play and keep your progress
 
@@ -58,7 +57,7 @@ A backup has format `kana-fieldwork`, backup version 1, game version 3 and econo
 
 ### First visit
 
-Start the notebook and run three five-second surveys to hire the first manager. Use **Ledger** for the separate 30-minute replay. The Study badge counts due reviews. Tap the Station’s study row for new names, reviews or a paused round. Each region starts with six names. Each first mastery unlocks one more, with no daily limit. The three free practice modes leave KP and scheduling unchanged. **Trade max** becomes available after opening the Fossil Lab and affording at least one analysis.
+The game opens on the Trail. At the Station, start the notebook and run three five-second surveys to hire the first manager. **Trade max** becomes available after opening the Fossil Lab.
 
 ### Reading a generator
 
@@ -68,31 +67,22 @@ The thinner blue bar shows units owned, the next target, the multiplier applied 
 
 Hire times are a device preference per save and region. They survive closing and reopening on that device. A version-3 backup has no individual hire dates. On a fresh device or for older rows we use game time zero, with the saved final-manager time where available. This only affects bar position. The backup includes live mastery, partner selection, training and Debrief progress. Existing groups larger than six keep their places. The former daily setting is ignored.
 
-### Visits and study
+### Reviews
 
-After a minute away, tap the five-second welcome message to expand it, or turn it off in Settings. Dismissing a Debrief chip only hides that receipt. Find it under **Study → Offers** until the next absence of at least 60 seconds. Start a Debrief for RP, or study normally for KP. A clean Debrief answer pays one share immediately. Stop at any point. A partial recovery survives shorter trips. The next qualifying break replaces the remaining pool. The palette follows the system theme.
+The Trail runs the review schedule. A name returns after 10 minutes, then 1, 3, 7, 14 and 30 days. Up to six names are learned at once, and each first mastery opens another place. The 69 card game terms follow the same rules with four question types. Mastered names add up to 20% station income in their region, and card terms up to 5% more.
 
-Scheduled reviews favor directions without a clean win and avoid repeating the last layout. Image-only prompts require stage 3. Seven layouts mix English, kana, romaji and Pokémon sprites. The course has 250 attributed origin notes. Expand **Name origin** in a preview or after an answer. **Dex → Word bank** gathers parts from names you have seen. **Study → Practice → Word parts** is unscored in both directions. See [attribution and reuse](ATTRIBUTION.md).
+### Lab
 
-### Choose a course
+* **Boosts** cost KP. Each purchase doubles the price, which halves again after a set time. There is no hard cooldown or daily limit. A closed button always says why.
+* **Upgrades** are permanent: shiny odds, candy, battle power, Trail RP and berry space.
+* **Practice** has eight ten-question exercises, including look-alike kana, types and listening. They never change KP, reviews or hearts.
 
-In **Study → Course**, switch between **Pokémon names** and **Pokémon TCG (Japanese rules and card text)**. Finish or leave a pending drill first. The Study badge counts due items across both courses. The selected course supplies the questions for a shared Debrief pool. The rules for KP, paid practice, recovery and review timing are the same.
+### Dex and Atlas
 
-* **Pokémon names** has seven tap-only formats. Tap the speaker in previews and questions to hear Japanese at 0.85× speed. Turn on **Settings → Listen and choose** to add two more formats. They require a Japanese system voice. If playback fails, the screen gives a visual clue. The game never requires typing.
-* **Card terms** covers the physical game. Learn the written form, then use furigana in previews, feedback, meaning questions and the Dex. Reading tests hide furigana. Choose meanings, written terms or kana readings, or supply the missing word in an original sentence. Each of the four directions needs a clean scheduled win. **Dex → Card terms** shows examples and sources for terms you have seen. See [all 69 terms and official references](reference/card-terms.md).
-* Regional Pokémon mastery adds up to 20% RP. Mastering all 69 terms contributes up to another 5% on top, for a maximum study bonus of 26%. Card mastery is shared across regions and has no effect on the permit. Existing version-3 saves start with zero card bonus. No reset or conversion is needed.
+* **Dex** filters the region's Pokémon and shows growth, evolution and memory on one sheet. Track one Pokémon to meet it more often. Filling the Dex pays rewards.
+* **Atlas** holds the goals and gyms, the habitat facilities and pages, and travel to the next region. After binding a volume the permit takes 36 hours. Each mastered name saves two hours and Gold saves another, down to 12 hours.
 
-### Unlocks and partner training
-
-**New faces in Practice and Debrief.** When all six learning places are full, an unseen regional guest can join a round. Practice rotates guests through the remaining roster. Even when reviews fill a Debrief, the last recovery question leaves room for a new name. A guest earns the normal reward for that question and leaves the schedule unchanged. Only a first mastery opens a permanent place.
-
-**Study** shows the next unlocked name. Due reviews go first. Reach stage 3 and answer all three question types cleanly in scheduled reviews to master a name. The first two successful reviews are spaced by ten minutes, then the next one is due a day later. The existing review waits still apply. Each first mastery adds one new name until the regional roster is exhausted. Midnight, Gold and repeat wins grant no extra names.
-
-**Dex** shows live mastery separately from permanent badges. Before first mastery, the meter shows progress toward three stages and three clean directions, whichever is lower. Once mastered, a name starts at 100%. Each miss or reveal costs 25 percentage points. A correct first try restores 25, up to 100%. Scheduled reviews, Debrief, KP practice and partner training can all change this percentage. Regional mastery averages all names in that region, with unseen names at zero. Your badges, partner eligibility, RP bonus, permit progress and unlocked names are safe.
-
-**Dex → Mastered or Gold name → Choose partner** selects a training partner. Use **Train together** on the Station, in the Dex or under **Study → Practice**. Each round mixes your partner with up to two other studied names with the lowest live mastery, breaking ties at random. Switching partners changes the guaranteed name. Training can restore lost mastery without changing review dates, stages, clean directions, KP or Debrief. Finish a pending round or leave practice first.
-
-Once due reviews and unlocked introductions are done, **Practice round** offers unlimited KP rounds weighted toward weaker names. A miss can bring a review forward. Practice never awards a new badge or unlock. The three direction-specific drills and Word parts are unscored and leave live mastery unchanged.
+The Study tab, Debrief and field partner ended with 0.6. A round left open there is dropped and its words stay due on the Trail. The simulator and its reports still model the older study rounds and boost prices.
 
 **Settings → Load PKMN.NETSR4.zip** installs the 251 Black and White front sprites locally for offline use. The archive stays on the device. The web build uses the matching PokéAPI series when a local pack is absent and caches images on demand. The supplied personal HTML edition embeds the 251 PNGs. No sprites or sprite ZIPs are committed to this repository. If the two image sources fail, a kana monogram appears where safe, or an anonymous mark to avoid giving away an answer.
 
@@ -124,7 +114,7 @@ node test/layout.mjs ../study-captures
 node test/visual.mjs ../kotoba-captures
 ```
 
-The layout test checks purchases, unlocks, focus, scroll position, welcome and offer overlays, speech playback and fallback, complete rounds in both courses, and the term Dex. It uses a buffered Layout Instability observer in Chromium at 320×568, 360×640, 390×844 and 1280×900 in both themes. It rejects total eligible shift over 0.02 and checks that the preview, questions and feedback fit the viewport. An optional second argument is a local sprite JSON pack for screenshots. Test profiles use synthetic saves.
+The layout test checks purchases, focus, scroll position, the return message and every Lab, Dex and Atlas view. It uses a Layout Instability observer in Chromium at 320×568, 360×640, 390×844 and 1280×900 in both themes, and rejects total shift over 0.02. The trail test plays walks, evolution, a gym battle, Lab purchases and an exercise with real input.
 
 The visual test uses a disposable browser profile, a seeded quiz session, a fixed clock and synthetic saves. It checks phone and desktop layouts in both themes, minimum target sizes, answer selection while the return message is visible, manual and managed cycles, and exports screenshots and session.json. The cycle tests compare summed visible RP labels with the actual per-row wallet delta over eight cycles, allowing half a thousandth of an RP per label.
 

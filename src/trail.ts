@@ -10,6 +10,11 @@ import {bump,freshGoals,allDone,kinds,type Goals} from './goals.ts';
 // shown, so closing the app never loses or rerolls an encounter.
 export const RUN=12;
 export const SHINY_ODDS=60;
+// The Shiny charm from the Lab improves this step by step.
+export const shinyOdds=(t:Trail)=>[60,52,45,38,32][t.lab.charm??0];
+export const maxBerries=(t:Trail)=>MAX_BERRIES+(t.lab.pouch??0);
+// Chance for a tracked Pokémon to take a free meeting, by rarity.
+export const TRACK=[.3,.22,.14,.05];
 export const SHINY_SURE=120;
 export const MAX_BERRIES=3;
 export const rarities=['Common','Uncommon','Rare','Legendary'] as const;
@@ -24,16 +29,16 @@ export type Card=Wild|TermCard|{kind:'berry',done?:true}|{kind:'story',id:string
   {kind:'fork',paths:[Path,Path],picked?:Path};
 export type Haul={id:string,shiny:boolean,first:boolean};
 export type Run={step:number,card:Card,combo:number,best:number,seen:string[],haul:Haul[],missed:string[],rp:bigint,kp:number,read:number,
-  path?:Path,pathLeft:number,done?:true};
+  lure?:true,path?:Path,pathLeft:number,done?:true};
 export type Day={day:number,runs:number,sec:number,read:number};
-export type Trail=Growth&{badges:string[],team:string[],goals?:Goals,pity:number,berries:number,runs:number,best:number,run?:Run,log:Day[],last:string[]};
-export const trail=():Trail=>({caught:{},shiny:[],bond:{},candy:{},crew:['','','','',''],badges:[],team:[],pity:0,berries:0,runs:0,best:0,log:[],last:[]});
+export type Trail=Growth&{badges:string[],team:string[],goals?:Goals,boosts:Record<string,{n:number,at:number}>,prizes:string[],track?:string,lure?:true,sparkle?:true,pity:number,berries:number,runs:number,best:number,run?:Run,log:Day[],last:string[]};
+export const trail=():Trail=>({caught:{},shiny:[],bond:{},candy:{},crew:['','','','',''],badges:[],team:[],lab:{},boosts:{},prizes:[],pity:0,berries:0,runs:0,best:0,log:[],last:[]});
 // Trails from 0.4 knew only what was caught. Past catches count as clean reads and candy.
 export function upgradeTrail(t:Trail){
   if(!t||typeof t!=='object'||!t.caught||typeof t.caught!=='object')return;
   if(!t.bond)t.bond={...t.caught};
   if(!t.candy){t.candy={};for(const [id,n] of Object.entries(t.caught))if(known(id))t.candy[family(id)]=(t.candy[family(id)]??0)+n*candyFor(id,false)}
-  t.crew??=['','','','',''];t.badges??=[];t.team??=[];
+  t.crew??=['','','','',''];t.badges??=[];t.team??=[];t.lab??={};t.boosts??={};t.prizes??=[];
 }
 // A finished set is replaced on a later day. An unfinished one stays.
 export function refreshGoals(t:Trail,sec:number,left:number,canBattle:boolean,rand:RNG=Math.random){
@@ -66,13 +71,15 @@ export function encounter(c:Config,n:Notebook,t:Trail,run:Run,sec:number,region:
     .sort((a,b)=>word(a.id)!.due-word(b.id)!.due);
   const fresh=proposals(c,n,region).filter(id=>!run.seen.includes(id)&&!held.has(id));
   let pick:Item|undefined;
+  const wanted=t.track&&!run.seen.includes(t.track)?all.find(i=>i.id===t.track):undefined;
   const hunting=!!run.path&&run.path!=='treasure';
   if(due.length&&rand()<(hunting?.45:.75))pick=due[0];
   else if(fresh.length&&rand()<(hunting?.2:.5))pick=all.find(i=>i.id===fresh[0]);
+  if(!pick&&wanted&&rand()<TRACK[rarityOf(wanted.id)])pick=wanted;
   if(!pick){
     let pool=all.filter(i=>!run.seen.includes(i.id));
     if(run.path==='new'){const unseen=pool.filter(i=>!t.caught[i.id]);if(unseen.length)pool=unseen}
-    const luck=(1+Math.min(run.combo,10)*.15)*(run.path==='rare'?3:1)*(run.step===RUN-1?2.5:1);
+    const luck=(1+Math.min(run.combo,10)*.15)*(run.path==='rare'||run.lure?3:1)*(run.step===RUN-1?2.5:1);
     // Pick a tier first. Otherwise a region with many rare names has no commons.
     const tiers=[0,1,2,3].filter(r=>pool.some(i=>rarityOf(i.id)===r));
     const tier=weighted(tiers,r=>weights[r]*(r>=2?luck:1),rand);
@@ -81,8 +88,8 @@ export function encounter(c:Config,n:Notebook,t:Trail,run:Run,sec:number,region:
   const w=word(pick.id),meet=!w&&!t.caught[pick.id];
   const modes:Mode[]=['kanaToName','nameToKana','kanaToRomaji'];
   const mode=meet?'kanaToName':weighted(modes,m=>w?.wins.includes(modes.indexOf(m))?1:w&&w.due<=sec?9:1,rand);
-  const shiny=++t.pity>=SHINY_SURE||rand()<1/SHINY_ODDS;
-  if(shiny)t.pity=0;
+  const shiny=++t.pity>=SHINY_SURE||rand()<1/shinyOdds(t)||!!t.sparkle;
+  if(shiny){t.pity=0;delete t.sparkle}
   run.seen.push(pick.id);
   if(run.pathLeft&&!--run.pathLeft)delete run.path;
   return {kind:'wild',id:pick.id,shiny,first:!t.caught[pick.id],meet,mode,choices:options(pick,all,mode,rand),misses:[],
@@ -113,7 +120,7 @@ export function answerTerm(s:Station,n:Notebook,t:Trail,id:string,sec:number){
     card.before=masteryPercent(w);w.mode=cardModes.indexOf(card.mode);score(cardConfig(s.cfg),w,sec,right);card.after=masteryPercent(w);
   }
   run.read++;today(t,sec).read++;bump(t.goals,'read');
-  if(right){card.result='right';card.rp=income(s,25);s.gain(card.rp);run.rp+=card.rp;s.kp++;run.kp++}
+  if(right){card.result='right';card.rp=wages(s,t,25);s.gain(card.rp);run.rp+=card.rp;s.kp++;run.kp++}
   else{card.result='wrong';card.picked=id}
   return right;
 }
@@ -125,7 +132,7 @@ function next(c:Config,n:Notebook,t:Trail,run:Run,sec:number,region:number,rand:
   if(slot>=0){
     const term=words&&termCard(c,n,run,sec,rand);if(term)return term;
     const all=items(c,region),known=run.haul.filter(h=>all.find(i=>i.id===h.id)?.origin.note&&!t.last.includes(h.id));
-    const bag:string[]=['chest',...t.berries<MAX_BERRIES?['berry','berry']:[],...known.length?['story','story']:[]];
+    const bag:string[]=['chest',...t.berries<maxBerries(t)?['berry','berry']:[],...known.length?['story','story']:[]];
     const kind=bag[Math.floor(rand()*bag.length)];
     if(kind==='berry')return {kind};
     if(kind==='story'){
@@ -138,6 +145,7 @@ function next(c:Config,n:Notebook,t:Trail,run:Run,sec:number,region:number,rand:
 }
 export function startRun(c:Config,n:Notebook,t:Trail,sec:number,region:number,rand:RNG=Math.random,listening=false,words=false){
   const run={step:0,combo:0,best:0,seen:[],haul:[],missed:[],rp:0n,kp:0,read:0,pathLeft:0} as unknown as Run;
+  if(t.lure){delete t.lure;run.lure=true}
   run.card=next(c,n,t,run,sec,region,rand,listening,words);
   t.run=run;return run;
 }
@@ -167,6 +175,7 @@ export function income(s:Station,seconds:number){
   const earned=s.automated*B(seconds);
   return earned>floor?earned:floor;
 }
+const wages=(s:Station,t:Trail,seconds:number)=>income(s,seconds)*(10n+2n*B(t.lab.kit??0))/10n;
 export const caughtIn=(t:Trail,dex:string[])=>dex.filter(id=>t.caught[id]).length;
 export function catchQuality(ms:number):Quality{return ms<3000?'excellent':ms<6000?'great':'nice'}
 export function answerWild(s:Station,n:Notebook,t:Trail,id:string,ms:number,sec:number){
@@ -209,14 +218,14 @@ export function answerWild(s:Station,n:Notebook,t:Trail,id:string,ms:number,sec:
   if(card.first)bump(t.goals,'meet');
   if(card.quality!=='nice')bump(t.goals,'great');
   t.caught[card.id]=(t.caught[card.id]??0)+1;
-  card.candy=candyFor(card.id,card.shiny);t.candy[family(card.id)]=(t.candy[family(card.id)]??0)+card.candy;
+  card.candy=candyFor(card.id,card.shiny)+(t.lab.jar??0);t.candy[family(card.id)]=(t.candy[family(card.id)]??0)+card.candy;
   const love=hearts(t,card.id);
   if(first){t.bond[card.id]=(t.bond[card.id]??0)+1;if(t.crew.includes(card.id))applyCrew(s,t)}
   if(hearts(t,card.id)>love)card.heart=hearts(t,card.id);
   if(card.shiny&&!t.shiny.includes(card.id))t.shiny.push(card.id);
   run.haul.push({id:card.id,shiny:card.shiny,first:card.first});
   const seconds={nice:12,great:18,excellent:25}[card.quality]*[1,1.5,3,8][rarityOf(card.id)]*(card.shiny?5:1);
-  card.rp=income(s,Math.round(seconds));s.gain(card.rp);run.rp+=card.rp;
+  card.rp=wages(s,t,Math.round(seconds));s.gain(card.rp);run.rp+=card.rp;
   if(first){
     s.kp++;run.kp++;
     // Reading on the Trail also opens the chest left from time away.
@@ -226,18 +235,18 @@ export function answerWild(s:Station,n:Notebook,t:Trail,id:string,ms:number,sec:
 }
 export function pickBerry(t:Trail){
   const card=t.run?.card;requireOk(card?.kind==='berry'&&!card.done,'No berry here');
-  card.done=true;t.berries=Math.min(MAX_BERRIES,t.berries+1);
+  card.done=true;t.berries=Math.min(maxBerries(t),t.berries+1);
 }
 export const CHEST_TAPS=3;
 export function tapChest(s:Station,t:Trail){
   const run=t.run,card=run?.card;requireOk(run&&card?.kind==='chest'&&card.rp===undefined,'No chest here');
   if(++card.taps<CHEST_TAPS)return false;
-  card.rp=income(s,[60,180,600][card.tier]);s.gain(card.rp);run.rp+=card.rp;
+  card.rp=wages(s,t,[60,180,600][card.tier]);s.gain(card.rp);run.rp+=card.rp;
   const kp=[1,2,5][card.tier];s.kp+=B(kp);run.kp+=kp;return true;
 }
 export function pickPath(t:Trail,path:Path){
   const run=t.run,card=run?.card;requireOk(run&&card?.kind==='fork'&&!card.picked&&card.paths.includes(path),'No fork here');
-  card.picked=path;run.path=path;run.pathLeft=path==='treasure'?1:3;
+  card.picked=path;run.pathLeft=path==='treasure'?1:3;run.path=path;
 }
 export const chestLeft=(s:Station)=>s.receipt?{left:s.receipt.required-s.receipt.correct,rp:s.receipt.amount-released(s.receipt)}:undefined;
 
@@ -266,11 +275,14 @@ export function validTrail(t:Trail,regionDex:string[]){
   const counts=(o:unknown)=>!!o&&typeof o==='object'&&Object.entries(o).every(([k,v])=>real(k)&&int(v,1e9));
   if(!counts(t.bond)||!counts(t.candy)||!list(t.crew,x=>x===''||real(x)&&!!t.caught[x],5)||t.crew.length!==5||
     !list(t.badges,x=>typeof x==='string'&&/^R[1-3]-[0-4]$/.test(x),15)||!list(t.team,x=>real(x)&&!!t.caught[x],3))return false;
+  if(!t.lab||!Object.entries(t.lab).every(([k,v])=>['charm','jar','coach','kit','pouch'].includes(k)&&int(v,({charm:4,jar:3,coach:4,kit:5,pouch:3} as Record<string,number>)[k])))return false;
+  if(!t.boosts||!Object.entries(t.boosts).every(([k,v])=>['focus','supply','cache','hatch','incense','basket'].includes(k)&&v&&int(v.n,9)&&int(v.at)))return false;
+  if(!list(t.prizes,x=>typeof x==='string'&&/^R[1-3]-[0-5]$/.test(x),18)||t.track!==undefined&&!real(t.track)||!flag(t.lure)||!flag(t.sparkle))return false;
   if(t.goals!==undefined&&!(t.goals&&int(t.goals.day)&&list(t.goals.list,g=>g&&kinds.includes(g.k)&&int(g.need,100,1)&&int(g.have,g.need)&&flag(g.done),3)&&t.goals.list.length===3))return false;
-  if(!list(t.shiny,real)||!list(t.last,real,20)||!int(t.pity,SHINY_SURE)||!int(t.berries,MAX_BERRIES)||!int(t.runs)||!int(t.best))return false;
+  if(!list(t.shiny,real)||!list(t.last,real,20)||!int(t.pity,SHINY_SURE)||!int(t.berries,MAX_BERRIES+3)||!int(t.runs)||!int(t.best))return false;
   if(!list(t.log,d=>d&&[d.day,d.runs,d.sec,d.read].every(v=>int(v)),60))return false;
   const r=t.run;if(r===undefined)return true;
-  if(!r||!int(r.step,RUN)||![r.combo,r.best,r.kp,r.read].every(v=>int(v))||!int(r.pathLeft,3)||typeof r.rp!=='bigint'||r.rp<0n||!flag(r.done))return false;
+  if(!r||!int(r.step,RUN)||![r.combo,r.best,r.kp,r.read].every(v=>int(v))||!int(r.pathLeft,3)||typeof r.rp!=='bigint'||r.rp<0n||!flag(r.done)||!flag(r.lure))return false;
   if((r.step===RUN)!==!!r.done||r.path!==undefined&&!paths.includes(r.path))return false;
   if(!list(r.seen,x=>here(x)||termById.has(x))||!list(r.missed,here)||!list(r.haul,h=>h&&here(h.id)&&typeof h.shiny==='boolean'&&typeof h.first==='boolean'))return false;
   const k=r.card;if(!k)return false;

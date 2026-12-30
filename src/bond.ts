@@ -18,7 +18,7 @@ export const HEARTS=[1,3,6,10,15];
 export const EVOLVE_HEARTS=2;
 export const TREAT_KP=10;
 export const TREAT_CANDY=3;
-export type Growth={caught:Record<string,number>,shiny:string[],bond:Record<string,number>,candy:Record<string,number>,crew:string[]};
+export type Growth={caught:Record<string,number>,shiny:string[],bond:Record<string,number>,candy:Record<string,number>,crew:string[],lab:Record<string,number>};
 export const hearts=(t:Growth,id:string)=>HEARTS.filter(n=>(t.bond[id]??0)>=n).length;
 export const candyOf=(t:Growth,id:string)=>t.candy[family(id)]??0;
 export const candyFor=(id:string,shiny:boolean)=>[3,4,5,10][rarityOf(id)]*(shiny?3:1);
@@ -40,7 +40,7 @@ export function evolve(t:Growth,from:string,to:string,dex:string[]){
   t.bond[to]=Math.max(t.bond[to]??0,1,Math.floor((t.bond[from]??0)/2));
   if(t.shiny.includes(from)&&!t.shiny.includes(to))t.shiny.push(to);
 }
-export const power=(t:Growth,id:string)=>10+hearts(t,id)*2+rarityOf(id)*2+stageOf(id)*3;
+export const power=(t:Growth,id:string)=>10+hearts(t,id)*2+rarityOf(id)*2+stageOf(id)*3+(t.lab.coach??0)*2;
 export const crewBps=(t:Growth,id:string)=>300+hearts(t,id)*400+rarityOf(id)*300+stageOf(id)*300;
 export function applyCrew(s:Station,t:Growth){s.crew=t.crew.map(id=>id?crewBps(t,id):0)}
 // One Pokémon holds one job.

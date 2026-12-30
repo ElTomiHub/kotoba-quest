@@ -18,7 +18,7 @@ export const HEARTS=[1,3,6,10,15];
 export const EVOLVE_HEARTS=2;
 export const TREAT_KP=10;
 export const TREAT_CANDY=3;
-                                                                                                                                      
+                                                                                                                                                                
 export const hearts=(t       ,id       )=>HEARTS.filter(n=>(t.bond[id]??0)>=n).length;
 export const candyOf=(t       ,id       )=>t.candy[family(id)]??0;
 export const candyFor=(id       ,shiny        )=>[3,4,5,10][rarityOf(id)]*(shiny?3:1);
@@ -40,7 +40,7 @@ export function evolve(t       ,from       ,to       ,dex         ){
   t.bond[to]=Math.max(t.bond[to]??0,1,Math.floor((t.bond[from]??0)/2));
   if(t.shiny.includes(from)&&!t.shiny.includes(to))t.shiny.push(to);
 }
-export const power=(t       ,id       )=>10+hearts(t,id)*2+rarityOf(id)*2+stageOf(id)*3;
+export const power=(t       ,id       )=>10+hearts(t,id)*2+rarityOf(id)*2+stageOf(id)*3+(t.lab.coach??0)*2;
 export const crewBps=(t       ,id       )=>300+hearts(t,id)*400+rarityOf(id)*300+stageOf(id)*300;
 export function applyCrew(s        ,t       ){s.crew=t.crew.map(id=>id?crewBps(t,id):0)}
 // One Pokémon holds one job.

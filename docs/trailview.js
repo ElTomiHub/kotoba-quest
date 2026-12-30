@@ -73,7 +73,7 @@ function termView(card         ,ui      ){
 }
 function special(card                            ,all       ,ui      ,fresh        ,berries       ){
   if(card.kind==='berry')return '<article class="tcard find">'+'<div class="meadow">'+berry+grass+'</div><div class="reveal"><h1 lang="ja" class="name">きのみ</h1><p class="who"><b>Berry · kinomi</b></p>'+
-    '<p>'+(card.done?'In your bag: '+berries+' of 3.':'It saves your combo after one wrong answer.')+'</p></div>'+(card.done?'':'<div class="deck">'+ui.btn('berry','Pick it up',false,'wide')+'</div>')+'</article>';
+    '<p>'+(card.done?'In your bag: '+berries+' '+(berries===1?'berry':'berries')+'.':'It saves your combo after one wrong answer.')+'</p></div>'+(card.done?'':'<div class="deck">'+ui.btn('berry','Pick it up',false,'wide')+'</div>')+'</article>';
   if(card.kind==='chest'){
     const open=card.rp!==undefined,name=['Wooden','Silver','Golden'][card.tier];
     return '<article class="tcard find t'+card.tier+(open?' opened':'')+(fresh?' play':'')+'"><div class="meadow">'+ui.btn('chest','<span class="sr">Tap the chest</span><span class="shake'+card.taps+'">'+chestArt(card.tier,open)+'</span>',open,'chestTap')+grass+'</div>'+
@@ -108,7 +108,7 @@ export function trailView(t      ,s        ,n         ,ui      ,fresh        ){
   const foot=ready?ui.btn('walk','<i class="chev" aria-hidden="true"></i>Swipe up',false,'plain walk'):card.kind==='wild'||card.kind==='term'&&!card.meet?ui.btn('walk',card.kind==='term'?'Skip':'Let it go',false,'plain walk quiet'):'';
   return '<div class="trail" style="--tint:'+tint+'"><div class="trailTop"><div class="dots" role="img" aria-label="Card '+(run.step+1)+' of '+RUN+'">'+Array.from({length:RUN},(_,i)=>'<i class="'+(i<run.step?'past':i===run.step?'here':'')+'"></i>').join('')+'</div>'+
     '<div class="trailStats"><span class="combo'+(run.combo>=3?' hot':'')+'">'+(run.combo?'Combo <b>'+run.combo+'</b>':'Combo starts with a clean catch')+'</span><span>'+
-    (chest?'<span class="returnChest">Return chest · '+chest.left+' to go</span>':run.path?'<span lang="ja">'+signs[run.path].jp+'</span>':'')+
+    (chest?'<span class="returnChest">Return chest · '+chest.left+' to go</span>':run.path?'<span lang="ja">'+signs[run.path].jp+'</span>':run.lure?'<span>Incense lit</span>':'')+
     (t.berries?'<span class="bag" title="Berries">'+berry.repeat(t.berries)+'<span class="sr">'+t.berries+' berries</span></span>':'')+'</span></div></div>'+
     '<div class="stage">'+(card.kind==='wild'?wildCard(card,all,ui,fresh):card.kind==='term'?termView(card,ui):special(card,all,ui,fresh,t.berries))+'</div><div class="trailFoot">'+foot+'</div></div>';
 }

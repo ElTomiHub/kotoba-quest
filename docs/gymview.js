@@ -1,14 +1,14 @@
-import {UNIT,           } from './engine.js';
-import {answer,items,         } from './study.js';
+import {           } from './engine.js';
+import {answer,         } from './study.js';
 import {poke} from './marks.js';
 import {beats,reading} from './kana.js';
-import {goalList,heartRow,typePill,english,grass,pill,plain,          } from './parts.js';
+import {heartRow,typePill,english,grass,pill,plain,          } from './parts.js';
 import {          } from './trail.js';
-import {TREAT_CANDY,TREAT_KP,candyOf,evolutions,EVOLVE_HEARTS,hearts,HEARTS,power,crewBps,typesOf,nextForms,             } from './bond.js';
+import {TREAT_CANDY,TREAT_KP,candyOf,evolutions,EVOLVE_HEARTS,hearts,HEARTS,power,crewBps,typesOf,nextForms} from './bond.js';
 import {GYMS,TURN_MS,gym,gymState,matchup,solution,typeNames,                        } from './gym.js';
 export function gymList(c       ,t      ,region       ,count       ,ui      ,find                  ){
   let next=true;
-  return '<div class="section"><h2>Gyms</h2><b>'+t.badges.filter(b=>b.startsWith(c.regions[region].id+'-')).length+' / '+GYMS+' badges</b></div>'+goalList(t.goals,ui)+
+  return '<div class="section"><h3>Gyms</h3><b>'+t.badges.filter(b=>b.startsWith(c.regions[region].id+'-')).length+' / '+GYMS+' badges</b></div>'+
     Array.from({length:GYMS},(_,k)=>{
       const g=gym(c,region,k),st=gymState(c,t,region,k,count),here=!st.won&&next;if(!st.won)next=false;
       return '<article class="row gymRow'+(st.won?' won':'')+(here?' here':'')+'"><div class="badge b'+k+'">'+(st.won?ui.icon('star'):k+1)+'</div><div class="grow"><h3>'+g.page+' Gym</h3><p><span lang="ja">'+g.jp+'</span> · '+g.reading+'</p>'+
@@ -27,7 +27,7 @@ export function teamPicker(c       ,t      ,region       ,k       ,team         
 }
 const hpBar=(f        ,before       )=>'<div class="hp" role="img" aria-label="'+f.hp+' of '+f.max+' health"><i style="--from:'+100*before/f.max+'%;--to:'+100*f.hp/f.max+'%" class="'+(f.hp*4<f.max?'low':f.hp*2<f.max?'mid':'')+'"></i></div>';
 export function battleView(c       ,t      ,b       ,ui      ,find                  ,fresh        ){
-  const foe=b.foes[b.foe],mine=b.team[b.mine],turn=b.turn,g=gym(c,b.region,b.k),q=b.question,all=items(c,b.region),side=(f        ,who             ,hurt       )=>
+  const foe=b.foes[b.foe],mine=b.team[b.mine],turn=b.turn,g=gym(c,b.region,b.k),q=b.question,side=(f        ,who             ,hurt       )=>
     '<div class="fighter '+who+(turn&&fresh?(hurt?' hurt':'')+((who==='foe'?turn.taken:turn.dealt)?' strike':''):'')+(f.hp?'':' down')+'"><div class="plate"><b><span lang="ja">'+find(f.id).kana+'</span></b><span>'+typesOf(f.id).map(x=>typePill(x)).join('')+'</span>'+hpBar(f,f.hp+hurt)+'</div>'+
     poke(find(f.id),{shiny:who==='mine'&&t.shiny.includes(f.id)})+(hurt&&fresh?'<em class="damage">−'+hurt+'</em>':'')+'</div>';
   if(b.over)return '<div class="trail done battleEnd" style="--tint:'+(b.over==='won'?'#f1c84e':'#8d93a8')+'"><article class="tcard camp"><div class="campTop"><p class="cue">'+g.page+' Gym</p><h1>'+(b.over==='won'?'You won the badge!':'Your team needs a rest')+'</h1>'+
@@ -70,11 +70,11 @@ export function growth(t      ,item     ,dex         ,ui      ,find             
   const h=hearts(t,item.id),reads=t.bond[item.id]??0,goal=HEARTS[h],forms=evolutions(t,item.id,dex),job=t.crew.indexOf(item.id);
   return '<div class="growth"><div class="line"><span>'+typesOf(item.id).map(x=>typePill(x,true)).join(' ')+'</span><b>Power '+power(t,item.id)+'</b></div>'+
     '<div class="line">'+heartRow(h)+'<small>'+(goal?(goal-reads)+' clean '+(goal-reads===1?'read':'reads')+' to the next heart':'Best friends')+'</small></div>'+
-    '<div class="line"><p>'+candyOf(t,item.id)+' family candy · Station bonus +'+crewBps(t,item.id)/100+'%'+(job>=0?' · Working on G'+(job+1):'')+'</p>'+(nextForms(item.id).length?ui.btn('treat-'+item.id,'+'+TREAT_CANDY+' candy · '+TREAT_KP+' KP',false,'soft treat'):'')+'</div>'+
+    '<div class="line"><p>'+candyOf(t,item.id)+' family candy · Station bonus +'+crewBps(t,item.id)/100+'%'+(job>=0?' · Working on the '+ui.job(job):'')+'</p>'+(nextForms(item.id).length?ui.btn('treat-'+item.id,'+'+TREAT_CANDY+' candy · '+TREAT_KP+' KP',false,'soft treat'):'')+'</div>'+
     forms.map(e=>'<div class="form">'+poke(find(e.to),{moving:false,secret:!t.caught[e.to],classes:'tiny'})+'<div class="grow"><b>'+(t.caught[e.to]?plain(find(e.to).meaning):'？？？')+'</b><small>'+Math.min(e.candy,e.cost)+' / '+e.cost+' candy · '+Math.min(e.hearts,EVOLVE_HEARTS)+' / '+EVOLVE_HEARTS+' hearts</small></div>'+ui.btn('evolve-'+e.from+'-'+e.to,'Evolve',!e.ready,'')+'</div>').join('')+
     (!forms.length&&nextForms(item.id).length?'<p>Its next form lives in another region.</p>':'')+'</div>';
 }
 export function crewPicker(t      ,row       ,label       ,list         ,ui      ,find                  ){
   return '<p>The Pokémon working here raises the income of this equipment. More hearts mean a bigger bonus.</p>'+(t.crew[row]?ui.btn('send-'+row+'-none','Give '+plain(find(t.crew[row]).meaning)+' a break',false,'soft wide'):'')+
-    '<div class="picks">'+list.map(id=>ui.btn('send-'+row+'-'+id,poke(find(id),{shiny:t.shiny.includes(id),moving:false,classes:'tiny'})+'<b>'+plain(find(id).meaning)+'</b>'+heartRow(hearts(t,id))+'<small>+'+crewBps(t,id)/100+'%'+(t.crew.includes(id)?' · On G'+(t.crew.indexOf(id)+1):'')+'</small>',false,'pick'+(t.crew[row]===id?' on':''))).join('')+'</div>';
+    '<div class="picks">'+list.map(id=>ui.btn('send-'+row+'-'+id,poke(find(id),{shiny:t.shiny.includes(id),moving:false,classes:'tiny'})+'<b>'+plain(find(id).meaning)+'</b>'+heartRow(hearts(t,id))+'<small>+'+crewBps(t,id)/100+'%'+(t.crew.includes(id)?' · Busy':'')+'</small>',false,'pick'+(t.crew[row]===id?' on':''))).join('')+'</div>';
 }

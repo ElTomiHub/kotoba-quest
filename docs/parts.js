@@ -4,7 +4,7 @@ import {goalText,allDone,          } from './goals.js';
 import {HEARTS,             } from './bond.js';
 import {typeNames} from './gym.js';
 // Small pieces shared by the Trail, gym and Dex screens.
-                                                                                                                                                                       
+                                                                                                                                                                                                
                              
 export const plain=(t       )=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 export const ball='<svg class="ball" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#fffaf0"/><path d="M4 32a28 28 0 0156 0z" fill="#e4572e"/><path d="M4 32h56" stroke="#17332e" stroke-width="5"/><circle cx="32" cy="32" r="28" fill="none" stroke="#17332e" stroke-width="4"/><circle cx="32" cy="32" r="8.5" fill="#fffaf0" stroke="#17332e" stroke-width="4"/></svg>';

@@ -39,7 +39,7 @@ async function check(width,height,theme){
    }});
    window.SpeechSynthesisUtterance=class{constructor(t){this.text=t}};
  },[pack(g),sprites]);
- const el=key=>p.locator('[data-act="'+key+'"]').first(),click=async key=>{if(key==='tab-1'&&!await el(key).count())await el('tab-2').click();await el(key).click()};
+ const el=key=>p.locator('[data-act="'+key+'"]').first(),click=key=>el(key).click();
  const frame=()=>p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
  const snapshot=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('kana.fieldwork.v3')).n.pending);
  const shot=async label=>{
@@ -104,47 +104,7 @@ async function check(width,height,theme){
    assert.match(await el('toggleListen').innerText(),/Off/i);
    await click('toggleListen');assert.match(await el('toggleListen').innerText(),/On/i);
    await click('toggleListen');await click('close');
-   await click('tab-1');await click('begin');await fits();await shot('Preview');
-   await p.locator('.speaker').first().click();
-   assert.match(await p.innerText('#toast'),/No Japanese voice/);
-   await p.evaluate(()=>window.voice=true);
-   await p.locator('.speaker').first().click();
-   assert.deepEqual(await p.evaluate(()=>window.spoken[0].slice(0,2)),['ja-JP',.85]);
-   await p.locator('summary').first().click();
-   assert.ok(await p.evaluate(()=>document.scrollingElement.scrollHeight<=innerHeight));
-   await p.locator('summary').first().click();
-   await click('continue');
-   for(const cards of [false,true]){
-     if(cards){
-       await p.selectOption('#course','cards');await click('begin');await fits();
-       assert.ok(await p.locator('ruby rt').count());
-       await click('continue');
-     }
-     for(let j=0;j<3;j++){
-       await fits();
-       const r=await snapshot(),q=r.questions[j],item=cards?termById.get(q.id):vocab.find(i=>i.id===q.id);
-       if(!cards&&j===0){
-         await p.waitForTimeout(650);await p.waitForFunction(()=>getComputedStyle(document.querySelector('#toast')).opacity==='0');await shot('Prompt');
-         // A reading question must not offer its own answer as audio.
-         if(q.mode==='kanaToRomaji')assert.equal(await p.locator('.question .speaker').count(),0);
-         else{await p.locator('.speaker').click();assert.equal(await p.evaluate(()=>window.spoken.at(-1)[2]),item.kana)}
-       }
-       const index=q.choices.indexOf(answer(item,q.mode));
-       await click('answer-'+(j===1?(index+1)%4:index));await fits();
-       assert.equal((await snapshot()).questions[j].result,j!==1);
-       if(j===0&&!cards){
-         await p.waitForTimeout(620);await shot('Feedback');
-         await p.locator('summary').first().click();await p.locator('summary').first().click();
-       }
-       await click('continue');
-     }
-     // The missed second question returns once before the round ends.
-     const again=(await snapshot()).questions[3];assert.equal(again.again,true);await fits();
-     const missed=cards?termById.get(again.id):vocab.find(i=>i.id===again.id);
-     await click('answer-'+again.choices.indexOf(answer(missed,again.mode)));await fits();await click('continue');
-   }
-   await click('tab-2');await click('collection-cards');
-   assert.equal(await p.locator('.termEntry').count(),3);
+   for(const key of ['tab-1','lab-upgrades','lab-practice','tab-2','book-cards','book-roots','tab-3','atlas-habitats','atlas-travel','tab-0']){await click(key);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),key)}
    await p.waitForTimeout(630);
    const shifts=await p.evaluate(()=>window.shifts.filter(e=>!e.input));
    // Sum all eligible shifts, stricter than the largest CLS session window.

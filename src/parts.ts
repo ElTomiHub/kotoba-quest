@@ -4,7 +4,7 @@ import {goalText,allDone,type Goals} from './goals.ts';
 import {HEARTS,type PokeType} from './bond.ts';
 import {typeNames} from './gym.ts';
 // Small pieces shared by the Trail, gym and Dex screens.
-export type Tools={prize?:string[],btn:(key:string,label:string,off?:boolean,classes?:string)=>string,icon:(key:string)=>string,short:(n:bigint)=>string,voice:boolean,
+export type Tools={prize?:string[],job:(row:number)=>string,btn:(key:string,label:string,off?:boolean,classes?:string)=>string,icon:(key:string)=>string,short:(n:bigint)=>string,voice:boolean,
   backup:boolean,now:number};
 export const plain=(t:string)=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 export const ball='<svg class="ball" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#fffaf0"/><path d="M4 32a28 28 0 0156 0z" fill="#e4572e"/><path d="M4 32h56" stroke="#17332e" stroke-width="5"/><circle cx="32" cy="32" r="28" fill="none" stroke="#17332e" stroke-width="4"/><circle cx="32" cy="32" r="8.5" fill="#fffaf0" stroke="#17332e" stroke-width="4"/></svg>';
