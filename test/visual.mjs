@@ -36,11 +36,13 @@ async function setup(width,height,theme,save=pack(g)){
  await p.addInitScript(([val,pack])=>{
    if(pack)localStorage.setItem("kotoba.quest.bw.151",pack);
    let seed=79;Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+   window.reseed=()=>{seed=79}; // Goals draw from the same source when the game opens.
    if(!localStorage.getItem('kana.fieldwork.v3'))localStorage.setItem('kana.fieldwork.v3',val);
  },[save,spritePack]);
  await p.goto(base+'#station');await p.waitForSelector('main');return p;
 }
-const click=(p,key)=>p.locator('[data-act="'+key+'"]').first().click();
+// The practice room opens from the Dex.
+const click=async(p,key)=>{const el=k=>p.locator('[data-act="'+k+'"]').first();if(key==='tab-1'&&!await el(key).count())await el('tab-2').click();await el(key).click()};
 const snap=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('kana.fieldwork.v3')));
 async function shot(p,file){
  await p.evaluate(()=>document.fonts.ready);
@@ -62,7 +64,7 @@ try{
    assert.equal(Object.keys(JSON.parse(spritePack)).length,251);
    assert.equal(await src.locator('#nameLimit').count(),0);
    await src.evaluate(async()=>{await navigator.serviceWorker.ready});await src.context().setOffline(true);
-   await src.reload();await src.waitForSelector('.partner img');
+   await src.reload();await click(src,'tab-1');await click(src,'panel-practice');await src.waitForSelector('.partner img');
    assert.ok(await src.locator('.partner img').evaluate(async el=>{await el.decode();return el.naturalWidth>0}));
    await click(src,'settings');assert.match(await src.innerText('.dialog'),/No daily limit/);await shot(src,'Settings');
    await src.context().close();
@@ -123,7 +125,8 @@ try{
  await newcomer.locator('summary').first().click();await shot(newcomer,'Preview-origin');
  await newcomer.context().close();
  const back=await setup(390,844,'dark',pack({...g,stamp:time-28800000}));
- await shot(back,'Return');await click(back,'viewOffer');await shot(back,'Offers');
+ await shot(back,'Return');await click(back,'viewOffer');assert.match(await back.innerText('.returnChest'),/Return chest/);
+ await click(back,'tab-1');await click(back,'panel-offers');await shot(back,'Offers');
  await click(back,'debrief');const card=(await snap(back)).n.pending.questions[0];
  const name=vocab.find(v=>v.id===card.id);
  assert.equal(await back.locator('.content input,.content textarea').count(),0);
@@ -139,7 +142,7 @@ try{
    w.due=time/1000+(j?3600:0);return w;
  });
  const buddy=await setup(390,844,'light',pack(unlocked));
- await click(buddy,'tab-1');await click(buddy,'begin');
+ await click(buddy,'tab-1');await buddy.evaluate(()=>window.reseed());await click(buddy,'begin');
  const firstQ=(await snap(buddy)).n.pending.questions[0];
  assert.equal(firstQ.mode,'kanaToRomaji');
  await click(buddy,'answer-'+firstQ.choices.indexOf(first.romaji));
@@ -151,7 +154,7 @@ try{
  await shot(buddy,'Study');
  await click(buddy,'tab-2');await click(buddy,'dex-'+first.id);
  await click(buddy,'partner-'+first.id);await shot(buddy,'Partner');
- await click(buddy,'tab-0');await click(buddy,'train');
+ await click(buddy,'tab-1');await click(buddy,'panel-practice');await click(buddy,'train');
  const started=await snap(buddy);
  assert.equal(started.n.pending.partner,first.id);
  for(let j=0;j<3;j++){

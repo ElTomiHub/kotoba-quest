@@ -106,7 +106,7 @@ test('Bad clipboard input, version mismatches, untrusted labels and failed write
 test('Migrate an unexpired v0.3 receipt while keeping its partial round and balances',()=>{
   const raw=readFileSync('reference/v3-save.json','utf8').trim();
   const expected=JSON.parse(raw),r=expected.s.receipt;
-  expected.s.cacheDay=-1;expected.s.cacheUses=0;
+  expected.s.cacheDay=-1;expected.s.cacheUses=0;expected.s.crew=[0,0,0,0,0];
   r.required=r.costKP;r.correct=0;delete r.expires;delete r.costKP;
   assert.deepEqual(JSON.parse(pack(inspectSave(raw))),expected);
 });

@@ -17,7 +17,8 @@ p.setDefaultTimeout(5000);
 let clock=Date.UTC(2026,0,1,0);
 const jump=async sec=>{clock+=sec*1000;await p.clock.setFixedTime(new Date(clock));};
 const el=k=>p.locator('[data-act="'+k+'"]');
-const click=async k=>el(k).first().click();
+// The practice room opens from the Dex.
+const click=async k=>{if(k==='tab-1'&&!await el(k).count())await el('tab-2').click();await el(k).first().click()};
 const snap=async()=>p.evaluate(()=>JSON.parse(localStorage.getItem('kana.fieldwork.v3')));
 const fit=async()=>assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 async function correct(){
@@ -43,7 +44,7 @@ try{
   assert.equal(await p.locator('.brand').innerText(),'Kotoba Quest');
   await p.evaluate(async()=>{await navigator.serviceWorker.ready});
   await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  await fit();await click('summary');
+  await fit();await click('tab-1');
   assert.equal(await p.locator('.dialog').count(),0);assert.match(await p.locator('.content').innerText(),/All caught up/);
   assert.match(await p.locator('.content').innerText(),/0 WORDS DUE/i);
   await click('tab-0');await click('ledger');await click('last');

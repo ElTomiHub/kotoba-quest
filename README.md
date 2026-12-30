@@ -1,6 +1,6 @@
 # Kotoba Quest
 
-**[Play Kotoba Quest](https://eltomihub.github.io/kotoba-quest/)** · v0.4.0
+**[Play Kotoba Quest](https://eltomihub.github.io/kotoba-quest/)** · v0.5.0
 
 Learn katakana and Japanese card vocabulary in short rounds as your research station grows. Read Japanese names, match them to English, then tap the matching romaji reading. All quiz answers are multiple choice, including practice and Debrief. Check in twice a day or play at your own pace.
 
@@ -18,7 +18,19 @@ The game opens on the Trail, a walk of 12 cards. Read or hear a Japanese name to
 * **Camp** ends each walk. **Settings → Your last walks** keeps a private log of walks, minutes and names read.
 * **Return chest.** Clean catches also recover the RP missed while away. The older Debrief remains under **Study → Offers**.
 
-Add `#station` to the address to open on the Station instead. The rules live in **src/trail.ts**, the cards in **src/trailview.ts** and the sounds in **src/feel.ts**. **data/wild.json** holds a rarity and color for each Pokémon, derived from the PokéAPI species table.
+## Growing, gyms and goals
+
+* **Hearts and candy.** Every catch gives candy to the whole family. Clean first-try reads grow hearts at 1, 3, 6, 10 and 15 reads. KP also buys candy in the Dex.
+* **Evolution** costs 12 candy for a first form and 30 for a second, plus two hearts. Read the new name to finish. The earlier form stays in the Dex.
+* **Crew.** Tap the equipment picture on the Station to give a caught Pokémon a job. Its bonus depends on hearts, rarity and form, and applies to that row only.
+* **Gyms.** Each region has five. They open as the regional Dex fills. Answers are attacks: speed, combo, power and type decide the damage, and a miss or slow answer lets the rival strike. Types are shown in Japanese. Battles never change the review schedule, and losing costs nothing.
+* **Goals.** Three at a time with no deadline. A finished set is replaced on a later day.
+* **Card words** from the TCG course appear on the Trail under the normal review rules. Turn them off in Settings.
+* **Practice room.** The former Study tab now opens from the Dex. The Trail covers the same reviews.
+
+The rules live in **src/bond.ts**, **src/gym.ts** and **src/goals.ts**, and their screens in **src/gymview.ts**. Saves from 0.4 are upgraded when opened: past catches count as candy and clean reads.
+
+Add `#station` to the address to open on the Station instead. The rules live in **src/trail.ts**, the cards in **src/trailview.ts** and the sounds in **src/feel.ts**. **data/wild.json** holds a rarity and color for each Pokémon, derived from the PokéAPI species table, with its types and earlier form. **data/types.json** is the type chart.
 
 ## What's included
 

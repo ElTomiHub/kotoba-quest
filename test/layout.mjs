@@ -39,7 +39,7 @@ async function check(width,height,theme){
    }});
    window.SpeechSynthesisUtterance=class{constructor(t){this.text=t}};
  },[pack(g),sprites]);
- const el=key=>p.locator('[data-act="'+key+'"]').first(),click=key=>el(key).click();
+ const el=key=>p.locator('[data-act="'+key+'"]').first(),click=async key=>{if(key==='tab-1'&&!await el(key).count())await el('tab-2').click();await el(key).click()};
  const frame=()=>p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
  const snapshot=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('kana.fieldwork.v3')).n.pending);
  const shot=async label=>{

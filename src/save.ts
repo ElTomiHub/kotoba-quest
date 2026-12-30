@@ -2,7 +2,8 @@ import {Station,config,requireOk,sites,sum,B,UNIT} from './engine.ts';
 import {candidates} from './presentation.ts';
 import {readingShuffle,notebook,refresh,pauseDebrief,items,answer,type Notebook} from './study.ts';
 import {cardModes,CARD_ID,terms,termById,courseBonus} from './cards.ts';
-import {validTrail,type Trail} from './trail.ts';
+import {applyCrew} from './bond.ts';
+import {validTrail,upgradeTrail,type Trail} from './trail.ts';
 import {type RecordBook,grantMenu,achievements} from './progression.ts';
 export const KEY='kana.fieldwork.v3';
 export type Game={trail?:Trail,atlas?:RecordBook,s:Station,n:Notebook,stamp:number,created:number,version:number,revision:number,partner?:string,
@@ -67,6 +68,8 @@ function hydrate(x:Game):Game{
   const allowed=Object.keys(station).filter(k=>!['cfg','prices','ind','events'].includes(k));
   if(!Object.hasOwn(s,'cacheDay')&&!Object.hasOwn(s,'cacheUses')){s.cacheDay=-1;s.cacheUses=0}
   check(int(s.cacheDay,Number.MAX_SAFE_INTEGER,-1)&&int(s.cacheUses,c.bonuses.dataCache.dailyLimit)&&(s.cacheDay>=0||!s.cacheUses));
+  if(!Object.hasOwn(s,'crew'))s.crew=[0,0,0,0,0];
+  check(Array.isArray(s.crew)&&s.crew.length===5&&s.crew.every(v=>int(v,10000)));
   keys(s,allowed);
   check(allowed.every(k=>k==='receipt'||Object.hasOwn(s,k)));
   check([s.raw,s.lifetime,s.spent,s.pd,s.kp,s.pdSpent].every(money));
@@ -117,6 +120,7 @@ function hydrate(x:Game):Game{
     keys(n.carry,itinerary.map(r=>r.id));
     for(const r of itinerary)if(Object.hasOwn(n.carry,r.id))check(int(n.carry[r.id],r.dex.length-q.initialNames,r.id===regionId?Math.max(1,overflow):1));
   }
+  if(x.trail!==undefined)upgradeTrail(x.trail);
   if(x.trail!==undefined)check(validTrail(x.trail,c.regions[region].dex));
   if(x.partner!==undefined)check(ids.has(x.partner)&&n.words.some(w=>w.item===x.partner&&w.rank>=2));
   if(n.pending!==undefined){
@@ -156,7 +160,7 @@ function hydrate(x:Game):Game{
         p.choices.every(v=>valid.includes(v))&&p.choices.includes(answer(target,p.mode)));
     }
   }
-  x.s=Object.assign(station,s);return x;
+  x.s=Object.assign(station,s);if(x.trail)applyCrew(x.s,x.trail);return x;
 }
 export function unpack(raw:string):Game{return hydrate(decode(raw))}
 export const BACKUP_VERSION=1;

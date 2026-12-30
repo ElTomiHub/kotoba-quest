@@ -2,12 +2,11 @@ import {UNIT,            } from './engine.js';
 import {answer,items,                       } from './study.js';
 import {beats} from './kana.js';
 import {poke} from './marks.js';
-import {RUN,CHEST_TAPS,caughtIn,chestLeft,colorOf,differing,rarities,rarityOf,settled,today,                                        } from './trail.js';
-                                                                                                                                                       
-                             
+import {RUN,CHEST_TAPS,caughtIn,chestLeft,rarities,settled,today,                                                      } from './trail.js';
+import {colorOf,rarityOf,readyToEvolve,candyOf} from './bond.js';
+import {goalList,heartRow,plain,ball,marked,compare,grass,pill,          } from './parts.js';
+import {termById,ruby,         } from './cards.js';
 const tints                      ={black:'#8d93a8',blue:'#5aa6e6',brown:'#c79a62',gray:'#9fb0b8',green:'#66c18c',pink:'#f0a0b8',purple:'#a98be0',red:'#ee8066',white:'#c9d6e2',yellow:'#f1c84e'};
-const plain=(t       )=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-export const ball='<svg class="ball" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#fffaf0"/><path d="M4 32a28 28 0 0156 0z" fill="#e4572e"/><path d="M4 32h56" stroke="#17332e" stroke-width="5"/><circle cx="32" cy="32" r="28" fill="none" stroke="#17332e" stroke-width="4"/><circle cx="32" cy="32" r="8.5" fill="#fffaf0" stroke="#17332e" stroke-width="4"/></svg>';
 const berry='<svg class="prop" viewBox="0 0 96 96" aria-hidden="true"><path d="M48 30c-26-8-38 14-28 36 7 15 19 20 28 20s21-5 28-20c10-22-2-44-28-36z" fill="#4f86d9" stroke="#17332e" stroke-width="4"/><path d="M48 31c-2-10 2-18 11-23M48 30c-9-9-19-9-25-5 5 8 14 11 25 5zM49 30c8-9 17-10 24-5-5 8-13 11-24 5z" fill="#66c18c" stroke="#17332e" stroke-width="4" stroke-linejoin="round"/><path d="M29 50c-2 8 1 15 5 20" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6" fill="none"/></svg>';
 const chestArt=(tier       ,open        )=>{
   const c=['#c98a4b','#b9c6cf','#f1c13f'][tier];
@@ -19,26 +18,19 @@ const signs                                                                 ={
   rare:{jp:'どうくつ',reading:'doukutsu',title:'Cave',text:'Rare Pokémon are three times as likely for 3 meetings'},
   new:{jp:'くさむら',reading:'kusamura',title:'Tall grass',text:'Look for Pokémon you have not caught for 3 meetings'},
   treasure:{jp:'たからもの',reading:'takaramono',title:'Treasure',text:'A silver or gold chest comes next'}};
-const marked=(a       ,b       )=>differing(a,b).map(x=>x.diff?'<mark>'+x.ch+'</mark>':x.ch).join('');
-export function compare(picked     ,right     ){
-  return '<div class="compare"><div><small>You picked</small><b lang="ja">'+marked(picked.kana,right.kana)+'</b><span>'+plain(picked.meaning)+' · '+picked.romaji+'</span></div>'+
-    '<div><small>This was</small><b lang="ja">'+marked(right.kana,picked.kana)+'</b><span>'+plain(right.meaning)+' · '+right.romaji+'</span></div></div>';
-}
-const grass='<svg class="grass" viewBox="0 0 390 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V40Q6 40 7 13Q8 36 13 40Q19 40 20 16Q21 36 26 40Q33 40 35 8Q36 36 42 40Q48 40 49 6Q50 36 55 40Q61 40 62 16Q63 36 68 40Q77 40 78 13Q80 36 87 40Q93 40 94 11Q95 36 100 40Q109 40 110 21Q112 36 119 40Q126 40 128 12Q129 36 135 40Q141 40 142 7Q143 36 148 40Q155 40 157 10Q158 36 164 40Q170 40 171 12Q172 36 177 40Q184 40 186 10Q187 36 193 40Q199 40 200 13Q201 36 206 40Q213 40 215 15Q216 36 222 40Q228 40 229 14Q230 36 235 40Q244 40 245 16Q247 36 254 40Q263 40 264 11Q266 36 273 40Q279 40 280 11Q281 36 286 40Q293 40 295 12Q296 36 302 40Q308 40 309 21Q310 36 315 40Q322 40 324 4Q325 36 331 40Q338 40 340 22Q341 36 347 40Q356 40 357 13Q359 36 366 40Q375 40 376 10Q378 36 385 40Q387 40 388 17Q388 36 390 40V70z"/></svg>';
 function kanaLine(item     ,aid        ){
   if(!aid)return '<h1 class="name" lang="ja">'+item.kana+'</h1>';
   return '<h1 class="name aided" lang="ja">'+beats(item.kana).map(b=>'<ruby>'+b.kana+'<rt>'+b.romaji+'</rt></ruby>').join('')+'</h1>';
 }
-const pill=(text       ,kind='')=>'<span class="pill '+kind+'">'+text+'</span>';
 function wildCard(card     ,all       ,ui      ,fresh        ){
   const find=(id       )=>all.find(i=>i.id===id) ,item=find(card.id),tier=rarityOf(card.id);
   const badges='<div class="badges">'+pill(rarities[tier],'r'+tier)+(card.shiny?pill('✦ Shiny','shine'):'')+(card.first?pill('New','new'):'')+'</div>';
   const speaker=ui.btn('speak-'+item.id,ui.icon('audio')+'<span class="sr">Play Japanese pronunciation</span>',false,'speaker');
   if(card.result==='caught'){
     const praise={nice:'Caught!',great:'Great catch!',excellent:'Excellent catch!'}[card.quality ];
-    const rewards=[pill('+'+ui.short(card.rp /UNIT)+' RP','rp'),...card.misses.length?[]:[pill('+1 KP','kp')],...card.chest?[pill('Return chest +'+ui.short(card.chest/UNIT)+' RP','chestPill')]:[]].join('');
-    const progress=card.after===undefined?'':'<p class="learned">'+(card.mastered?'★ Name mastered'+(card.unlocked?' · '+plain(all.find(i=>i.id===card.unlocked)?.meaning??'')+' joins your lessons':''):
-      card.after>card.before ?'Memory '+card.before+'% → '+card.after+'%':'Review done')+'</p>';
+    const rewards=[pill('+'+ui.short(card.rp /UNIT)+' RP','rp'),...card.misses.length?[]:[pill('+1 KP','kp')],...card.candy?[pill('+'+card.candy+' candy','candy')]:[],...card.chest?[pill('Return chest +'+ui.short(card.chest/UNIT)+' RP','chestPill')]:[]].join('');
+    const progress=(card.heart?'<p class="learned heartUp">'+heartRow(card.heart)+' Closer friends</p>':'')+(card.after===undefined?'':'<p class="learned">'+(card.mastered?'★ Name mastered'+(card.unlocked?' · '+plain(all.find(i=>i.id===card.unlocked)?.meaning??'')+' joins your lessons':''):
+      card.after>card.before ?'Memory '+card.before+'% → '+card.after+'%':'Review done')+'</p>');
     return '<article class="tcard caught'+(fresh?' play':'')+(card.shiny?' isShiny':'')+'" data-tier="'+tier+'">'+badges+
       '<div class="meadow"><i class="rays"></i>'+poke(item,{shiny:card.shiny})+(fresh?ball+'<i class="burst"></i>':'')+grass+'</div>'+
       '<div class="reveal"><p class="praise" role="status">'+praise+'</p><h1 class="name" lang="ja">'+item.kana+'</h1><div class="who"><b>'+plain(item.meaning)+' · '+item.romaji+'</b>'+speaker+'</div>'+
@@ -67,7 +59,19 @@ function wildCard(card     ,all       ,ui      ,fresh        ){
       return ui.btn('catch-'+i,card.mode==='nameToKana'?'<span lang="ja">'+text+'</span>':plain(text),card.misses.includes(id),'option');
     }).join('')+'</div></article>';
 }
-function special(card                   ,all       ,ui      ,fresh        ,berries       ){
+function termView(card         ,ui      ){
+  const term=termById.get(card.id)        ,face=(t     )=>'<div class="playCard"><small>'+t.category+'</small><b lang="ja">'+ruby(t)+'</b><span>'+plain(t.meaning)+' · '+t.romaji+'</span></div>';
+  const sentence='<p class="sentence" lang="ja">'+term.example.replace(term.written,'<mark>'+term.written+'</mark>')+'</p>';
+  if(card.meet)return '<article class="tcard termCard"><div class="reveal"><p class="cue">A trainer shows you a card</p>'+face(term)+sentence+'<p>'+(card.result?'Added to your words. It returns soon.':'A new word from the Pokémon card game.')+'</p></div>'+(card.result?'':'<div class="deck">'+ui.btn('gotIt','Remember it',false,'wide')+'</div>')+'</article>';
+  if(card.result)return '<article class="tcard termCard"><div class="reveal"><p class="praise" role="status">'+(card.result==='right'?'Well read!':'Not this time')+'</p>'+(card.picked?'<div class="versus">'+face(termById.get(card.picked)        )+face(term)+'</div>':face(term))+sentence+
+    (card.result==='right'?'<div class="rewards">'+pill('+'+ui.short(card.rp /UNIT)+' RP','rp')+pill('+1 KP','kp')+'</div>':'<p>The right card is on the right.</p>')+(card.after!==undefined&&card.after>card.before ?'<p class="learned">Memory '+card.before+'% → '+card.after+'%</p>':'')+'</div></article>';
+  const gap=card.mode==='cloze',cue=gap?'Which word fits? · '+plain(term.meaning):card.mode==='kanaToName'?'What does the card say?':card.mode==='nameToKana'?'Find the word':'How do you read it?';
+  const prompt=gap?'<p class="sentence big" lang="ja">'+term.pattern.replace('[]','<span class="gap">＿＿</span>')+'</p>':card.mode==='nameToKana'?'<h1 class="name english">'+plain(term.meaning)+'</h1>':'<h1 class="name" lang="ja">'+(card.mode==='kanaToName'?ruby(term):term.written)+'</h1>';
+  return '<article class="tcard termCard"><div class="reveal"><p class="cue">A trainer asks you</p><div class="playCard ask"><small>'+cue+'</small>'+prompt+'</div></div><div class="choices">'+card.choices.map((id,i)=>{
+    const t=termById.get(id)        ;return ui.btn('term-'+i,card.mode==='kanaToName'?plain(t.meaning):'<span lang="ja">'+(card.mode==='kanaToRomaji'?t.reading:ruby(t))+'</span>',false,'option');
+  }).join('')+'</div></article>';
+}
+function special(card                            ,all       ,ui      ,fresh        ,berries       ){
   if(card.kind==='berry')return '<article class="tcard find">'+'<div class="meadow">'+berry+grass+'</div><div class="reveal"><h1 lang="ja" class="name">きのみ</h1><p class="who"><b>Berry · kinomi</b></p>'+
     '<p>'+(card.done?'In your bag: '+berries+' of 3.':'It saves your combo after one wrong answer.')+'</p></div>'+(card.done?'':'<div class="deck">'+ui.btn('berry','Pick it up',false,'wide')+'</div>')+'</article>';
   if(card.kind==='chest'){
@@ -91,6 +95,7 @@ function camp(t      ,s        ,all       ,ui      ){
     '<div class="haul">'+run.haul.map(h=>'<div class="'+(h.shiny?'shiny':h.first?'first':'')+'">'+poke(find(h.id),{shiny:h.shiny,moving:false})+'<small lang="ja">'+find(h.id).kana+'</small></div>').join('')+'</div>'+
     '<div class="campStats">'+stat(String(run.best),'Best combo')+stat('+'+ui.short(run.rp/UNIT),'RP')+stat('+'+run.kp,'KP')+'</div>'+
     (run.missed.length?'<div class="remember"><small>Worth another look</small>'+run.missed.slice(0,3).map(id=>'<p><b lang="ja">'+find(id).kana+'</b> '+plain(find(id).meaning)+'</p>').join('')+'</div>':'')+
+    readyToEvolve(t,dex).slice(0,2).map(e=>'<div class="form ready">'+poke(find(e.from),{shiny:t.shiny.includes(e.from),moving:false,classes:'tiny'})+'<div class="grow"><b>'+plain(find(e.from).meaning)+' can evolve!</b><small>'+candyOf(t,e.from)+' candy</small></div>'+ui.btn('evolve-'+e.from+'-'+e.to,'Evolve')+'</div>').join('')+goalList(t.goals,ui)+
     '<div class="dexLine"><span>'+s.cfg.regions[s.meta.region].label+' Dex</span><b>'+count+' / '+dex.length+'</b><progress max="'+dex.length+'" value="'+count+'"></progress></div>'+
     '<p class="todayLine">Today: '+day.runs+(day.runs===1?' walk':' walks')+' · '+Math.max(1,Math.round(day.sec/60))+' min · '+day.read+' names read</p>'+
     (ui.backup?ui.btn('backup',ui.icon('save')+'Save a backup of your progress',false,'soft wide'):'')+
@@ -100,10 +105,10 @@ export function trailView(t      ,s        ,n         ,ui      ,fresh        ){
   const run=t.run ,all=items(s.cfg,s.meta.region),card=run.card,ready=settled(card),chest=chestLeft(s);
   const tint=tints[card.kind==='wild'||card.kind==='story'?(card.kind==='wild'&&!card.result&&card.mode!=='nameToKana'?'green':colorOf(card.id)):card.kind==='chest'?'yellow':card.kind==='berry'?'blue':'green'];
   if(run.done)return '<div class="trail done" style="--tint:'+tints.yellow+'">'+camp(t,s,all,ui)+'</div>';
-  const foot=ready?ui.btn('walk','<i class="chev" aria-hidden="true"></i>Swipe up',false,'plain walk'):card.kind==='wild'?ui.btn('walk','Let it go',false,'plain walk quiet'):'';
+  const foot=ready?ui.btn('walk','<i class="chev" aria-hidden="true"></i>Swipe up',false,'plain walk'):card.kind==='wild'||card.kind==='term'&&!card.meet?ui.btn('walk',card.kind==='term'?'Skip':'Let it go',false,'plain walk quiet'):'';
   return '<div class="trail" style="--tint:'+tint+'"><div class="trailTop"><div class="dots" role="img" aria-label="Card '+(run.step+1)+' of '+RUN+'">'+Array.from({length:RUN},(_,i)=>'<i class="'+(i<run.step?'past':i===run.step?'here':'')+'"></i>').join('')+'</div>'+
     '<div class="trailStats"><span class="combo'+(run.combo>=3?' hot':'')+'">'+(run.combo?'Combo <b>'+run.combo+'</b>':'Combo starts with a clean catch')+'</span><span>'+
     (chest?'<span class="returnChest">Return chest · '+chest.left+' to go</span>':run.path?'<span lang="ja">'+signs[run.path].jp+'</span>':'')+
     (t.berries?'<span class="bag" title="Berries">'+berry.repeat(t.berries)+'<span class="sr">'+t.berries+' berries</span></span>':'')+'</span></div></div>'+
-    '<div class="stage">'+(card.kind==='wild'?wildCard(card,all,ui,fresh):special(card,all,ui,fresh,t.berries))+'</div><div class="trailFoot">'+foot+'</div></div>';
+    '<div class="stage">'+(card.kind==='wild'?wildCard(card,all,ui,fresh):card.kind==='term'?termView(card,ui):special(card,all,ui,fresh,t.berries))+'</div><div class="trailFoot">'+foot+'</div></div>';
 }

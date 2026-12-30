@@ -55,6 +55,7 @@ export class Station {
   paidOrders=new Set<string>();
   count:number[]=[]; managed:boolean[]=[]; manual:(Manual|null)[]=[];
   opened=new Set<Site>();pages=new Set<number>(); prices:bigint[][]=[];
+  crew=[0,0,0,0,0]; // Bonus per row in basis points, set by the Pokémon working there.
   garden=-1; canMove=0; canAnalyze=0; hatchLeft=0; assisted=false;
   focusUntil=0; nextFocus=0; nextSupply=0; nextCache=0;
   reservoir=0; tickMs=0; receipt?:Offer; analyses:number|bigint=0; creditedMs=0;
@@ -85,7 +86,7 @@ export class Station {
     if(!this.managed[i])return 0n;
     const g=this.survey.generators[i];
     const [p,q]=factor(this.garden===i?this.ind.garden.rowMultiplier:1);
-    return UNIT*B(this.count[i])*B(g.cycleRP)*this.mult(i)*p/(q*B(g.cycleSec));
+    return UNIT*B(this.count[i])*B(g.cycleRP)*this.mult(i)*p*(10000n+B(this.crew[i]))/(q*B(g.cycleSec)*10000n);
   }
   // Station rate excludes permanent account boosts. Lab prices use this rate.
   get rate(){

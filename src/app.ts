@@ -7,8 +7,13 @@ import {cycle,cycleLabel,hireTimes,rowRate} from './cycles.ts';
 import {mark,poke,pokeSources,installPack,spriteSource} from './marks.ts';
 import {type Item} from './study.ts';
 import {cardConfig,cardCourse,terms,termById,ruby,type Term} from './cards.ts';
-import {startRun,walk as walkOn,answerWild,pickBerry,tapChest,pickPath,settled,today,trail,caughtIn,RUN,SHINY_ODDS,SHINY_SURE,weights,type Path} from './trail.ts';
-import {trailView,compare,type Tools} from './trailview.ts';
+import {startRun,walk as walkOn,answerWild,pickBerry,tapChest,pickPath,settled,today,trail,caughtIn,income,options,meetTerm,answerTerm,refreshGoals,RUN,SHINY_ODDS,SHINY_SURE,weights,type Path} from './trail.ts';
+import {trailView} from './trailview.ts';
+import {compare,type Tools} from './parts.ts';
+import {TREAT_KP,TREAT_CANDY,applyCrew,assign,byPower,evolve,evolutions,family,readyToEvolve} from './bond.ts';
+import {claim,claimable} from './goals.ts';
+import {GYMS,TURN_MS,badgeId,bestTeam,gym,gymState,nextTurn,startBattle,swap,takeTurn,type Battle} from './gym.ts';
+import {battleView,crewPicker,evolveView,growth,gymList,teamPicker,type Evo} from './gymview.ts';
 import {goal} from './goal.ts';
 import {play,wake,feelSettings,canBuzz,CATCH_MS} from './feel.ts';
 import {labels,masteryPercent,bind,book,depart,permit,grantMenu} from './progression.ts';
@@ -21,6 +26,7 @@ const paths:Record<string,string>={
  info:'M21 12a9 9 0 11-18 0 9 9 0 0118 0M12 11v5M12 8v.4',
  settings:'M4 7h9m4 0h3M4 17h3m4 0h9M17 7a2 2 0 11-4 0 2 2 0 014 0M11 17a2 2 0 11-4 0 2 2 0 014 0',
  reading:'M4 6h16M4 12h16M4 18h8m3 0 2 2 4-5',
+ gym:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM12 8l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z',
  trail:'M4 21c0-5 14-5 14-10S8 7 8 3M4 21h4M15 3l3 3-3 3',
  station:'M3 20h18M5 20V10l7-6 7 6v10M2 12l10-9 10 9M10 20v-6h4v6',
  study:'M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14',
@@ -53,7 +59,7 @@ const elapsed=(seconds:number)=>[Math.floor(seconds/3600),Math.floor(seconds/60)
 const delay=(sec:number)=>sec>=86400?Math.ceil(sec/86400)+'d':sec>=3600?Math.ceil(sec/3600)+'h':sec>=60?Math.ceil(sec/60)+' min':Math.ceil(sec)+'s';
 const btn=(key:string,label:string,disabled=false,classes='')=>'<button type="button" data-act="'+key+'" class="'+classes+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
 const bar=(n:number,d:number)=>'<progress value="'+Math.min(n,d)+'" max="'+d+'"></progress>';
-const tabs=['Station','Study','Dex','Atlas','Trail'],order=[4,0,1,2,3],TRAIL=4,modes:Mode[]=['kanaToName','nameToKana','kanaToRomaji'];
+const tabs=['Station','Study','Dex','Atlas','Trail','Gym'],order=[4,5,0,2,3],TRAIL=4,GYM=5,modes:Mode[]=['kanaToName','nameToKana','kanaToRomaji'];
 const modeLabels=['Kana → English','English → Kana','Choose the romaji'];
 // The game opens on a playable card. Add #station to the address to start at the station.
 let tab=location.hash==='#station'?0:TRAIL,qty=1,overlay='',ledgerIndex=0,tipTimer=0,blocked='',selected='',savedAt=0,bg=document.hidden;
@@ -88,16 +94,30 @@ let soundOn=pref('sound')!=='off',buzzOn=pref('buzz')!=='off';
 feelSettings(soundOn,buzzOn);
 let justWon=false,entering=false,moving=false,shownAt=0,lastTouch=0,voiceTimer=0,primed=false;
 const road=()=>g.trail??=trail();
+// A battle or an evolution takes the whole screen over any tab.
+let evo:Evo|undefined,fight:Battle|undefined,turns=0,turnAt=0,fuse=0,prize:string[]|undefined,crewRow=0,gymAt=0,picks:string[]=[];
+let wordsOn=pref('terms')!=='off';
+const anyName=new Map(c.quiz.courses.find(x=>x.id===c.quiz.activeCourse)!.items.map(i=>[i.id,i as Item]));
+const find=(id:string)=>anyName.get(id)!;
+const dexIds=vocab.map(i=>i.id),caughtHere=()=>caughtIn(road(),dexIds);
+const gymOpen=(k:number)=>gymState(c,road(),s.meta.region,k,caughtHere());
+const nextGym=()=>Array.from({length:GYMS},(_,k)=>k).find(k=>!gymOpen(k).won);
+const walking=()=>tab===TRAIL&&!overlay&&!evo&&!fight;
+function tend(){
+  const t=road(),k=nextGym();
+  refreshGoals(t,now(),dexIds.length-caughtHere(),k===undefined||gymOpen(k).open);
+  if(tab===TRAIL)ready();
+}
 const canHear=()=>listening&&!!japaneseVoice();
 // Walking reads one card at a time. Each is saved before it appears.
 function ready(){
   const t=road();
-  if(!t.run)startRun(c,n,t,now(),s.meta.region,Math.random,canHear());
+  if(!t.run)startRun(c,n,t,now(),s.meta.region,Math.random,canHear(),wordsOn);
   return t;
 }
 const week=7*86400000;
 const needsBackup=()=>Object.keys(g.trail?.caught??{}).length>=10&&Date.now()-Math.max(Number(pref('backupAt')),g.created)>week;
-const tools=():Tools=>({btn,icon,short,voice:canHear(),backup:needsBackup(),now:now()});
+const tools=():Tools=>({btn,icon,short,voice:canHear(),backup:needsBackup(),now:now(),prize});
 // Count only attentive time: a card left open adds at most twenty seconds.
 function touchTrail(){
   const time=Date.now();
@@ -183,7 +203,7 @@ function showReturn(){
   welcomeTimer=window.setTimeout(()=>{if(!expanded){welcome=undefined;if(!blocked)updateFragment($('homecoming'),'')}},5000);
 }
 function arrival(){
-  if(!welcome||tab===TRAIL)return '';
+  if(!welcome||tab===TRAIL||evo||fight)return '';
   const w=welcome;
   return '<section class="arrival">'+btn('arrival',icon('leaf')+'Welcome back · +'+fmt(w.rp/UNIT)+' RP'+icon('next'),false,'arrivalMain')+
     (expanded?'<div class="trip"><p>'+delay(w.duration/1000)+' away · +'+fmt(w.pd)+' PD · '+dueText(summary().due)+'</p>'+closeBtn('dismissWelcome','Dismiss welcome')+'</div>':'')+'</section>';
@@ -197,8 +217,8 @@ function recoveryLine(o:Offer){
 }
 function debrief(){
   const o=hasOffer();
-  if(!o||tab===TRAIL||pref('dismiss.'+receiptKey())||tab===1&&(panel==='offers'||panel==='review'&&n.pending||part))return '';
-  return '<div class="floatOffer">'+btn('viewOffer',recoveryLine(o),false,'chipAction')+closeBtn('dismiss','Dismiss Debrief chip')+'</div>';
+  if(!o||tab===TRAIL||evo||fight||pref('dismiss.'+receiptKey())||tab===1&&(panel==='offers'||panel==='review'&&n.pending||part))return '';
+  return '<div class="floatOffer">'+btn('viewOffer',icon('star')+'<span>Return chest · '+(o.required-o.correct)+' clean '+(o.required-o.correct===1?'catch':'catches')+' to open</span>'+icon('next'),false,'chipAction')+closeBtn('dismiss','Hide the return chest')+'</div>';
 }
 function recoveryHeader(){
   return n.pending?.debrief&&s.receipt?'<div class="recoverHead">'+recoveryLine(s.receipt)+btn('pause','Stop',false,'plain')+'</div>':'';
@@ -266,11 +286,11 @@ function learningPath(){
     ' No daily limit.</p></div></div>';
 }
 function inlineQueue(){
-  return btn('summary',icon('study')+'<span><b id="queueText"></b><small id="queueSub"></small></span>'+icon('next'),false,'inlineQueue');
+  return btn(n.pending?'summary':'tab-4',icon(n.pending?'study':'trail')+'<span><b id="queueText"></b><small id="queueSub"></small></span>'+icon('next'),false,'inlineQueue');
 }
 function station(){
   return '<div class="section"><h2>Field survey</h2><div class="seg">'+[1,5,0].map(q=>btn('qty-'+q,q?'×'+q:'Max')).join('')+'</div></div>'+
-    '<div id="rows">'+s.count.map((_,i)=>row(i)).join('')+'</div>';
+    '<div id="rows">'+s.count.map((_,i)=>row(i)).join('')+'</div><div class="section boosts"><h2>Boosts</h2><small>Spend KP from the Trail</small></div><div id="offers">'+offers()+'</div>';
 }
 function decorate(){
   const buttons=[...document.querySelectorAll<HTMLButtonElement>('#rows button:not(:disabled):not([aria-disabled=true])')];
@@ -401,7 +421,7 @@ function session(){
 function study(){
   if(panel==='review'&&n.pending)return session();
   if(part)return practiceParts();
-  const v=summary(),nav='<div class="section"><h2>Study</h2><b class="earn" id="today"></b></div>'+
+  const v=summary(),nav='<div class="section"><h2>Practice room</h2><b class="earn" id="today"></b></div>'+
     coursePicker()+subnav(['review','practice','offers'],['Review','Practice','Offers'],panel==='break'?'review':panel,'panel')+
     '<p class="earn studyStatus" role="status">'+roundSummary+'</p>';
   if(panel==='offers')return nav+'<div id="offers">'+notice()+offers()+'</div>';
@@ -444,8 +464,7 @@ function buyCount(i:number){
 }
 function row(i:number){
   const item=s.survey.generators[i],manager='Hire manager · '+short(B(item.managerRP))+' RP'+(item.managerPD?' + '+item.managerPD+' PD':'');
-  return '<article data-row="'+i+'" class="row generator g'+i+'"><div class="line"><div class="level">'+art(i)+
-    '<b></b></div><div class="grow"><h3>'+item.label+'</h3><p></p></div>'+
+  return '<article data-row="'+i+'" class="row generator g'+i+'"><div class="line">'+btn('crew-'+i,art(i)+'<span class="worker"></span><b></b><span class="sr">Choose a Pokémon to work here</span>',true,'level')+'<div class="grow"><h3>'+item.label+'</h3><p></p></div>'+
     btn('buy-'+i,'<span></span><small></small>',true,'purchase')+'</div>'+
     '<div class="track">'+btn('launch-'+i,'<span class="fill"></span><span class="yield"></span><b class="tap">Tap</b><span class="seconds"></span>',true,'cycle'+(item.cycleSec<5?' fast':''))+'</div>'+
     '<div class="milestone">'+bar(0,1)+'<small></small></div>'+btn('hire-'+i,manager,true,'wide soft hire')+'</article>';
@@ -455,8 +474,9 @@ function guide(){
 }
 function refreshStation(){
   const v=summary(),q=$('queueText'),resume=!!n.pending;
-  label(q,resume?'Resume round':v.fresh?v.fresh+(' new '+(cardStudy?'term':'name')+(v.fresh===1?'':'s'))+' · about '+v.fresh*10+' s':v.due?dueText(v.due):'All caught up');
-  label($('queueSub'),resume?'Continue in Study':v.due?(v.fresh?dueText(v.due)+' first':'Review in Study'):v.fresh?'All caught up on reviews':v.next?'Next review in '+delay(v.next-now()):'Practice in Study');
+  const words=dueTotal();
+  label(q,resume?'Resume round':words?words+(words===1?' word is':' words are')+' waiting on the Trail':'Walk the Trail');
+  label($('queueSub'),resume?'Continue in the practice room':words?'Catch them before you forget':v.next?'Next review in '+delay(v.next-now()):'New Pokémon are out there');
   const guide=document.querySelector('.guide')!;
   const target=goal(s,short,g.atlas,now(),n.words);
   label(guide.querySelector('b')!,target.title);label(guide.querySelector('p')!,target.text);
@@ -470,13 +490,16 @@ function refreshStation(){
     const badge=node.querySelector('.level b')!;
     label(badge,String(count));badge.setAttribute('aria-label',count+' units owned');
     label(node.querySelector('.grow p')!,locked?'Manage '+c.economy.previousRowManagedUnits+' '+s.survey.generators[i-1].label.toLowerCase()+'s':
-      hired?cycleLabel(rowRate(s,i)).slice(1)+'/s · Managed':m?'Surveying':owned?'Manual survey':'Manual · '+item.cycleSec+'s');
+      hired?cycleLabel(rowRate(s,i)).slice(1)+'/s'+(s.crew[i]?' · +'+s.crew[i]/100+'%':' · Managed'):m?'Surveying':owned?'Manual survey':'Manual · '+item.cycleSec+'s');
     const buy=node.querySelector<HTMLButtonElement>('.purchase')!,first=!owned&&i===0,units=first?1:buyCount(i),price=units?s.cost(i,units):0n;
     const key=first?'start':'buy-'+i;
     if(buy.dataset.act!==key)buy.dataset.act=key;
     label(buy.querySelector('span')!,locked?'Locked':first?'Start survey':!units?'Max':(owned?'+ ':'Buy ')+units);
     label(buy.querySelector('small')!,units?short(price)+' RP':'Owned');
     unavailable(buy,locked||!units||!s.can(price));
+    const post=node.querySelector<HTMLButtonElement>('.level')!,worker=g.trail?.crew[i];
+    unavailable(post,!hired||!Object.keys(g.trail?.caught??{}).length);
+    updateFragment(post.querySelector('.worker')!,worker?poke(find(worker),{shiny:road().shiny.includes(worker),moving:false,classes:'tiny'}):hired?'<i>+</i>':'');
     const hire=node.querySelector<HTMLButtonElement>('.hire')!;
     if(hired)label(hire,'✓ Manager hired');
     unavailable(hire,!owned||hired||!!m||!s.can(B(item.managerRP),item.managerPD));
@@ -493,7 +516,7 @@ function refreshStation(){
     setBar(node.querySelector('progress')!,count,next?.units??count);
     label(node.querySelector('.milestone small')!,next?count+' / '+next.units+' · ×'+next.multiplier+' · +'+next.awardPD+' PD':count+' owned · ×'+fmt(s.mult(i))+' · Complete');
   }
-  paintCycles();decorate();
+  paintCycles();decorate();refreshBoosts();
 }
 function notice(){
   return '<article class="note"><div class="eyebrow" id="offerTitle"></div><h3 id="recovery"></h3><p id="estimate"></p>'+
@@ -505,11 +528,14 @@ function offers(){
   return ['focus','supplyDrop','dataCache','hatchAssist'].map(k=>'<article class="row line bonus"><div class="grow"><b></b><p></p></div>'+btn('offer-'+k,'KP',true)+'</article>').join('');
 }
 function refreshOffers(){
+  refreshBoosts();
   const o=s.receipt,action=control('debrief');
   label($('offerTitle'),o?'Debrief · '+delay(o.tierSec)+' coverage':'Debrief');
   updateFragment($('recovery'),o?recoveryLine(o):'<span class="recoverLabel">No RP to recover</span>');
   label($('estimate'),o?'About '+timer((o.required-o.correct)*10)+' to finish at 10 seconds per answer.':'Return after an absence with reduced earnings to recover RP.');
   label(action,o?.correct?'Resume Debrief':'Start Debrief');unavailable(action,!o);
+}
+function refreshBoosts(){
   const b=c.bonuses,t=s.tier;
   const left=s.cacheLeft(now()),wait=(ms:number)=>ms>s.now?' · '+timer(Math.ceil((ms-s.now)/1000)):'';
   const a:[Bonus,string,string,boolean][]=[
@@ -525,23 +551,21 @@ function refreshOffers(){
 }
 function owned(item:Item){
   const t=road(),times=t.caught[item.id]??0;if(!times)return '';
-  return '<div class="owned">'+poke(item,{shiny:t.shiny.includes(item.id)})+'<p>Caught '+times+(times===1?' time':' times')+(t.shiny.includes(item.id)?' · ✦ Shiny':'')+'</p></div>';
+  return '<div class="owned">'+poke(item,{shiny:t.shiny.includes(item.id)})+'<p>Caught '+times+(times===1?' time':' times')+(t.shiny.includes(item.id)?' · ✦ Shiny':'')+'</p></div>'+growth(t,item,dexIds,tools(),find);
 }
 function dex(){
   const stats=updateMastery(g),parts=partList(),current=vocab.find(x=>x.id===selected);
-  const header='<div class="section"><h2>Regional Dex</h2><b>'+caughtIn(road(),vocab.map(i=>i.id))+' / '+vocab.length+' caught</b></div>'+
+  const header='<div class="section"><h2>Regional Dex</h2><b>'+caughtIn(road(),vocab.map(i=>i.id))+' / '+vocab.length+' caught</b></div>'+btn('tab-1',icon('study')+'<span>Practice room</span>'+icon('next'),false,'mode practiceLink')+
     subnav(['dex','bank','cards'],['Collection','Word bank · '+parts.length,'Card terms'],collection,'collection');
   if(collection==='cards')return header+cardDex();
   if(collection==='bank')return header+(parts.length?btn('parts','Practice word parts',parts.length<2,'wide'):'<p>Meet new names in Study to collect word parts here.</p>')+
     parts.map((p,j)=>'<article class="row bank"><h2 lang="ja">'+p.jp+'</h2><div>'+(p.reading===p.jp?'':'<span lang="ja">'+p.reading+'</span>')+'<p>'+p.en+'</p></div>'+
       btn('fromBank-'+j,'Source',false,'plain')+'</article>').join('');
   const live=vocab.reduce((sum,i)=>sum+(word(i.id)?masteryPercent(word(i.id)!):0),0)/vocab.length;
-  const next=proposals(c,n,s.meta.region);
+  const next=proposals(c,n,s.meta.region),grown=new Set(readyToEvolve(road(),dexIds).map(e=>e.from));
   return header+'<article class="lesson dexStats"><div class="section"><b>Regional mastery</b><strong>'+live.toFixed(1)+'%</strong></div>'+bar(live,100)+
     '<p>'+stats.mastered+' mastered · '+stats.gold+' Gold · +'+stats.studyBps/100+'% RP</p><p>Card terms +'+stats.cards/100+'% · Combined +'+stats.combined/100+'% RP</p>'+
     '<details><summary>How mastery works</summary><p>Get all three question types right on scheduled reviews and reach stage 3. Each first mastery unlocks a new name.</p><p>After that, a miss or reveal costs 25 points. A correct answer restores 25. Your badge, unlocked names and RP bonus are permanent. Regional mastery averages every name, including unseen ones.</p></details></article>'+
-    (!stats.mastered||(!current&&g.partner)?partner():'')+
-    (!current&&stats.mastered&&!g.partner?'<p class="partnerHelp">Tap any Mastered or Gold name to choose a field partner and train together.</p>':'')+
     (current&&!word(current.id)&&road().caught[current.id]?'<section id="entry">'+owned(current)+vocabulary(current)+'<p class="partnerHelp">Caught on the Trail. Its name joins your reviews when a learning place opens.</p></section>':'')+
     (current&&word(current.id)?'<section id="entry">'+owned(current)+vocabulary(current)+
     meter(current.id)+'<p>'+(word(current.id)!.due<=now()?'Due now':'Review in '+delay(word(current.id)!.due-now()))+'</p>'+
@@ -551,7 +575,7 @@ function dex(){
       btn('partner-'+current.id,g.partner?'Switch to '+current.meaning:'Choose partner',false,'wide')):'')+'</section>':'')+
     '<div class="dex">'+vocab.map(i=>{
       const w=word(i.id),rank=w?.rank??-1,times=road().caught[i.id]??0,shiny=road().shiny.includes(i.id);
-      return btn('dex-'+i.id,(shiny?poke(i,{shiny,moving:false,classes:'mini'}):mark(i,'art',false,!times&&rank<1))+'<b>'+(rank<0&&!times?(next.includes(i.id)?'Ready':'Unseen'):i.meaning)+'</b><small>'+(w?(g.partner===i.id?'★ ':'')+labels[w.rank]+' · '+masteryPercent(w)+'%':times?'Caught ×'+times:next.includes(i.id)?'In Study':'—')+'</small>',!w&&!times,'tile rank'+rank+(times?' got':'')+(shiny?' shiny':''))
+      return btn('dex-'+i.id,(shiny?poke(i,{shiny,moving:false,classes:'mini'}):mark(i,'art',false,!times&&rank<1))+'<b>'+(rank<0&&!times?(next.includes(i.id)?'Ready':'Unseen'):i.meaning)+'</b><small>'+(w?(g.partner===i.id?'★ ':'')+labels[w.rank]+' · '+masteryPercent(w)+'%':times?'Caught ×'+times:next.includes(i.id)?'In Study':'—')+'</small>',!w&&!times,'tile rank'+rank+(times?' got':'')+(grown.has(i.id)?' canGrow':'')+(shiny?' shiny':''))
     }).join('')+'</div>';
 }
 const facility:Record<Site,[string,string]>={
@@ -631,6 +655,8 @@ function dialog(title:string,body:string){
 function popup(){
   if(!overlay)return '';
   const r=rows[ledgerIndex],v=r.values,back=g.recent;
+  if(overlay==='crew')return dialog(s.survey.generators[crewRow].label+' crew',crewPicker(road(),crewRow,'',byPower(road()).slice(0,80),tools(),find)||'');
+  if(overlay==='team')return dialog(c.regions[s.meta.region].pages[gymAt]+' Gym',teamPicker(c,road(),s.meta.region,gymAt,picks,byPower(road()).slice(0,80),tools(),find));
   if(overlay==='travel')return dialog('Depart for '+nextRegion.label+'?', '<p>This starts the next station with fresh RP, PD and facilities. You keep your notebook, KP and unspent GP. Your current partner stays in this region.</p>'+btn('depart','Start '+nextRegion.label,false,'wide'));
   if(overlay==='ledger')return dialog('Opening ledger','<p>Replay the original no-study route. Your live save keeps running separately.</p>'+
     '<p>At 00:00 buy a notebook. Survey three times, then hire at 00:15.</p>'+
@@ -655,10 +681,11 @@ function popup(){
     btn('toggleSound','Sound <b>'+(soundOn?'On':'Off')+'</b>',false,'wide soft')+
     (canBuzz()?btn('toggleBuzz','Vibration <b>'+(buzzOn?'On':'Off')+'</b>',false,'wide soft'):'')+
     '<details class="origin"><summary>'+icon('history')+'Your last walks'+icon('next')+'</summary>'+(log.length?log.map(d=>'<p>'+new Date((d.day*86400-9*3600)*1000).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Tokyo'})+' · '+d.runs+(d.runs===1?' walk':' walks')+' · '+Math.round(d.sec/60)+' min · '+d.read+' names read</p>').join(''):'<p>Your daily walks, minutes and names read will appear here. They stay on this device.</p>')+'</details>'+
-    '<details class="origin"><summary>'+icon('star')+'How the odds work'+icon('next')+'</summary><p>Every meeting has a 1 in '+SHINY_ODDS+' chance to be shiny. If '+(SHINY_SURE-1)+' pass without one, the next is certain. Common, uncommon, rare and legendary start at '+weights.slice(0,3).join(', ')+' and '+weights[3]+' in 100. A combo of 10 makes the last two 2.5 times as likely to be drawn, and the cave triples them. Reviews that are due come first, whatever their rarity.</p></details>'+
+    '<details class="origin"><summary>'+icon('star')+'How the odds work'+icon('next')+'</summary><p>Every meeting has a 1 in '+SHINY_ODDS+' chance to be shiny. If '+(SHINY_SURE-1)+' pass without one, the next is certain. Common, uncommon, rare and legendary start at '+weights.slice(0,3).join(', ')+' and '+weights[3]+' in 100. A combo of 10 makes the last two 2.5 times as likely to be drawn, and the cave triples them. Within a group, a Pokémon whose earlier form also lives here appears 30% as often, so evolving is the quicker way. Reviews that are due come first, whatever their rarity.</p></details>'+
     '<p>Each first mastery unlocks another name in Study. No daily limit.</p>'+
     btn('toggleListen','Listen and choose <b>'+(listening?'On':'Off')+'</b>',false,'wide soft')+
     '<p id="voiceHint">'+(japaneseVoice()?'Japanese voice ready · Pokémon names':'No Japanese voice available. Install a Japanese voice to use listening questions.')+'</p>'+
+    btn('toggleTerms','Card game words on the Trail <b>'+(wordsOn?'On':'Off')+'</b>',false,'wide soft')+
     btn('toggleWelcome','Welcome-back toast <b>'+(quiet?'Off':'On')+'</b>',false,'wide soft')+
     '<div class="spriteConfig"><b>Pokémon sprites</b><p>'+spriteSource()+'</p><label class="importPack">Load PKMN.NETSR4.zip<input type="file" accept=".zip" id="spritePack"></label><p id="spriteStatus" role="status">Optional · Install the full pack offline on this device.</p></div>'+
     btn('backup',icon('save')+' Save & restore',false,'mode')+btn('ledger',icon('history')+' Opening ledger',false,'mode')+
@@ -678,14 +705,14 @@ async function copyBackup(){
 }
 // The shell, header, nav and live controls stay mounted. Only explicit
 // navigation, a new question or a user-opened overlay changes the view.
-let mounted='',lastDialog='',dialogTrigger:HTMLElement|null=null;
+let mounted='',openDialog='',lastDialog='',dialogTrigger:HTMLElement|null=null;
 const fragments=new WeakMap<Element,string>();
 function updateFragment(node:Element,markup:string){
   if(fragments.get(node)===markup)return;
   node.innerHTML=markup;fragments.set(node,markup);
 }
 function shell(){
-  const nav=order.map(i=>[tabs[i],i] as const).map(([t,i])=>btn('tab-'+i,icon(t.toLowerCase())+t+(i===1?'<span id="due"></span>':''))).join('');
+  const nav=order.map(i=>[tabs[i],i] as const).map(([t,i])=>btn('tab-'+i,icon(t.toLowerCase())+t+(i===TRAIL?'<span id="due"></span>':i===GYM?'<span id="gymDot"></span>':''))).join('');
   $('app').innerHTML='<div class="shell" id="shell"><header><div class="head"><div class="brand"><img src="icon.svg" width="30" height="30" alt="Kotoba Quest emblem"><span>Kotoba Quest</span></div>'+
     '<div id="quizTitle"></div><div id="wallet">'+wallet()+'</div><div class="tools">'+btn('ledger',icon('history')+'<span>Ledger</span>',false,'plain')+btn('backup',icon('save')+'<span>Save</span>',false,'plain')+btn('settings',icon('settings')+'<span class="sr">Settings</span>',false,'plain')+closeBtn('exitQuiz','Close study')+'</div></div></header>'+
     '<div id="homecoming" aria-live="polite"></div><main><aside>'+hero()+'<div id="stationInfo"></div></aside>'+
@@ -695,11 +722,14 @@ function shell(){
 function paintOverlay(){
   const html=popup();
   if(html===lastDialog)return;
+  const scroll=document.querySelector('.dialog')?.scrollTop??0,held=openDialog===overlay,focus=(document.activeElement as HTMLElement|null)?.dataset.act;
   if(!lastDialog&&overlay)dialogTrigger=document.activeElement as HTMLElement;
   $('shell').inert=!!overlay;
   $('modal').innerHTML=html;lastDialog=html;
   if(overlay==='backup')($('paste') as HTMLTextAreaElement).value=pasted;
-  if(overlay)document.querySelector<HTMLButtonElement>('.dialog button')?.focus({preventScroll:true});
+  openDialog=overlay;
+  if(overlay&&held){document.querySelector('.dialog')!.scrollTop=scroll;document.querySelector<HTMLElement>('.dialog [data-act="'+focus+'"]')?.focus({preventScroll:true})}
+  else if(overlay)document.querySelector<HTMLButtonElement>('.dialog button')?.focus({preventScroll:true});
   else if(dialogTrigger?.isConnected){dialogTrigger.focus({preventScroll:true});dialogTrigger=null}
 }
 function floaters(){
@@ -711,25 +741,26 @@ function floaters(){
 function render(){
   if(blocked){$('app').innerHTML='<div class="dialog"><h2>Save paused</h2><p id="error"></p><button data-act="reload">Reload</button></div>';$('error').textContent=blocked;return}
   if(!$('shell'))shell();
-  if(tab===TRAIL)ready();
-  document.body.classList.toggle('trailing',tab===TRAIL);
-  const r=n.pending,active=tab===1&&(panel==='review'&&!!r||!!part);
+  tend();
+  const scene=!!(evo||fight);
+  document.body.classList.toggle('trailing',tab===TRAIL||scene);document.body.classList.toggle('scening',scene);
+  const r=n.pending,active=!scene&&tab===1&&(panel==='review'&&!!r||!!part);
   document.body.classList.toggle('studying',active);
-  const key=tab===1?part?'parts/'+part.target.jp+'/'+part.reverse+'/'+part.picked:
+  const key=evo?'evo/'+evo.to+evo.misses.length+!!evo.done:fight?['fight',turns,!!fight.turn,fight.mine,fight.over].join('/'):tab===GYM?'gym/'+JSON.stringify([road().goals,road().badges,caughtHere()]):tab===1?part?'parts/'+part.target.jp+'/'+part.reverse+'/'+part.picked:
     active&&r?['quiz',r.questions[0].id,r.at,r.preview,r.questions[r.at].result,r.debrief,!!s.receipt].join('/'):'study/'+panel+'/'+cardStudy:
     tab===TRAIL?trailKey():tab===2?'dex/'+collection+'/'+selected+'/'+g.partner:String(tab);
   if(mounted!==key){
     const changedTab=mounted==='0'||tab===0;
     mounted=key;
     if(changedTab){
-      $('stationInfo').innerHTML=tab===0?'<div id="inline">'+inlineQueue()+'</div>'+guide()+
-        (partner(true)||btn('showPartner',icon('star')+'<span><b>Field partner</b><small>Master a name to train together</small></span>',true,'partner')):'';
+      $('stationInfo').innerHTML=tab===0?'<div id="inline">'+inlineQueue()+'</div>'+guide():'';
     }
-    for(let i=0;i<tabs.length;i++)control('tab-'+i).classList.toggle('current',i===tab);
+    for(const i of order)control('tab-'+i).classList.toggle('current',i===(tab===1?2:tab));
     $('quizTitle').innerHTML=active?quizHeading():'';
     const keyboard=document.activeElement?.matches(':focus-visible');
-    $('content').innerHTML=tab===TRAIL?trailView(road(),s,n,tools(),justWon):[station,study,dex,atlas][tab]();
-    if(tab===TRAIL)trailShown(!!keyboard);
+    $('content').innerHTML=evo?evolveView(road(),evo,tools(),find,justWon):fight?battleView(c,road(),fight,tools(),find,justWon):tab===GYM?gymList(c,road(),s.meta.region,caughtHere(),tools(),find):tab===TRAIL?trailView(road(),s,n,tools(),justWon):[station,study,dex,atlas][tab]();
+    if(scene)justWon=false;
+    else if(tab===TRAIL)trailShown(!!keyboard);
     if(active&&r&&!r.preview&&!part){
       const p=r.questions[r.at];lastVariant=layout(p,word(p.id)?.stage??0);pref('last',lastVariant);
       if(lastVariant.startsWith('listen')&&p.result===undefined&&listening)say(p.id);
@@ -741,11 +772,12 @@ function render(){
   }
   $('clockHelp').hidden=!help;
   control('info').setAttribute('aria-expanded',String(help));
-  if(tab===0)updateFragment($('walkers'),walkers());
+  if(tab!==TRAIL&&!scene)updateFragment($('walkers'),walkers());
   floaters();paintOverlay();refreshView();
 }
 function refreshCounters(){
-  const due=dueTotal();
+  const due=dueTotal(),open=nextGym();
+  $('gymDot').hidden=!(claimable(g.trail?.goals)||open!==undefined&&gymOpen(open).open);
   label($('due'),due?String(due):'');
   label($('clock'),clockText());label($('rate'),rateText());
   if(help)label($('clockHelp'),(s.managed.some(Boolean)?'Clock running. ':'Paused until you hire a manager. ')+
@@ -760,7 +792,8 @@ function refreshCounters(){
 function refreshView(){
   if(blocked)return;
   refreshCounters();
-  if(tab!==0||overlay)endings.length=0;
+  if(tab!==0||overlay||evo||fight)endings.length=0;
+  if(evo||fight)return;
   if(tab===0)refreshStation();
   else if(tab===1)refreshStudy();
   else if(tab===3)refreshAtlas();
@@ -772,7 +805,7 @@ function burst(amount:bigint){
 }
 function trailKey(){
   const t=road(),r=t.run!,k=r.card;
-  return ['trail',t.runs,r.step,!!r.done,k.kind,k.kind==='wild'?k.misses.length+(k.result??''):k.kind==='chest'?k.taps:settled(k),needsBackup()].join('/');
+  return ['trail',t.runs,r.step,!!r.done,k.kind,k.kind==='wild'?k.misses.length+(k.result??''):k.kind==='term'?k.result??'':k.kind==='chest'?k.taps:settled(k),needsBackup(),r.done?JSON.stringify([t.goals,t.candy]):''].join('/');
 }
 function trailShown(keyboard:boolean){
   const view=document.querySelector<HTMLElement>('.trail')!,card=road().run!.card;
@@ -783,6 +816,62 @@ function trailShown(keyboard:boolean){
   if(keyboard)view.querySelector<HTMLElement>('.option:not(:disabled),[data-act=newRun],[data-act=walk]')?.focus({preventScroll:true});
   justWon=entering=false;preload();
 }
+function lightFuse(){
+  clearTimeout(fuse);if(!fight||fight.over||fight.turn)return;
+  turnAt=performance.now();fuse=window.setTimeout(()=>{if(fight&&!fight.turn&&!bg)safe('hit-late')},TURN_MS+120);
+}
+// Pay a badge once. A rematch earns a small thank-you.
+function winGym(b:Battle){
+  const t=road(),id=badgeId(c,b.region,b.k),first=!t.badges.includes(id),rp=income(s,first?900:120),kp=first?5:2;
+  s.gain(rp);s.kp+=B(kp);prize=['+'+short(rp/UNIT)+' RP','+'+kp+' KP'];
+  for(const g of t.goals?.list??[])if(g.k==='battle'&&!g.done)g.have=Math.min(g.need,g.have+1);
+  if(!first)return;
+  t.badges.push(id);s.grant('orders',12);
+  const ace=b.foes.at(-1)!.id;t.candy[family(ace)]=(t.candy[family(ace)]??0)+10;
+  prize.push('+12 PD','+10 '+find(ace).meaning+' candy');
+}
+// Growing, crew, goals and gyms. Returns false for every other action.
+function growAct(k:string,arg:string,rest=''){
+  const t=road(),i=Number(arg);
+  if(k==='claim'){
+    const paid=claim(s,t.goals!,i,income(s,240));play('chest');tip('+'+short(paid.rp/UNIT)+' RP · +'+paid.kp+' KP'+(paid.last?' · All goals done!':''));
+  }else if(k==='evolve'){
+    const pick=find(rest),pool=c.regions[s.meta.region].dex.map(find);
+    requireOk(readyOr(arg,rest),'It needs more candy or hearts');
+    evo={from:arg,to:rest,choices:options(pick,pool.filter(x=>x.id!==arg),'kanaToName',Math.random),misses:[],back:tab};play('step');
+  }else if(k==='become'&&evo&&!evo.done){
+    const id=evo.choices[i];
+    if(id===evo.to){evolve(t,evo.from,evo.to,dexIds);evo.done=true;justWon=true;play('evolve');applyCrew(s,t);
+      const to=evo.to;if(soundOn&&japaneseVoice())voiceTimer=window.setTimeout(()=>say(to),900)}
+    else{evo.misses.push(id);play('miss')}
+  }else if(k==='evoDone'&&evo){
+    if(evo.done&&tab===2)selected=evo.to;evo=undefined;
+  }else if(k==='treat'){
+    requireOk(s.kp>=B(TREAT_KP),'A treat costs '+TREAT_KP+' KP');
+    s.kp-=B(TREAT_KP);t.candy[family(arg)]=(t.candy[family(arg)]??0)+TREAT_CANDY;play('berry');tip('+'+TREAT_CANDY+' candy');mounted='';
+  }else if(k==='crew'){crewRow=i;overlay='crew'}
+  else if(k==='send'){assign(s,t,i,rest==='none'?'':rest);overlay='';play('berry')}
+  else if(k==='gym'){
+    requireOk(gymOpen(i).open,'Catch more Pokémon first');
+    fight=undefined;tab=GYM;gymAt=i;picks=t.team.filter(id=>t.caught[id]);if(!picks.length)picks=bestTeam(t,gym(c,s.meta.region,i).foes);overlay='team';
+  }else if(k==='pick'){picks=picks.includes(arg)?picks.filter(x=>x!==arg):[...picks,arg].slice(-3)}
+  else if(k==='bestTeam')picks=bestTeam(t,gym(c,s.meta.region,gymAt).foes);
+  else if(k==='fight'){
+    t.team=[...picks];fight=startBattle(c,t,s.meta.region,gymAt,picks);overlay='';prize=undefined;turns=0;play('step');lightFuse();
+  }else if(k==='hit'&&fight&&!fight.turn&&!fight.over){
+    clearTimeout(fuse);
+    const turn=takeTurn(t,fight,arg==='late'?'':String(fight.question.choices[i]),arg==='late'?TURN_MS+9999:performance.now()-turnAt);
+    justWon=true;today(t,now()).read++;for(const g of t.goals?.list??[])if(g.k==='read'&&!g.done)g.have=Math.min(g.need,g.have+1);
+    if(fight.over==='won')winGym(fight);
+    play(fight.over==='won'?'win':turn.fell==='foe'?'ko':turn.right?'hit':'hurt',fight.combo);
+    if(!fight.over)fuse=window.setTimeout(()=>safe('turn'),turn.fell?1350:turn.right?850:1900);
+  }else if(k==='turn'&&fight?.turn&&!fight.over){nextTurn(c,t,fight);turns++;lightFuse()}
+  else if(k==='swap'&&fight){swap(fight,i);play('tap')}
+  else if(k==='flee'||k==='leaveGym'||k==='toTrail'){clearTimeout(fuse);fight=undefined;prize=undefined;if(k==='toTrail')tab=TRAIL}
+  else return false;
+  return true;
+}
+const readyOr=(from:string,to:string)=>evolutions(road(),from,dexIds).some(e=>e.to===to&&e.ready);
 function trailAct(k:string,arg:string){
   const t=road(),card=t.run?.card;
   if(k==='catch'&&card?.kind==='wild'){
@@ -790,8 +879,12 @@ function trailAct(k:string,arg:string){
     updateMastery(g);justWon=right;
     play(right?(card.shiny?'shiny':'catch'):card.result?'fled':'miss',t.run!.combo);
   }else if(k==='walk'){
-    walkOn(c,n,t,now(),s.meta.region,Math.random,canHear());entering=true;play(t.run!.done?'camp':'step');
-  }else if(k==='newRun'){startRun(c,n,t,now(),s.meta.region,Math.random,canHear());entering=true;play('step')}
+    walkOn(c,n,t,now(),s.meta.region,Math.random,canHear(),wordsOn);entering=true;play(t.run!.done?'camp':'step');
+  }else if(k==='newRun'){startRun(c,n,t,now(),s.meta.region,Math.random,canHear(),wordsOn);entering=true;play('step')}
+  else if(k==='gotIt'){meetTerm(n,t,now());play('berry')}
+  else if(k==='term'&&card?.kind==='term'){
+    const right=answerTerm(s,n,t,card.choices[Number(arg)],now());updateMastery(g);play(right?'berry':'miss');
+  }
   else if(k==='berry'){pickBerry(t);play('berry')}
   else if(k==='chest'){justWon=tapChest(s,t);play(justWon?'chest':'tap')}
   else if(k==='path'){pickPath(t,arg as Path);play('berry')}
@@ -802,11 +895,11 @@ function trailAct(k:string,arg:string){
 // Slide the old card out before the next one is drawn.
 function stepOn(){
   const run=g.trail?.run;
-  if(moving||overlay||blocked||tab!==TRAIL||!run)return;
-  if(!run.done&&!settled(run.card)&&run.card.kind!=='wild')return nudge();
+  if(moving||blocked||!walking()||!run)return;
+  if(!run.done&&!settled(run.card)&&run.card.kind!=='wild'&&!(run.card.kind==='term'&&!run.card.meet))return nudge();
   const view=document.querySelector<HTMLElement>('.trail');
   moving=true;view?.style.removeProperty('--drag');view?.classList.add('leave');
-  setTimeout(()=>{moving=false;if(tab===TRAIL)safe(run.done?'newRun':'walk')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:170);
+  setTimeout(()=>{moving=false;if(walking())safe(run.done?'newRun':'walk')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:170);
 }
 function nudge(){
   const view=document.querySelector<HTMLElement>('.trail');if(!view)return;
@@ -815,7 +908,7 @@ function nudge(){
 let grip:{id:number,x:number,y:number,moved:boolean}|undefined,ateClick=0,wheelAt=0;
 document.addEventListener('pointerdown',e=>{
   const card=(e.target as Element).closest?.('.trail');
-  if(!card||overlay||moving||!e.isPrimary||(e.target as Element).closest('.camp'))return;
+  if(!card||!walking()||moving||!e.isPrimary||(e.target as Element).closest('.camp'))return;
   grip={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
 });
 document.addEventListener('pointermove',e=>{
@@ -837,14 +930,14 @@ function letGo(e:PointerEvent){
 document.addEventListener('dragstart',e=>{if((e.target as Element).closest?.('.trail'))e.preventDefault()});
 document.addEventListener('pointerup',letGo);document.addEventListener('pointercancel',letGo);
 document.addEventListener('wheel',e=>{
-  if(tab!==TRAIL||overlay||e.deltaY<24||(e.target as Element).closest?.('.camp'))return;
+  if(!walking()||e.deltaY<24||(e.target as Element).closest?.('.camp'))return;
   const time=performance.now(),quiet=time-wheelAt>220;wheelAt=time;
   if(quiet)stepOn();
 },{passive:true});
 document.addEventListener('keydown',e=>{
-  if(tab!==TRAIL||overlay||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(overlay||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
   if(/^[1-4]$/.test(e.key))document.querySelectorAll<HTMLButtonElement>('.trail .option')[Number(e.key)-1]?.click();
-  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();stepOn()}
+  else if(walking()&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();stepOn()}
 });
 function openStudy(mode?:Mode,extra?:Extra){
   $('toast').classList.remove('show');tab=1;panel='review';part=undefined;openRound(courseRules(),n,now(),s.meta.region,lastVariant,mode,Math.random,extra,listening&&!!japaneseVoice());
@@ -888,7 +981,7 @@ function liveTick(){
 function act(action:string){
   if(action==='reload'){location.reload();return}
   if(blocked||bg)return;
-  if(tab===TRAIL&&!overlay)touchTrail();
+  if(walking()||fight)touchTrail();
   if(action.startsWith('speak-')){say(action.slice(6));return}
   window.speechSynthesis?.cancel();clearTimeout(voiceTimer);
   elapse(g,Date.now());const before=s.rp;
@@ -911,12 +1004,14 @@ function act(action:string){
   else if(k==='settings')overlay='settings';
   else if(k==='toggleSound'){soundOn=!soundOn;pref('sound',soundOn?'on':'off');feelSettings(soundOn,buzzOn);wake();play('berry')}
   else if(k==='toggleBuzz'){buzzOn=!buzzOn;pref('buzz',buzzOn?'on':'off');feelSettings(soundOn,buzzOn);play('tap')}
-  else if(TRAIL===tab&&trailAct(k,arg)){}
+  else if(growAct(k,arg,action.split('-')[2])){}
+  else if(walking()&&trailAct(k,arg)){}
   else if(k==='toggleListen'){listening=!listening;pref('listen',listening?'on':'off')}
   else if(k==='toggleWelcome'){quiet=!quiet;pref('welcome',quiet?'off':'on');if(quiet)welcome=undefined}
   else if(k==='summary'){tab=1;part=undefined;panel='review';window.scrollTo(0,0)}
   else if(k==='info')help=!help;
-  else if(k==='viewOffer'){tab=1;panel='offers';part=undefined;window.scrollTo(0,0)}
+  else if(k==='viewOffer'){tab=TRAIL}
+  else if(k==='toggleTerms'){wordsOn=!wordsOn;pref('terms',wordsOn?'on':'off')}
   else if(k==='panel'){panel=arg;part=undefined}
   else if(k==='collection'){collection=arg;selected=''}
   else if(k==='showPartner'){tab=2;collection='dex';selected=g.partner??vocab.find(i=>(word(i.id)?.rank??0)>=2)!.id;window.scrollTo(0,0)}
@@ -955,7 +1050,7 @@ function act(action:string){
   }
   else if(k==='depart'){
     requireOk(overlay==='travel'&&g.atlas&&!n.pending,'Finish your round first');
-    g.s=depart(s,g.atlas,now(),n.words,[...pickedGrants]);delete g.partner;delete g.trail?.run;
+    g.s=depart(s,g.atlas,now(),n.words,[...pickedGrants]);delete g.partner;delete g.trail?.run;if(g.trail)applyCrew(g.s,g.trail);
     updateMastery(g);commit(g,localStorage);bg=true;location.reload();return;
   }
   else if(k==='offer')s.redeem(arg as Bonus,now());
@@ -986,7 +1081,7 @@ function act(action:string){
     s.kp+=B(submit(courseRules(),n,now(),k==='answer'?q.choices[i]:'',k==='hint',s));askAgain(n);updateMastery(g);
     play(q.result?'berry':'miss');
   }
-  if(tab===TRAIL)ready();
+  tend();
   save();render();
   if(['start','buy','hire'].includes(k)){
     const node=$('rows').children[k==='start'?0:i];
@@ -1042,10 +1137,14 @@ document.addEventListener('change',async e=>{
   try{await installPack(input.files[0]);mounted='';lastDialog='';render();tip('Sprites installed')}
   catch{status.textContent='Could not install this pack. Choose the original PKMN.NETSR4.zip.'}
 });
-function hide(){if(bg||blocked)return;lastTouch=0;clearTimeout(voiceTimer);elapse(g,Date.now());bg=true;endings.length=0;save()}
+function hide(){if(bg||blocked)return;lastTouch=0;clearTimeout(voiceTimer);clearTimeout(fuse);elapse(g,Date.now());bg=true;endings.length=0;save()}
 function resume(){
   if(!bg||document.hidden||blocked)return;
-  bg=false;elapse(g,Date.now(),true);showReturn();save();render();
+  bg=false;elapse(g,Date.now(),true);showReturn();tend();save();
+  // A battle waits while you are away, with a fresh clock on the same question.
+  if(fight?.turn&&!fight.over){nextTurn(c,road(),fight);turns++}
+  if(fight){mounted='';lightFuse()}
+  render();
 }
 document.addEventListener('visibilitychange',()=>document.hidden?hide():resume());
 window.addEventListener('pagehide',hide);window.addEventListener('pageshow',resume);
@@ -1078,6 +1177,6 @@ window.speechSynthesis?.addEventListener('voiceschanged',()=>{
   if($('voiceHint')&&japaneseVoice())label($('voiceHint'),'Japanese voice ready · Pokémon names');
 });
 showReturn();
-if(!blocked){if(tab===TRAIL)ready();save()}
+if(!blocked){tend();save()}
 render();window.setInterval(liveTick,1000);window.setInterval(animateStation,100);
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>tip('Offline cache unavailable. Keep this tab open.'));

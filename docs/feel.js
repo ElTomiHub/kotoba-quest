@@ -33,9 +33,11 @@ const vibrate=(pattern                )=>{if(buzz&&canBuzz())try{navigator.vibra
 const step=(combo       )=>2**([0,2,4,7,9,12,14,16,19,21,24][Math.min(10,Math.max(0,combo-1))]/12);
 // The times match the catch animation in style.css.
 export const CATCH_MS=1250;
-export function play(kind                                                                  ,combo=0){
+export function play(kind                                                                                                   ,combo=0){
   if(kind==='catch'||kind==='shiny')vibrate([1,330,18,260,22,260,22,150,55]);
   else if(kind==='miss')vibrate([35,40,35]);
+  else if(kind==='hurt')vibrate([60,30,30]);
+  else if(kind==='win'||kind==='evolve')vibrate([20,40,20,40,120]);
   else if(kind==='chest')vibrate([20,40,20,40,90]);
   else if(kind!=='step')vibrate(12);
   if(!sound||!ctx||ctx.state!=='running')return;
@@ -45,6 +47,11 @@ export function play(kind                                                       
   else if(kind==='miss')note(210,0,.24,'triangle',.45,140);
   else if(kind==='fled'){rustle(0,.4,1500,.5);note(240,.05,.35,'triangle',.35,110)}
   else if(kind==='chest')[523,659,784,1047].forEach((f,i)=>note(f,i*.07,.3));
+  else if(kind==='hit'){rustle(0,.12,900,.7);note(330*step(combo),0,.16,'square',.16,165)}
+  else if(kind==='hurt'){rustle(0,.16,420,.8);note(150,0,.25,'sawtooth',.14,70)}
+  else if(kind==='ko'){rustle(0,.2,700,.7);[784,659,523,392].forEach((f,i)=>note(f,.08+i*.07,.14,'square',.13))}
+  else if(kind==='win')[523,523,523,698,880,784,880,1047].forEach((f,i)=>note(f,[0,.12,.24,.36,.6,.78,.9,1.02][i],i===7?.7:.2,'triangle',.5));
+  else if(kind==='evolve')[392,494,587,784,988,1175].forEach((f,i)=>note(f,i*.09,.45,'sine',.45));
   else if(kind==='camp')[392,523,659,784].forEach((f,i)=>note(f,i*.13,.55,'sine',.5));
   else{
     rustle(0,.28,1100,.45);

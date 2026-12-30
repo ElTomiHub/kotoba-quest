@@ -562,3 +562,76 @@ nav button{min-width:0;padding-inline:2px}
 .trail :is(img,svg){pointer-events:none;-webkit-touch-callout:none}
 .haul>div{grid-template-columns:minmax(0,1fr)}.haul .poke,.haul .poke img{max-width:100%}
 .walker img{max-width:90px}
+
+/* Gyms, goals, growth and the station crew. */
+.scening nav,.scening #float{display:none!important}.scening main{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.practiceLink{margin:0 0 12px;min-height:50px}
+.type{display:inline-block;border-radius:7px;padding:2px 7px;margin:1px;font-size:.68rem;font-weight:700;background:var(--ty,#7a7f86);color:#fff;white-space:nowrap}
+.type [lang=ja]{font-size:inherit;line-height:1.35;font-weight:700}
+.ty-normal{--ty:#75705f}.ty-fighting{--ty:#a8362c}.ty-flying{--ty:#5c6bb8}.ty-poison{--ty:#8a3f91}.ty-ground{--ty:#8d6a24}.ty-rock{--ty:#7d6a2c}.ty-bug{--ty:#667413}.ty-ghost{--ty:#5e4a86}.ty-steel{--ty:#62627c}
+.ty-fire{--ty:#bd4a14}.ty-water{--ty:#2f66c9}.ty-grass{--ty:#3a7a26}.ty-electric{--ty:#8a6a00}.ty-psychic{--ty:#c42f62}.ty-ice{--ty:#28777b}.ty-dragon{--ty:#5a34d6}.ty-dark{--ty:#574739}.ty-fairy{--ty:#b04a78}
+.hearts{color:#d9405f;letter-spacing:.06em;font-size:1rem}.hearts i{font-style:normal;color:var(--line)}
+@media(prefers-color-scheme:dark){.hearts{color:#ff8096}}
+.heartUp{display:flex;gap:7px;align-items:center;justify-content:center}
+.poke.tiny{--zoom:.62;width:52px;height:46px;flex:none}.poke.tiny img{max-width:100%}.poke.tiny .fallback{width:40px;font-size:20px}
+.goals{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px 13px;margin-bottom:12px;text-align:left}
+.goals .section{margin:0 0 4px}.goals .section small{color:var(--muted)}
+.goal{display:flex;align-items:center;gap:12px;min-height:44px}.goal>div{flex:1}.goal b{font-size:.85rem;display:block;margin-bottom:5px}.goal small{color:var(--muted);min-width:3.4em;text-align:right}
+.goal.done{color:var(--muted)}.goal.done .ico{color:var(--right);margin:0 14px}.claim{background:var(--sun);color:#3d2a00;padding:6px 14px;animation:ready 1.6s infinite}
+.camp .goals{margin:0}
+.gymRow{display:flex;align-items:center;gap:12px}.gymRow>.ico{color:var(--muted);margin-right:14px}.gymRow .grow p{margin-top:2px}.gymRow [lang=ja]{font-size:1rem}
+.gymRow:not(.here):not(.won){opacity:.72;box-shadow:none}.gymRow.here{border:2px solid var(--active)}
+.badge{width:46px;height:46px;flex:none;display:grid;place-items:center;font-weight:800;background:color-mix(in srgb,var(--muted) 16%,var(--card));color:var(--muted);clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%)}
+.won .badge{background:var(--sun);color:#3d2a00}.won .b1{background:#7db7ee}.won .b2{background:#c9a783}.won .b3{background:#7fd09c}.won .b4{background:#c7a5f2}
+.foes{display:flex}.gymRow progress{margin-top:7px}
+#gymDot{position:absolute;top:6px;left:calc(50% + 12px);width:11px;height:11px;border-radius:50%;background:var(--new);border:2px solid var(--card)}
+.rivals{display:flex;gap:4px;align-items:start;flex-wrap:wrap;margin:10px 0 14px}.rivals small{flex-basis:100%;color:var(--muted)}.rivals>div{flex:1;min-width:62px;display:grid;justify-items:center;gap:1px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.pick{flex-direction:column;gap:3px;background:var(--card);color:var(--ink);border:2px solid var(--line);padding:7px 3px;justify-content:start}.pick b{font-size:.79rem;line-height:1.15}.pick small{font-size:.68rem;color:var(--muted);line-height:1.2}.pick .hearts{font-size:.72rem}
+.pick.on{border-color:var(--active);background:var(--soft)}
+.dialogDock{z-index:5;position:sticky;bottom:-20px;background:var(--card);padding:6px 0 16px;margin-bottom:-20px}
+.trail.battle{grid-template-rows:44px minmax(0,1fr) 50px auto;gap:6px}
+.battle .trailStats{min-height:44px;font-size:.86rem;color:var(--ink)}
+.arena{position:relative;border-radius:24px;overflow:hidden;min-height:0;background:linear-gradient(#bfe3f2,#d9efcf 62%,#8fcf9b);isolation:isolate}
+@media(prefers-color-scheme:dark){.arena{background:linear-gradient(#14263a,#1d3f3b 62%,#235440)}}
+.fighter{position:absolute;inset:0}.fighter .plate{position:absolute;width:46%;max-width:210px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px 10px;z-index:4;display:grid;gap:3px}
+.plate [lang=ja]{font-size:.98rem;line-height:1.2}.plate>span{line-height:1}
+.foe .plate{top:10px;left:10px}.mine .plate{bottom:12px;right:10px}
+.fighter .poke{position:absolute;--zoom:2;align-items:end}.foe .poke{top:4%;right:6%;height:52%;width:44%}.mine .poke{bottom:7%;left:5%;height:54%;width:46%;--zoom:2.3}.mine .poke img{transform:scaleX(-1)}
+.fighter .poke img{max-width:100%;max-height:100%}
+.hp{height:9px;border-radius:6px;background:var(--line);overflow:hidden}.hp i{display:block;height:100%;width:var(--to);border-radius:6px;background:#3daa72;animation:drain .5s .12s ease-out both}.hp .mid{background:#e0a21b}.hp .low{background:#d9534f}
+@keyframes drain{from{width:var(--from)}to{width:var(--to)}}
+.hurt .poke{animation:jolt .42s .1s}@keyframes jolt{20%{transform:translateX(-9px);filter:brightness(2.4)}40%{transform:translateX(9px)}60%{transform:translateX(-6px);filter:brightness(2)}80%{transform:translateX(4px)}}
+.foe.strike .poke{animation:dash .3s}.mine.strike .poke{animation:dash2 .3s}@keyframes dash{50%{transform:translate(-26px,20px)}}@keyframes dash2{50%{transform:translate(26px,-20px)}}
+.down .poke{animation:faint .6s .5s ease-in both}@keyframes faint{to{transform:translateY(60%);opacity:0}}
+.damage{position:absolute;z-index:5;font:800 1.7rem system-ui;font-style:normal;color:#fff;text-shadow:0 0 3px #17332e,0 2px 0 #17332e,2px 0 0 #17332e,-2px 0 0 #17332e,0 -2px 0 #17332e;animation:gain 1s both}.foe .damage{top:22%;right:22%}.mine .damage{bottom:34%;left:24%}
+.bench{display:flex;gap:6px;align-items:center}.bench button{padding:1px;background:var(--card);border:2px solid var(--line);min-height:48px;min-width:58px}.bench button.on{border-color:var(--active);opacity:1}.bench button:disabled:not(.on){opacity:.45}
+.bench small{color:var(--muted);flex:1;text-align:right;line-height:1.25}
+.duel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:10px 12px 12px;text-align:center}
+.duel .name{min-height:1.25em}.duel .note{min-height:1.5em;font-size:.82rem;color:var(--ink);padding:0;margin:0;border:0;background:none;box-shadow:none}.duel .note [lang=ja]{font-size:1rem}
+.duel .choices{padding:0}.duel:not(:has(.fuse)) .choices{margin-top:15px}
+.duel .isRight:disabled{opacity:1;text-decoration:none;background:color-mix(in srgb,var(--right) 24%,var(--card));color:var(--ink);border-color:var(--right)}.duel .isWrong:disabled{border-color:var(--wrong);opacity:1}.duel .option:disabled{text-decoration:none}
+.fuse{height:6px;border-radius:5px;background:var(--line);overflow:hidden;margin:3px 0 6px}.fuse i{display:block;height:100%;background:var(--sun);transform-origin:0 50%;animation:fuse var(--ms) linear both}@keyframes fuse{from{transform:none}to{transform:scaleX(0)}}
+.cheer{color:var(--ink)}.camp .cheer[lang=ja]{font-size:1.5rem}
+.battleEnd .haul{grid-template-columns:repeat(3,1fr)}.battleEnd .haul .poke{--zoom:1.1}
+.evolving .poke{position:absolute;left:0;right:0;margin-inline:auto;width:fit-content}
+.evolving .before img{filter:brightness(0) invert(1) drop-shadow(0 0 7px #a98be0);animation:morphA 2.6s infinite both}.evolving .after.on img{filter:brightness(0) invert(1) drop-shadow(0 0 7px #a98be0);opacity:1;animation:morphB 2.6s infinite both}
+@keyframes morphA{0%,18%,44%,62%{opacity:1}26%,38%,72%,100%{opacity:0}}@keyframes morphB{0%,18%,44%,62%{opacity:0}26%,38%,72%,100%{opacity:1}}
+.evolved.play .meadow>.poke{animation-delay:.05s}.evolved.play .burst{animation-delay:.05s}.evolved.play .reveal{animation-delay:.3s}.evolved .rays{opacity:.55;animation:spin 26s linear infinite}
+.trailFoot .wide{margin:0;min-height:46px}
+.growth{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:12px 14px;margin:10px 0}.growth .line{justify-content:space-between;min-height:30px;flex-wrap:wrap}.growth small{color:var(--muted)}
+.form{display:flex;align-items:center;gap:10px;margin-top:9px;background:var(--soft);border-radius:14px;padding:7px 10px;text-align:left}.form small{display:block;color:var(--muted)}.form.ready{margin:0;border:2px solid var(--sun)}
+.tile.canGrow{box-shadow:0 0 0 2px var(--sun)}
+.pill.candy{color:#a33a68}@media(prefers-color-scheme:dark){.pill.candy{color:#ffa9c9}}
+.termCard{background:linear-gradient(color-mix(in srgb,var(--sky) 20%,var(--card)),var(--card) 60%);justify-content:center}.termCard .reveal{flex:1;align-content:center;width:100%;min-height:0;overflow:hidden}
+.playCard{width:min(100%,300px);border:7px solid #f2c94c;border-radius:20px;background:var(--card);padding:16px 12px;display:grid;gap:8px;justify-items:center}.playCard small{color:var(--muted)}.playCard b[lang=ja]{font-size:clamp(22px,8vw,36px)}.playCard.ask{width:100%;min-height:130px;align-content:center;padding:16px 12px}
+.termCard .sentence{color:var(--ink);font-size:.95rem!important;line-height:1.7}.termCard .sentence.big{font-size:1.15rem!important}.termCard [lang=ja].sentence{font-weight:500}.termCard mark{font-size:inherit;background:color-mix(in srgb,var(--sun) 40%,transparent);color:inherit;border-radius:4px}
+.termCard .option [lang=ja]{font-size:clamp(14px,4.4vw,19px);line-height:1.3}.termCard .name ruby rt{font-size:.42em}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.versus .playCard{border-width:4px;padding:9px 5px}.versus .playCard b[lang=ja]{font-size:clamp(15px,5vw,22px)}.versus .playCard span{font-size:.75rem}.versus .playCard:first-child{border-color:var(--wrong)}
+button.level,button.level:disabled{background:none;padding:0;min-width:49px;min-height:49px;border-radius:14px;display:block;position:relative}
+.level .worker{position:absolute;inset:-6px 0 0;display:grid;place-items:end center;pointer-events:none}.level .worker .poke{--zoom:.62;width:100%;height:100%;align-items:end}.level:has(.poke) .art svg{opacity:.25}
+.level .worker i{position:absolute;top:0;right:-3px;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font:800 15px/19px system-ui}
+.boosts{margin-top:22px}.boosts small{color:var(--muted)}
+@media(max-height:690px){.trail.battle{grid-template-rows:40px minmax(0,1fr) 44px auto;gap:3px}.battle .trailStats{min-height:40px}.bench button{min-height:44px;min-width:50px}.poke.tiny{height:38px;--zoom:.52}.fighter .poke{--zoom:1.3}.mine .poke{--zoom:1.5}.fighter .plate{padding:4px 8px;gap:1px}.plate [lang=ja]{font-size:.82rem}.duel{padding:6px 9px 8px}.duel .name,.duel .name[lang=ja]{font-size:clamp(22px,7vw,30px)}.foe .plate{top:5px}.mine .plate{bottom:6px}
+.playCard,.playCard.ask{padding:7px 8px;min-height:76px;gap:3px;border-width:4px}.termCard .sentence{line-height:1.45;font-size:.84rem!important}}
+.treat{min-height:44px;padding:6px 11px;font-size:.8rem}

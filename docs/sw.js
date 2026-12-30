@@ -1,4 +1,4 @@
-const CACHE='kotoba-quest-fd960105037336',ASSETS=["./","./index.html","./style.css","./scene.svg","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./apple.png","./night.svg","./engine.js","./cycles.js","./ledger.js","./kana.js","./progression.js","./cards.js","./study.js","./presentation.js","./trail.js","./goal.js","./feel.js","./marks.js","./trailview.js","./save.js","./app.js"];
+const CACHE='kotoba-quest-5b6dafd5346d5b',ASSETS=["./","./index.html","./style.css","./scene.svg","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./apple.png","./night.svg","./engine.js","./cycles.js","./ledger.js","./kana.js","./progression.js","./cards.js","./study.js","./presentation.js","./bond.js","./goals.js","./trail.js","./gym.js","./goal.js","./feel.js","./marks.js","./parts.js","./gymview.js","./trailview.js","./save.js","./app.js"];
 const ART='kotoba-quest.art.v2';
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

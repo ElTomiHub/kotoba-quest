@@ -65,7 +65,7 @@ test('Mastery uses four clean directions for a term and compounds only after reg
 test('A pre-course version 3 save with a live offer, wallets and a quiz resumes unchanged',()=>{
   const prior=JSON.parse(read('reference/v3-save.json'));
   // Use the pre-course recovery representation, after the previous KP migration.
-  prior.s.cacheDay=-1;prior.s.cacheUses=0;
+  prior.s.cacheDay=-1;prior.s.cacheUses=0;prior.s.crew=[0,0,0,0,0];
   const o=prior.s.receipt;o.correct=0;o.required=o.costKP;delete o.costKP;delete o.expires;
   const raw=JSON.stringify(prior),g=inspectSave(raw);
   assert.deepEqual(JSON.parse(pack(g)),prior);

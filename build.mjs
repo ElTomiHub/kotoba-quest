@@ -17,7 +17,7 @@ const night=read('web/scene.svg','utf8')
   .replace('<path fill="#94c9b6"','<g style="filter:brightness(.55) hue-rotate(38deg)"><path fill="#94c9b6"')
   .replace('</svg>','</g><g fill="#ffdc86"><rect x="563" y="199" width="22" height="22"/><rect x="643" y="199" width="22" height="22"/></g></svg>');
 emit('night.svg',night);
-const names=['engine','cycles','ledger','kana','progression','cards','study','presentation','trail','goal','feel','marks','trailview','save','app'];
+const names=['engine','cycles','ledger','kana','progression','cards','study','presentation','bond','goals','trail','gym','goal','feel','marks','parts','gymview','trailview','save','app'];
 const modules=[];
 for(const name of names){
   const file='src/'+name+'.ts';
